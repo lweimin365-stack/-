@@ -1,0 +1,10 @@
+{
+  "version": "1.3",
+  "versionCode": 4,
+  "package": "cn.studydeck.database",
+  "title": "实验室",
+  "notes": "增加题目关联实验、步骤演示、回放和实验记录。",
+  "apk": "Final-Exam-Review-v1.3.apk",
+  "sha256": "bdc4553b4b894466c3548b08839db0cc6c621e542e2e3c740ef9b1e7ad9ac22a",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

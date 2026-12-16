@@ -4,6 +4,7 @@
 
 | 版本 | 更新内容 | 安装包 | 网页源码 |
 | --- | --- | --- | --- |
+| v1.3 · 实验室 | 增加题目关联实验、步骤演示、回放和实验记录。 | [APK](releases/android/v1.3/Final-Exam-Review-v1.3.apk) | [HTML](releases/android/v1.3/index.html) |
 | v1.2 · 记忆归纳 | 增加知识点索引、带标签的问答历史和首页记忆归纳。 | [APK](releases/android/v1.2/Final-Exam-Review-v1.2.apk) | [HTML](releases/android/v1.2/index.html) |
 | v1.1 · AI 答疑 | 新增自定义 API 设置、结合当前题目和章节提问。 | [APK](releases/android/v1.1/Final-Exam-Review-v1.1.apk) | [HTML](releases/android/v1.1/index.html) |
 | v1.0 · 离线题库 | 数据库原理十套试卷、逐题解析、收藏和错题复习。 | [APK](releases/android/v1.0/Final-Exam-Review-v1.0.apk) | [HTML](releases/android/v1.0/index.html) |
