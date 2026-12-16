@@ -1,0 +1,40 @@
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e3eeeb;border-radius:15px;padding:4px;margin:12px 0 0}
+.courses button{display:flex;gap:7px;justify-content:center;align-items:center;min-height:42px;border-radius:11px;color:#53716a;font-weight:600;font-size:.95rem}
+.courses .current{color:#034f42;background:white;box-shadow:0 1px 5px #0b44361a}
+.courses svg{width:18px;height:18px}
+.osCourse .hero{background:linear-gradient(117deg,#132f49,#225a78)}
+.osCourse .hero p{color:#d2e9fa}.osCourse .heroArt{opacity:0}
+.osCourse .hero:before{content:"";position:absolute;right:-50px;top:-60px;width:164px;height:164px;border:18px double #fff1;border-radius:50%;box-shadow:0 0 0 15px #ffffff09,0 0 0 36px #ffffff06}
+.osRefs{color:#557169;font-size:.8rem;margin:3px 0 9px}
+.osFig{margin:12px auto;padding:4px;border-radius:9px;border:1px solid #dce8e5;background:white;overflow:auto;max-width:100%}
+.osFig img{display:block;width:100%;max-width:520px;height:auto;margin:auto;object-fit:contain}
+.osCharts img{min-width:410px}.osFig figcaption{text-align:center;color:#42675f;font-size:.79rem;padding:5px 0}
+.osGuide{border-left:3px solid #3975ac;padding:8px 12px;background:#eff5fa;color:#204366;border-radius:0 8px 8px 0}
+.osLessonNav{display:flex;gap:12px;align-items:center;border-bottom:1px solid #dee9e4;padding-bottom:14px}
+.osLessonNav button{flex:1;color:#1a6054;font-size:.88rem;background:#e6f1ef;min-height:40px;border-radius:10px;font-weight:600}
+.osCourse .material table,.osCourse .ex table,.osCourse .recWhy table{min-width:0;white-space:nowrap}
+.osCourse .material td,.osCourse .material th,.osCourse .ex td,.osCourse .ex th{padding:6px 9px;text-align:center}
+.osCourse pre{white-space:pre-wrap;overflow-wrap:anywhere}.osCourse .recLeft,.osCourse .recRight,.osCourse .recWhy{min-width:0;overflow-wrap:anywhere}
+.osCourse .article details{padding:10px 0}.osCourse .article summary{font-weight:600}
+.osCourse .article .words{min-width:0}
+.osCourse .paperLine .row .txt{font-size:.97rem}
+.osPanel{margin:12px 0;border:1px solid #dbe8e5;border-radius:17px;background:white;padding:15px;line-height:1.65;color:#193d37;font-size:.95rem;overflow-wrap:anywhere}
+.osPanel h3{margin:3px 0 7px;font-size:1.13rem;line-height:1.45}
+.osPanel small,.osPanel label{display:block;font-size:.85rem;color:#486b65;font-weight:600}
+.osPanel label{margin-top:12px}.osPanel select,.osPanel textarea{margin-top:5px;color:#184459;font-weight:500}
+.osPanel textarea{font:1rem/1.5 Consolas,monospace;resize:vertical;background:#f1f6f9;padding:11px;border-radius:10px;display:block;min-height:88px;tab-size:2}
+.osPanel details{margin:9px 0;font-size:.9rem}
+.osPanel summary{font-weight:600;color:#1f6456;cursor:pointer}
+.osPanel .osTip{font-size:.85rem;color:#526b79;padding:8px 0}
+.osControls{display:flex;gap:8px;margin-top:12px}
+.osControls button{flex:1 1 auto;border-radius:11px;padding:8px;min-height:44px;background:#e7f1ee;color:#235c50;font-weight:600}
+.osControls button:first-child{background:#0a6453;color:white;flex:2}
+.osSteps{padding:10px 12px;border-left:3px solid #a7ccc3;background:#fff;margin:10px 0;border-radius:0 12px 12px 0}
+.osSteps pre{font-size:.91rem;padding:9px}.osSteps p{line-height:1.65;font-size:.91rem}.osSteps b{font-size:.98rem}
+.osError{color:#922d22;background:#ffebe7;padding:12px;border-radius:10px;margin-top:10px}
+.osFlow{display:flex;margin:15px 0 5px;gap:2px;overflow:auto}
+.osFlow span{border-radius:6px;padding:9px 3px;background:#186e60;text-align:center;color:#fff;min-width:42px;font-size:.82rem}
+.osFlow span:nth-child(even){background:#285a83}.osFlow span small{display:block;font-size:.73rem;color:#dcebf8}
+.osCourse .labRow{overflow-wrap:anywhere}.osCourse .labRow span:nth-child(2){min-width:0}
+@media(max-width:385px){.osCourse .recActions button{font-size:.8rem;padding-left:2px;padding-right:2px}.osCourse .recActions button svg{width:15px}}
+.osCourse .osSteps .labTable{max-width:100%;overflow:auto}

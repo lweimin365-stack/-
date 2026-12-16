@@ -1,0 +1,18 @@
+.sqlLink,.sqlLine,.sqlTitle,.sqlRun,.sqlKeys,.sqlRun .primary,.sqlPast{display:flex;align-items:center;gap:9px}
+.sqlLink{width:100%;font-weight:700;background:#e1ebf6;color:#1d5278;margin:10px 0;border-radius:8px;padding:9px 12px;font-size:.93rem}
+.sqlLink span{flex:1}.sqlLink .ico,.sqlRun .ico,.sqlPast .ico{width:18px;height:18px}
+.sqlLine,.sqlTitle,.sqlRun{justify-content:space-between}
+.sqlTitle span{font-size:.78rem;color:#536b67;flex:none}
+.sqlTables,.sqlHistory,.sqlSection{padding:10px 0;border-bottom:1px solid #d6e3de;font-size:.91rem}
+.sqlHistory,.sqlTables summary{color:#1e665a;font-weight:600}
+.sqlLine{font-weight:700}
+#sqlInput{display:block;width:100%;padding:14px;color:#f2fcf9;background:#12383c;border:0;outline-color:#df9e49;border-radius:8px;line-height:1.65;font-family:Consolas,monospace;font-size:16px;resize:vertical}
+.sqlKeys{gap:5px;overflow-x:auto;overscroll-behavior-x:contain;padding:6px 0;scrollbar-width:thin}.sqlKeys button{flex:0 0 auto;padding:6px 9px;white-space:nowrap;border-radius:5px;background:#e1ebf4;min-height:38px;min-width:37px;color:#245883;font-size:.83rem;text-align:center;font-weight:650}
+.sqlRun{margin:4px 0 11px}.sqlRun .primary{margin:0;justify-content:center;min-width:90px;padding:9px 16px}
+.sqlPast{border-bottom:1px solid #d6e3de;width:100%;font-size:.86rem;white-space:pre-wrap}
+#sqlState{color:#305f54;font-size:.85rem}
+#sqlOutput pre,#sqlSchema pre{white-space:pre-wrap;font-size:.84rem;word-break:break-word}
+#sqlOutput .labTable{background:white;overflow:auto;max-height:380px}
+#sqlOutput td,#sqlOutput th{padding:8px 12px;font-size:.9rem}
+.sqlErr{background:#ffebe2;color:#903a1f;padding:12px;margin-top:8px}
+.sqlSection summary{color:#4d685f;font-size:.81rem}

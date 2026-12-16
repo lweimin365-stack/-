@@ -1,0 +1,69 @@
+from pathlib import Path
+from lxml import html
+import os, json,re
+os.chdir(Path(__file__).resolve().parent)
+tree=html.fromstring(Path('inputs/database.html').read_text(encoding='utf8'))
+def render(node):
+    return html.tostring(node,encoding='unicode',method='html',with_tail=False).replace('viewbox=', 'viewBox=')
+def byclass(node,cls):
+    return node.xpath('.//*[contains(concat(" ", normalize-space(@class), " "), " '+cls+' ")]')
+def inside(node):return ''.join(render(c) for c in node)
+def one(node,cls):return byclass(node,cls)[0]
+bank={'questions':[],'groups':{},'chapters':{},'extras':{}}
+for item in tree.find('.//main'):
+    uid=item.get('id',''); cls=item.get('class','').split()
+    if 'opening' in cls:
+        chapter=item.get('data-c')
+        bank['chapters'][chapter]={'title':item.find('.//h2').text_content(),'content':inside(item)}
+    elif 'lesson' in cls:bank['chapters'][chapter]['content']+=inside(item)
+    elif 'case' in cls:bank['groups'][uid]=inside(item)
+    elif 'question' in cls:
+        v,k,j=map(int,re.fullmatch('v([0-9]+)k([0-9]+)q([0-9]+)',uid).groups())
+        opt=byclass(item,'choices')
+        answer=byclass(item,'practice')
+        choices=[z.text_content().strip()[1:] for z in opt[0]] if opt else (['正确','错误'] if k==2 else [])
+        assert len(choices)==(4 if k==1 else 2 if k==2 else 0)
+        h=one(item,'qhead')
+        bank['questions'].append(dict(id=uid,v=v,k=k,j=j,c=int(item.get('data-c')),g=item.get('data-g',''),label=h.find('span').text_content(),title=h.find('strong').text_content(),warn=h.find('em') is not None,stem=one(item,'stem').text_content(),choices=choices,ans=answer[0].get('data-answer') if answer else '',ex=inside(one(item,'answer'))))
+    elif uid in ['words0','words1','route','check']:bank['extras'][uid]=inside(item)
+bank['questions'].sort(key=lambda q:(q['v'],q['k'],q['j']))
+assert len(bank['questions'])==345 and len(bank['groups'])==40 and len(bank['chapters'])==8
+assert sum(bool(q['ans']) for q in bank['questions'])==150 and sum('<svg' in q['ex'] for q in bank['questions'])==10
+assert all(not q['g'] or q['g'] in bank['groups'] for q in bank['questions'])
+def txt(n):return Path(n).read_text(encoding='utf8')
+bank['points']=json.loads(txt('points.json'))
+links=json.loads(txt('question-points.json'))
+assert {q['id'] for q in bank['questions']}==set(links)
+assert {key for keys in links.values() for key in keys}==set(bank['points'])
+for q in bank['questions']:
+    q['tags']=links[q['id']]
+    assert q['tags'] and len(q['tags'])==len(set(q['tags']))
+data=json.dumps(bank,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+from experiments import build_labs
+labs,sql=build_labs(bank)
+Path('assets').mkdir(exist_ok=True)
+Path('assets/lab-sql.json').write_text(json.dumps(sql,ensure_ascii=False),encoding='utf8')
+logic=txt('ui.js').replace('/*TUTOR*/','\n'.join(txt(f) for f in ['tutor.js','study.js','lab.js','recall.js','film.js','studio.js','sim.js','director.js','screening.js','showcase.js','sound.js','editor.js','os-lab.js'])).replace('/*ICONS*/',txt('lucide.json')).replace('/*LABS*/',json.dumps(labs,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+from os_bank import build_os
+os_data=json.dumps(build_os(),ensure_ascii=False,separators=(',',':'))
+Path('build').mkdir(exist_ok=True)
+Path('build/os-bank.json').write_text(os_data,encoding='utf8')
+logic=logic.replace('/*OS_BANK*/',os_data.replace('</','<\\/'))
+import base64
+clips=[base64.b64encode(Path(f'audio/line{n}.mp3').read_bytes()).decode() for n in range(9)]
+logic=logic.replace('/*VOICE_CLIPS*/',json.dumps(clips))
+engine={'wasm':base64.b64encode(Path('sql-wasm.wasm').read_bytes()).decode(),'worker':base64.b64encode((txt('sql-wasm.js')+'\n'+txt('sql-worker.js')).encode()).decode()}
+logic=logic.replace('/*SQL_ASSETS*/',json.dumps(engine)).replace('/*SQL_EXAMPLES*/',json.dumps(sql,ensure_ascii=False).replace('</','<\\/'))
+notices='\n'.join(txt(f) for f in ['pptxgen-LICENSE.txt','jszip-LICENSE.txt','sql-LICENSE.txt'])
+doc=txt('ui.html').replace('</body>','<!--'+notices.replace('--','—')+'-->\n</body>').replace('/*STYLE*/','\n'.join(txt(f) for f in ['ui.css','tutor.css','study.css','lab.css','recall.css','film.css','studio.css','director.css','editor.css','os.css'])).replace('/*DATA*/',data).replace('/*LOGIC*/',logic)
+doc=doc.replace('<script>var bank=', '<script>'+txt('webm-muxer.js')+'</script><script>'+txt('pptxgen.bundle.js')+'\n'+'</script><script>var bank=')
+doc=doc.replace("img-src data:","img-src data: blob:; media-src blob:").replace('</head>','<!--\n'+txt('webm-LICENSE.txt').replace('--','__')+'\n--></head>')
+doc=doc.replace('</head>','<!--\n'+txt('lucide-LICENSE.txt').replace('---','___')+'\n--></head>')
+import hashlib,base64
+scripts=re.findall(r'<script>(.*?)</script>',doc,re.S)
+digests=["'sha256-"+base64.b64encode(hashlib.sha256(s.replace('\r\n','\n').encode()).digest()).decode()+"'" for s in scripts]
+assert len(digests)==4
+doc=doc.replace("script-src 'unsafe-inline'",'script-src '+' '.join(digests)+" 'wasm-unsafe-eval'; worker-src blob:; frame-src 'none'; base-uri 'none'; form-action 'none'")
+Path('assets').mkdir(exist_ok=True)
+Path('assets/index.html').write_text(doc,encoding='utf8')
+print('phone app',len(bank['questions']),'+ 52 questions,',len(doc.encode()),'bytes')

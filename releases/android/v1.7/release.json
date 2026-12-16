@@ -1,0 +1,10 @@
+{
+  "version": "1.7",
+  "versionCode": 8,
+  "package": "cn.studydeck.database",
+  "title": "双科复习",
+  "notes": "保留 345 道数据库题，新增 52 道操作系统题、调度和内存等实验、分科进度及四份背题材料。",
+  "apk": "Final-Exam-Review-v1.7.apk",
+  "sha256": "e67a5fbaaeb48257177940ee4b9d9c50d315ca4f4451ead098ef8e08beebd981",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

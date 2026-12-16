@@ -1,0 +1,18 @@
+.kind{flex-wrap:wrap}.kind span{color:#59716b;font-size:11.5px;font-weight:400}
+.osGuide{color:#174865}.left h3{font-size:13px;margin-top:9px;color:#24554e}.left p{font-size:13px}
+.osFig{margin:6px 0}.osFig img{display:block;width:100%;max-height:202px;object-fit:contain;background:white}
+figcaption{font-size:11px;color:#48665a;text-align:center}
+.pair .tablewrap{overflow:visible;padding:3px 0}.pair table{width:100%;min-width:0;font-size:12px;table-layout:fixed}
+.pair td,.pair th{padding:3px 2px;text-align:center;overflow-wrap:anywhere;white-space:normal}
+.pair .left table{font-size:11.5px}.pair .left pre{font-size:12px}
+.pair .wide{grid-column:1/-1;margin:0 11px 9px;font-size:13px}
+.wide .tablewrap table{font-size:13px}.wide h4{color:#195a53;margin-top:4px}
+.times{margin:7px 0;display:flex;align-items:center}.times>b{width:75px;font-size:13px;color:#234f68}
+.pieces{display:flex;align-items:stretch;flex:1;gap:2px}
+.pieces span{background:#e4f1eb;color:#12574a;padding:4px 1px;border-radius:4px;text-align:center;font-size:12px;min-width:56px}
+.pieces span:nth-child(even){background:#e5eff8;color:#1c4871}.pieces small{display:block;font-size:11.5px}
+.why pre{font-size:12.5px;line-height:1.45}.why .lead{color:#1e4145}
+.jobs .wide{font-size:12px}.jobs .wide td,.jobs .wide th{padding:2px;font-size:12px}
+.jobs .wide h4{margin:2px 0}.jobs .times{margin:4px 0}.jobs .pieces span{padding:1px}
+.jobs .left,.jobs .right{font-size:13px;line-height:1.48;padding:7px 11px}
+.jobs .wide p{font-size:12px}

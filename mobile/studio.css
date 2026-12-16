@@ -1,0 +1,52 @@
+.studioHome,.studioHome button,.deckTop,.deckNav,.deckTop button,.deckList button,.simBar,.simBar button,.simFoot,.simFoot button,.simCtrl,.simPins{display:flex;align-items:center;gap:8px}
+.studioHome{background:#e6eef9;color:#1c4d79;border-radius:14px;padding:3px 14px;margin:10px 0;justify-content:space-between;gap:4px}
+.studioHome button{font-size:.85rem;font-weight:600;gap:5px}
+.studioHome .studioMain{font-size:.96rem;font-weight:700}
+.studioHome .ico,.deckList .ico,.deckTop .ico{width:19px;height:19px}
+.studioTabs .on{color:#205582}
+.deckQuick{font-weight:700;color:#205582;min-width:42px;text-align:center;font-size:.87rem}
+.deckTop,.deckNav,.simBar,.simCtrl{justify-content:space-between}
+.deckTop{margin-bottom:14px}.deckTop .primary{font-size:.9rem;margin:0;padding:9px 15px}
+.deckPreview{background:white;box-shadow:0 3px 10px #244c4012;border-radius:8px;overflow:hidden}
+.deckCover{padding:22px;background:#143c3c;color:#fff;min-height:226px;display:flex;flex-direction:column;justify-content:space-between}
+.deckCover small{color:#b5e6d7}.deckCover p{color:#fbe9c4;font-size:.9rem}
+.deckCover h2{font-size:1.38rem;margin:28px 0}.deckCover h2:before{content:'';display:block;width:36px;height:3px;background:#f3bc63;margin-bottom:12px}
+.deckBody{padding:16px 14px 0}.deckBody small{color:#106854}.deckBody h2{font-size:1.15rem;margin-top:8px}
+.deckBody>p{background:#143c3c;color:white;margin:14px -14px 0;padding:14px;font-size:.94rem}
+.deckNav{margin:5px 0}.deckList{margin-top:13px;border-top:1px solid #dae4df}
+.deckList button{width:100%;padding:10px 5px;border-bottom:1px solid #dae4df;font-size:.9rem;gap:12px}
+.deckList button.on{font-weight:700;color:#0a6854}.deckList small{color:#557468}
+.deckList .ico{margin-left:auto}
+.diag.filter>div:first-child>*{background:#165d50;color:#fff}
+@media(max-width:370px){.studioHome{padding:3px 9px}.studioHome .studioMain,.studioHome button{font-size:.82rem}.studioHome button:last-child .ico{display:none}}
+.simLinks{background:#e3efe9;margin:12px 0;padding:10px 10px 6px;border-radius:9px}
+.simLinks>b,.simLinks button,.simPins button,.simLocks>div,.simTurn{display:flex;align-items:center;gap:5px}
+.simLinks>b{color:#225b50;font-size:.88rem;margin:0 4px 5px}
+.simLinks>div,.simLocks,.scoreBox{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px}
+.simLinks button{justify-content:center;font-size:.82rem;color:#175c4f;font-weight:650}
+.simLinks .ico,.simPins .ico{height:17px;width:17px}
+.simPane p,.simPane ol{font-size:.91rem;line-height:1.75}.simPane h3{font-size:1rem;margin:12px 0 6px}.simPane .simBar h3{font-size:1.16rem;margin:0}
+.simPane h4{margin:13px 0 0;font-size:.94rem}
+.simPins{flex-wrap:wrap;margin:10px 0}
+.simPins button,.simTurn button,.simCtrl .op{flex:1;justify-content:center;text-align:center;font-size:.88rem;background:white;border:1px solid #cbdcd6;border-radius:8px;font-weight:650}
+.simPins button.on{background:#dcf0e9;border-color:#1f846d;color:#135747}
+.simPins button[data-action^="simRule"]{flex-basis:44%}
+.scoreBox{margin:14px 0;text-align:center;color:#566e64;font-size:.78rem}.scoreBox b{color:#123d37;display:block;font-size:.96rem}
+.scoreBox input{min-width:0;width:100%;text-align:center;display:block;font-size:1.09rem;padding:8px 1px;margin-top:4px;border:1px solid #b5cbc1;border-radius:7px;background:white;color:#173d36;font-weight:650;appearance:textfield}
+.scoreBox input::-webkit-inner-spin-button{display:none}
+.simCtrl{margin:8px 0 12px}.simCtrl .op{font-size:1.22rem;flex:none;width:46px}
+.simCtrl input{min-width:0;flex:1;accent-color:#0c775f;height:36px}.simCtrl output{min-width:62px;font-weight:700;text-align:right}
+.simVerdict{margin:14px 0 10px;background:#144f48;color:white;padding:10px 14px;border-radius:8px}.simVerdict small{color:#c4e2db}.simVerdict strong{display:block;font-size:1.12rem;margin-top:2px}
+.simPane pre{font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#e1ecf5;color:#204d71;padding:10px;border-radius:6px;margin:5px 0 10px}
+.simPane .labTable{background:white;border-radius:6px;font-size:.9rem}.simPane .labTable th,.simPane .labTable td{padding:7px}
+.simFoot button{justify-content:center}
+.simLocks{margin:12px 0 4px}.simLocks>div{padding:14px 9px;background:#e0ede9;color:#175c4e;border-radius:7px}
+.simLocks span{margin-left:auto}.graph{text-align:center;background:#e5eef6;color:#204f7b;padding:10px 0;margin-bottom:12px;border-radius:6px;font-size:.93rem}
+.graph.dead{background:#fbe6d9;color:#963a1b}.simTurn{margin:8px 0}.simTurn b{width:32px}.simTurn .withdraw{color:#a84021}.simPane ol{padding-left:26px}
+@media(max-width:370px){.simLinks button .ico{display:none}.simLinks button,.simPins button{font-size:.79rem}.simLinks{padding:8px 4px 0}.simPins{gap:5px}.simPane .labTabs button{font-size:.8rem}}
+
+.studioTools{display:flex;justify-content:space-between;gap:3px;align-items:center;max-width:450px;margin:-9px auto 4px;flex-wrap:wrap}
+.studioTools .labLink:last-child{color:#205582}
+.labFilm{position:relative}
+.labFilm .studioClock{position:absolute;inset:0;z-index:-1;pointer-events:none}
+@media(max-width:370px){.studioTools .labLink{font-size:.78rem;gap:3px}}

@@ -1,0 +1,25 @@
+.filmTitle{padding:5px 0 12px}.filmTitle small{color:#245584;font-weight:650}.filmTitle h2{font-size:1.14rem;margin-top:6px;line-height:1.6}
+.filmTags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.filmTags span{background:#e2ebf6;color:#245381;border-radius:6px;font-size:.8rem;padding:3px 7px}
+.filmH{display:flex;align-items:center;justify-content:space-between;font-size:.98rem;font-weight:700;margin:14px 0 8px}
+.filmH small{font-weight:400}#filmFocus{resize:vertical;display:block;font-size:.93rem}
+.filmRun{padding-bottom:15px;border-bottom:1px solid #dce7e0}
+.filmRun p{color:#566e64;font-size:.8rem;line-height:1.6;margin:5px 2px}
+#filmNotice{color:#a54821;margin:9px 0;font-size:.9rem}
+.filmArchive .labLink{min-height:36px}.filmArchive .line{margin:12px 0 6px}
+#labLayer .filmSteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.filmSteps button{justify-content:start;text-align:left;padding:6px 8px}
+.diag{margin:12px 0;background:white;border-radius:8px;border:1px solid #d8e5e1;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
+.diag>div{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:stretch;font-size:.91rem;line-height:1.6}
+.diag>div+div{border-top:1px solid #dce6e2}
+.diag b,.diag span{display:flex;align-items:center;padding:10px 11px}
+.diag b{color:#205883;background:#edf4fa}
+.diag i{display:none}
+.diag.flow>div,.diag.er>div{grid-template-columns:38px minmax(0,37fr) minmax(0,63fr);align-items:center;padding:6px 0}
+.diag.flow i,.diag.er i{display:grid;place-items:center;font-weight:700;font-style:normal;background:#0b6c57;color:white;width:24px;height:24px;margin-left:10px;border-radius:50%;position:relative}
+.diag.flow b,.diag.er b{background:white;color:#175d4b}
+.diag.flow>div:not(:last-child) i:after,.diag.er>div:not(:last-child) i:after{content:'';position:absolute;top:27px;width:2px;height:14px;background:#b6d7cf}
+.diag.er i{height:18px;border-radius:3px;background:#2e5d8a}.diag.er>div:nth-child(2) i{background:#c9892b;width:18px;transform:rotate(45deg);margin-left:13px}
+.diag.er>div:nth-child(2) i:after{display:none}
+.diag.table>div:first-child>*{background:#165d50;color:white;font-weight:700}
+.aiAnswer .labTable{border:1px solid #dbe7e0;border-radius:8px;white-space:normal}.aiAnswer .labTable table{min-width:100%;width:auto}.aiAnswer .labTable td,.aiAnswer .labTable th{min-width:64px;white-space:normal;max-width:220px}
+.aiAnswer pre{background:#153f46;color:#edf7f7;border-radius:8px}

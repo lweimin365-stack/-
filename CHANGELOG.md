@@ -1,9 +1,10 @@
 # 安卓版本记录
 
-历史版本按原版安装包归档。各目录附带包内网页和签名校验信息。
+按安卓安装包中的版本号归档。每个目录含原签名 APK、包内网页源码和校验信息。早期标签是本次整理的快照，提交时间为归档时间。1.0 至 1.6 的独立 Java 源文件未留存。完整可维护源码从 1.7 收录，iPhone 适配另见主分支。
 
 | 版本 | 更新内容 | 安装包 | 网页源码 |
 | --- | --- | --- | --- |
+| v1.7 · 双科复习 | 保留 345 道数据库题，新增 52 道操作系统题、调度和内存等实验、分科进度及四份背题材料。 | [APK](releases/android/v1.7/Final-Exam-Review-v1.7.apk) | [HTML](releases/android/v1.7/index.html) |
 | v1.6 · 自由动画 | 新增模型设计画面、旁白和配乐、可调整及运行的 SQL 编辑器。 | [APK](releases/android/v1.6/Final-Exam-Review-v1.6.apk) | [HTML](releases/android/v1.6/index.html) |
 | v1.5 · 动画课件 | 加入章节与题目讲解、动画、仿真实验及 PPT 导出。 | [APK](releases/android/v1.5/Final-Exam-Review-v1.5.apk) | [HTML](releases/android/v1.5/index.html) |
 | v1.4 · 分卷背题 | 加入左右栏背题、术语速查、遮挡答案和十卷 PDF 打印。 | [APK](releases/android/v1.4/Final-Exam-Review-v1.4.apk) | [HTML](releases/android/v1.4/index.html) |
