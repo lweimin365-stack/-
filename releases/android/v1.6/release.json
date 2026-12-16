@@ -1,0 +1,10 @@
+{
+  "version": "1.6",
+  "versionCode": 7,
+  "package": "cn.studydeck.database",
+  "title": "自由动画",
+  "notes": "新增模型设计画面、旁白和配乐、可调整及运行的 SQL 编辑器。",
+  "apk": "Final-Exam-Review-v1.6.apk",
+  "sha256": "7b92f5c93ae20db01de72bc5c152d31a3c732765db9b4594300c4a7657f8719c",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}
