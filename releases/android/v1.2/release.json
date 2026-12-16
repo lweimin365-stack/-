@@ -1,0 +1,10 @@
+{
+  "version": "1.2",
+  "versionCode": 3,
+  "package": "cn.studydeck.database",
+  "title": "记忆归纳",
+  "notes": "增加知识点索引、带标签的问答历史和首页记忆归纳。",
+  "apk": "Final-Exam-Review-v1.2.apk",
+  "sha256": "a149b8b8333157b527ccc07446802ff490494a12fdb4e67a4bc3c5659a2e1c98",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}
