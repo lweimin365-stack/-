@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "versionCode": 1,
+  "package": "cn.studydeck.database",
+  "title": "离线题库",
+  "notes": "数据库原理十套试卷、逐题解析、收藏和错题复习。",
+  "apk": "Final-Exam-Review-v1.0.apk",
+  "sha256": "b359c73f28494822fe59f608a912e8d495856d13da9f5a72ca0f6232d3e9bf5b",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}
