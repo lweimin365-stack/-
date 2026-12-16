@@ -1,0 +1,36 @@
+:root{--top:env(safe-area-inset-top,0px);--bt:env(safe-area-inset-bottom,0px);--xl:env(safe-area-inset-left,0px);--xr:env(safe-area-inset-right,0px);--vtop:0px;--vheight:100%}
+body{padding-bottom:calc(96px + var(--bt));padding-left:var(--xl);padding-right:var(--xr)}
+body,button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif}
+button,summary,a,input,select,textarea{touch-action:manipulation}
+button{appearance:none;-webkit-appearance:none}
+input:not([type=range]),textarea,select{font-size:max(16px,1rem)!important;min-width:0;max-width:100%}
+input[type=search],input[type=text],input[type=password],textarea{-webkit-appearance:none}
+#sqlInput,#osCode{font-family:ui-monospace,Menlo,monospace}
+#top{padding-top:calc(6px + var(--top));height:calc(60px + var(--top))}
+#bottom{padding-bottom:calc(9px + var(--bt));left:var(--xl);right:var(--xr);width:auto}
+#toast{bottom:calc(90px + var(--bt));white-space:normal;width:max-content;z-index:85}
+#aiLayer,#labLayer,#studySheet,#panel,.appleBackdrop{left:var(--xl);right:var(--xr);top:var(--vtop);height:var(--vheight);bottom:auto;padding-top:var(--top);padding-bottom:var(--bt)}
+#studySheet>section,#panel>div{max-height:94%}
+#aiLayer .aiFlow,#labBody,.sheetScroll,.tablewrap,.recWhy,.labTable{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#aiLayer .aiFlow,#labBody,.sheetScroll{min-height:0}
+#aiLayer .aiInput,#layout,#labBody,.labInfo,.labStep,.labScene,.deckPreview,.labHead h2,.aiInput textarea{min-width:0}
+#aiLayer input,#labBody textarea,#aiLayer textarea{scroll-margin-block:70px}
+html{scroll-padding-top:calc(var(--top) + 66px);scroll-padding-bottom:calc(var(--bt) + 85px)}
+.iphoneLink{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#285f55;width:100%;padding:10px 3px 0;font-size:.83rem;line-height:1.4}
+.iphoneLink>span{display:flex;align-items:center;gap:6px}.iphoneLink>span:first-child:before{content:"";display:inline-block;width:7px;height:7px;background:#0c856e;border-radius:100%}
+.iphoneLink>span:last-child{font-weight:650;color:#285a7c}
+.iphoneLink svg{width:16px;height:16px}.iphoneLink+.hero{margin-top:8px}
+.appleBackdrop{display:flex;align-items:flex-end;justify-content:center;position:fixed;z-index:80;background:#102e3566;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.appleSheet{width:min(100%,550px);margin:0 auto;max-height:95%;background:#f5f8f6;border-radius:24px 24px 0 0;padding:10px 20px 24px;overflow:auto;overflow-wrap:anywhere}
+.appleSheet .sheetTitle{display:flex;align-items:center;justify-content:space-between}
+.appleSheet h2{font-size:1.2rem;margin:0}.appleSheet p,.appleSheet li,.appleSheet details{font-size:.94rem;line-height:1.65;margin:7px 0 13px}.appleSheet ol{padding-left:1.2em}
+.appleSheet strong{font-size:.95rem}.appleSheet .phoneInfo{padding:14px 16px;background:white;border:1px solid #deebe4;border-radius:15px;margin:9px 0}
+.appleSheet .phoneInfo p:last-child{margin-bottom:0}.appleSheet a{text-decoration:none;justify-content:center;text-align:center;display:flex;align-items:center}
+.appleSheet .primary,.appleSheet .secondary{margin:8px auto}.appleSheet [hidden]{display:none!important}
+.appleSheet .closeApple{color:#145b50;font-weight:650;padding:8px}.appleSheet a[download],.appleSheet button{min-height:44px}
+.appleBack{font-size:.85rem;display:flex;gap:8px;align-items:center;color:#21564e}
+#aiLayer .aiForm,#aiLayer .aiThread{max-width:100%}
+html.lan #aiLayer .aiForm{padding-inline:16px}
+@media(max-width:375px){#content{padding-inline:11px}.iphoneLink{font-size:.8rem}#top{padding-inline:6px}#top h1{font-size:1.04rem}.labHead h2,.aiTop h2{font-size:1rem}.recActions button{padding-inline:2px}.recActions svg{width:14px}.recRow .recLeft,.recRow .recRight{min-width:0}}
+@media(orientation:landscape) and (max-height:500px){#top{height:calc(48px + var(--top));padding-bottom:2px}#bottom{padding-top:3px;padding-bottom:max(4px,var(--bt))}#bottom .tab{height:43px;gap:1px;flex-direction:row}.appleSheet{border-radius:18px}#aiLayer .aiFine{display:none}.labFilm canvas{max-height:none}}
+@media(prefers-reduced-motion:reduce){.appleSheet *,#layout *{transition:none!important;scroll-behavior:auto!important}}
