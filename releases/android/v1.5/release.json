@@ -1,0 +1,10 @@
+{
+  "version": "1.5",
+  "versionCode": 6,
+  "package": "cn.studydeck.database",
+  "title": "动画课件",
+  "notes": "加入章节与题目讲解、动画、仿真实验及 PPT 导出。",
+  "apk": "Final-Exam-Review-v1.5.apk",
+  "sha256": "bd710e67fc46dfae079d87565420dc8d7871df59ef28c5d895921c11fd30e3a2",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}
