@@ -1,0 +1,10 @@
+{
+  "version": "1.4",
+  "versionCode": 5,
+  "package": "cn.studydeck.database",
+  "title": "分卷背题",
+  "notes": "加入左右栏背题、术语速查、遮挡答案和十卷 PDF 打印。",
+  "apk": "Final-Exam-Review-v1.4.apk",
+  "sha256": "3ba6e64436d4a2a80a07f16bedb832547be183868295b6417fe3273ed37d6ecb",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}
