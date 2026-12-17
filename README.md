@@ -4,10 +4,17 @@
 
 ## 下载和版本记录
 
-- [安卓 1.7 双科版 APK](releases/android/v1.7/Final-Exam-Review-v1.7.apk) 支持安卓 7.0 及更高版本。点开文件后选 Download raw file。
-- [查看每个版本的更新、APK 和网页源码](CHANGELOG.md)
-- [校验安装包的 SHA-256](releases/SHA256SUMS)
-- [iPhone 使用说明](mobile/iphone-guide.txt)和 [iPhone 构建入口](mobile/iphone_build.py)
+- [下载安卓 1.7 双科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.7/Final-Exam-Review-v1.7.apk)（安卓 7.0 及以上）
+- [查看 1.0 至 1.7 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
+- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.7 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.7/mobile)
+
+本项目在独立的 `final-exam-review` 分支中。下载本分支源码可用 [项目 ZIP](https://github.com/lweimin365-stack/-/archive/refs/heads/final-exam-review.zip)。如需保留版本历史，请使用下面的命令。
+
+```powershell
+git clone --single-branch --branch final-exam-review https://github.com/lweimin365-stack/-.git Final-Exam-Review
+cd Final-Exam-Review
+git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
+```
 
 早期版本按原 APK 归档，历史提交时间对应整理时间。每个版本的 `index.html` 都直接来自该版 APK，保留了实际发布的 HTML、CSS、JavaScript 和题库。1.0 至 1.6 没有留存各自独立的安卓 Java 工程。1.7 起提供可编辑的完整项目，主分支还包含后续 iPhone 适配。仓库未启用网页托管。
 
@@ -68,18 +75,18 @@ node mobile/test-iphone-container.cjs
 
 ## 如何登记后续更新
 
-在项目目录双击 `上传到GitHub.cmd` 可将已提交的 main 和版本标签一起推送到 `lwm77/Final-Exam-Review`。脚本先核对预定仓库及工作区，再执行普通推送并验证远端哈希。账号没有权限时请在官方登录页面选对账号。脚本不会自动提交工作区或强制覆盖远端。
+双击 `上传到GitHub.cmd` 会把当前已提交的期末刷题源码同步到 `lweimin365-stack/-` 的 `final-exam-review` 分支，版本标签统一以 `final-exam-review/` 开头。脚本预检权限和文件，推送后核对远端提交及标签，不会修改远端主分支。普通源码更新先提交，再运行脚本。上传需要完整的 Git 仓库，单独下载 ZIP 只包含文件。
 
-每次正式更新先修改应用版本号、构建并核验 APK，再用下列命令归档。目录名取自 APK 清单。工具会比对已有签名、版本序号和网页内容，保留旧版，刷新版本记录和校验值。只有在代码审查和测试通过后再提交并推送。
+每次发布安卓新版时先更新版本号，重新构建和测试。以下命令中的路径、版本名、改动和 `X.Y` 要换成实际内容。归档工具会核对签名、版本序号和网页，保留旧版并更新记录及校验值。提交前也要把 README 中的下载链接指向新版本。
 
 ```powershell
-python release.py --apk "新版本.apk" --title "版本名称" --notes "本次改动"
-python release.py --check
+python -X utf8 release.py --apk "新版本.apk" --title "版本名称" --notes "本次改动"
+python -X utf8 release.py --check
 git add mobile release.py CHANGELOG.md releases README.md
 git diff --cached --stat
 git commit -m "发布新版本"
-git tag -a vX.Y -m "版本说明"
-git push --atomic origin main refs/tags/vX.Y
+git tag -a final-exam-review/vX.Y -m "版本说明"
+python -X utf8 publish.py
 ```
 
-将 `vX.Y` 换成实际版本。发布前同步更新 README 的下载入口。原始题库、第三方依赖和试题材料各自保留原有权利。
+原始题库、第三方依赖和试题材料各自保留原有权利。
