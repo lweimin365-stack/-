@@ -1,0 +1,6 @@
+<import src="../../templates/worker.wxml"/>
+<view class="wrap">
+  <view wx:if="{{list.length}}" class="demo">本机收藏的示例护工</view>
+  <block wx:for="{{list}}" wx:key="id"><template is="worker" data="{{person:item,service:''}}"/></block>
+  <view class="empty" wx:if="{{!list.length}}"><image src="/assets/heart.png"/>还没有收藏的护工<button class="secondary" bindtap="find">去找护工</button></view>
+</view>

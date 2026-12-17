@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/find/index",
+    "pages/shop/index",
+    "pages/orders/index",
+    "pages/me/index",
+    "pages/detail/index",
+    "pages/book/index",
+    "pages/order/index",
+    "pages/saved/index"
+  ],
+  "window": {
+    "backgroundColor": "#F5F8F7",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "护尔健"
+  },
+  "tabBar": {
+    "color": "#657775",
+    "selectedColor": "#087D6D",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home-on.png"
+      },
+      {
+        "pagePath": "pages/find/index",
+        "text": "找护工",
+        "iconPath": "assets/find.png",
+        "selectedIconPath": "assets/find-on.png"
+      },
+      {
+        "pagePath": "pages/shop/index",
+        "text": "商城",
+        "iconPath": "assets/shop.png",
+        "selectedIconPath": "assets/shop-on.png"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "订单",
+        "iconPath": "assets/orders.png",
+        "selectedIconPath": "assets/orders-on.png"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的",
+        "iconPath": "assets/me.png",
+        "selectedIconPath": "assets/me-on.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

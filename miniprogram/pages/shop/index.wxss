@@ -1,0 +1,6 @@
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20rpx;margin-top:28rpx}
+.product{padding:20rpx;margin:0}
+.art{background:linear-gradient(145deg,#eff9f6,#f6f7f1);border-radius:19rpx}
+.art image{width:190rpx;height:180rpx}
+.category{font-size:23rpx;color:#077462;margin:17rpx 0 4rpx}
+.spec{margin:10rpx 0 20rpx;min-height:78rpx}

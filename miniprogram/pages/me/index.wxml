@@ -1,0 +1,16 @@
+<view class="wrap">
+  <view class="row gap profile"><view class="center logo"><image src="/assets/brand.png"/></view>
+    <view><view class="h1">家属体验账户</view><view class="muted">本机体验 · 无需登录</view></view>
+  </view>
+  <view class="panel">
+    <navigator class="between entry" open-type="switchTab" url="/pages/orders/index"><view class="row gap"><image class="icon" src="/assets/orders.png"/>我的订单</view><view class="muted">{{orders}} 笔 <text class="chev"></text></view></navigator>
+    <navigator class="between entry" url="/pages/saved/index"><view class="row gap"><image class="icon" src="/assets/heart.png"/>收藏的护工</view><view class="muted">{{saved}} 位 <text class="chev"></text></view></navigator>
+    <view class="between entry" bindtap="viewGoods" role="button"><view class="row gap"><image class="icon" src="/assets/shop.png"/>用品清单</view><view class="muted">{{goods}} 件 <text class="chev"></text></view></view>
+  </view>
+  <view class="panel">
+    <view class="h3">关于护尔健体验版</view>
+    <view class="muted mt">你可以试用找护工、选择时段、模拟预约与评价。人物头像由 AI 生成，护工资料、评价、排班与价格均为示例。</view>
+    <view class="muted mt">体验数据只保存在当前设备。未接入真实护工、客服、支付和派单服务，请勿将模拟订单作为照护安排。</view>
+    <button class="outline mt" bindtap="clear">清空本机体验数据</button>
+  </view>
+</view>

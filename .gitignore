@@ -1,0 +1,14 @@
+project.private.config.json
+miniprogram_npm/
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.log
+.DS_Store
+.idea/
+.local/
+coverage/

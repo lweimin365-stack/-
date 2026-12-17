@@ -1,0 +1,5 @@
+.score{margin-top:10rpx}
+.bio{margin-top:18rpx;line-height:1.8}
+.save{width:105rpx;font-size:22rpx;color:#657775}
+.save image{margin:0 auto 5rpx;height:42rpx;width:42rpx}
+.dock .primary{width:302rpx}

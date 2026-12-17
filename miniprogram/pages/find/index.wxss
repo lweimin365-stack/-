@@ -1,0 +1,8 @@
+.filters{padding:20rpx 30rpx 6rpx;background:#fff;border-radius:0 0 28rpx 28rpx}
+.searchbar{border-radius:54rpx;background:#f2f6f5;height:84rpx;padding:0 28rpx}
+.searchbar input{font-size:28rpx;height:80rpx}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:16rpx;margin:26rpx 0 10rpx}
+.filter{min-height:83rpx;line-height:83rpx;padding:0 8rpx;font-size:27rpx}
+.extras{border-top:1px solid #f2f6f5}
+.extras .filter{font-size:25rpx}
+.result{margin:-13rpx 0 8rpx}

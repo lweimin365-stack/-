@@ -1,0 +1,36 @@
+<view class="wrap">
+  <block wx:if="{{order}}">
+    <view class="panel banner">
+      <view class="between"><view class="h1">{{status[order.state]}}</view><text class="tag">模拟订单</text></view>
+      <view class="mt">仅供流程体验，不产生真实服务或费用。</view>
+    </view>
+    <view class="panel">
+      <view class="row gap"><image class="portrait" src="{{order.avatar}}"/><view><view class="h3">{{order.name}} · {{order.service}}</view><view class="muted">{{order.id}}</view></view></view>
+      <view class="sep"></view>
+      <view class="line"><text class="key">服务对象</text>{{order.family}}</view>
+      <view class="line"><text class="key">预约日期</text>{{order.date}}</view>
+      <view class="line"><text class="key">服务时段</text>{{order.time}}</view>
+      <view class="line"><text class="key">服务地点</text>{{order.place}}</view>
+      <view class="line"><text class="key">照护需求</text><text class="val">{{needs}}</text></view>
+      <view class="sep"></view>
+      <view class="between"><view class="muted">¥{{order.price}} × {{order.hours}} 小时</view><view>预估 <text class="cost">¥{{order.total}}</text></view></view>
+    </view>
+    <view class="panel" wx:if="{{order.state==='review'}}">
+      <view class="h3">评价本次服务</view>
+      <view class="row mt">
+        <button wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="rating {{item<=stars?'star':'off'}}" data-stars="{{item}}" bindtap="rate" aria-label="{{item}}星">★</button>
+      </view>
+      <view class="wrapline mt">
+        <button class="chip {{item.checked?'on':''}}" wx:for="{{options}}" wx:key="name" data-name="{{item.name}}" bindtap="tag">{{item.name}}</button>
+      </view>
+      <button class="primary mt" bindtap="review" disabled="{{!stars}}">提交模拟评价</button>
+    </view>
+    <view class="panel" wx:if="{{order.review}}"><view class="h3">我的评价　<text class="star">{{order.review.stars}} 星</text></view><view wx:if="{{reviewTags}}" class="mt">{{reviewTags}}</view></view>
+    <view class="row gap" wx:if="{{steps[order.state]}}">
+      <button class="outline" wx:if="{{order.state!=='active'}}" bindtap="cancel">取消预约</button>
+      <button class="primary flex" bindtap="advance">{{steps[order.state].label}}</button>
+    </view>
+  </block>
+  <view wx:else class="empty">该订单不存在或已清除</view>
+  <button class="link mt" bindtap="orders">查看全部订单<text class="chev"></text></button>
+</view>

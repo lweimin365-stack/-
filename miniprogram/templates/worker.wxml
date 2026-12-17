@@ -1,0 +1,19 @@
+<template name="worker">
+  <view class="panel worker" hover-class="pressed" bindtap="openWorker" data-id="{{person.id}}" data-service="{{service}}" role="button" aria-label="{{person.name}}，查看详情">
+    <image class="avatar" mode="aspectFill" src="{{person.avatar}}"/>
+    <view class="flex">
+      <view class="between">
+        <view class="name">{{person.name}}</view>
+        <view class="rate"><text class="star">★</text> {{person.rating}} <text class="muted small"> · {{person.count}}单</text></view>
+      </view>
+      <view class="meta">{{person.years}}年经验　{{person.age}}岁　{{person.zones[0]}}等{{person.zones.length}}区</view>
+      <view class="tags">
+        <text wx:for="{{person.types}}" wx:key="id" class="tag">{{item.name}}</text>
+      </view>
+      <view class="between bottom">
+        <view><text class="cost"><text class="muted" style="color:inherit">¥</text>{{person.price}}</text><text class="muted"> / 小时</text></view>
+        <view class="more">看详情</view>
+      </view>
+    </view>
+  </view>
+</template>

@@ -1,0 +1,25 @@
+<import src="../../templates/worker.wxml"/>
+<view class="filters">
+  <view class="row gap searchbar">
+    <image src="/assets/search.png" class="icon"/>
+    <input class="flex" value="{{filter.keyword}}" placeholder="搜索护工、区域或服务" maxlength="24" bindinput="type" confirm-type="search"/>
+  </view>
+  <view class="types">
+    <button wx:for="{{services}}" wx:key="id" class="chip {{item.id===filter.service?'on':''}}" data-id="{{item.id}}" bindtap="choose">{{item.name}}</button>
+  </view>
+  <view class="between">
+    <picker range="{{choices.area}}" value="{{filter.area}}" bindchange="select" data-key="area"><view class="filter {{filter.area?'green':''}}">{{choices.area[filter.area]}}<text class="down"></text></view></picker>
+    <picker range="{{choices.sort}}" value="{{filter.sort}}" bindchange="select" data-key="sort"><view class="filter {{filter.sort?'green':''}}">{{choices.sort[filter.sort]}}<text class="down"></text></view></picker>
+    <button class="filter {{more||filter.max||filter.gender||filter.years?'green':''}}" bindtap="expand">{{more?'收起筛选':'更多筛选'}}<text class="down"></text></button>
+  </view>
+  <view wx:if="{{more}}" class="between extras">
+    <picker wx:for="{{['gender','years','max']}}" wx:key="*this" range="{{choices[item]}}" value="{{filter[item]}}" bindchange="select" data-key="{{item}}">
+      <view class="filter {{filter[item]?'green':''}}">{{choices[item][filter[item]]}}<text class="down"></text></view>
+    </picker>
+  </view>
+</view>
+<view class="wrap">
+  <view class="between result"><view class="muted">{{city}} · {{results.length}} 位护工（示例）</view><button class="link" bindtap="reset">重置筛选</button></view>
+  <block wx:for="{{results}}" wx:key="id"><template is="worker" data="{{person:item,service:filter.service}}"/></block>
+  <view class="empty" wx:if="{{!results.length}}"><image src="/assets/find.png"/>没有符合条件的护工<button class="secondary" bindtap="reset">查看全部</button></view>
+</view>

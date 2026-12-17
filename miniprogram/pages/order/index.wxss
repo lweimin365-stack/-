@@ -1,0 +1,4 @@
+.banner{color:#125f52;background:linear-gradient(120deg,#d6f5e9,#e8f7ef)}
+.portrait{height:100rpx;width:100rpx;border-radius:16rpx}
+.rating{width:90rpx;font-size:58rpx}
+.off{color:#c6d5d1}

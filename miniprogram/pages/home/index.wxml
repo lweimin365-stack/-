@@ -1,0 +1,37 @@
+<import src="../../templates/worker.wxml"/>
+<view class="home">
+  <view class="mast row" style="padding-top:{{top}}px">
+    <view class="row" style="height:{{height}}px">
+      <image class="brand" src="/assets/brand.png"/>
+      <text class="brand-name">护尔健</text>
+      <text class="divider"></text><image class="loc" src="/assets/pin.png"/><text class="city">{{city}}</text>
+      <text class="pilot">体验版</text>
+    </view>
+  </view>
+  <view class="wrap">
+    <view class="hero">
+      <image class="scene" src="/assets/care.jpg" mode="aspectFill"/>
+      <view class="wash"></view>
+      <view class="copy">
+        <view class="headline">为家人找护工</view>
+        <view class="sub">用心照护，安心陪伴</view>
+        <button class="primary cta" bindtap="choose">立即找护工 <text class="chev"></text></button>
+      </view>
+    </view>
+    <view class="service-row between">
+      <button class="service" wx:for="{{services}}" wx:key="id" data-id="{{item.id}}" bindtap="choose">
+        <view class="art {{item.id}} center"><image src="/assets/{{item.id}}.png"/></view>
+        <view>{{item.name}}</view>
+      </button>
+    </view>
+    <view class="between section">
+      <view class="row"><view class="h2">推荐护工</view><text class="sample">示例资料</text></view>
+      <button class="link" bindtap="choose">查看全部<text class="chev"></text></button>
+    </view>
+    <view class="between sorts">
+      <button wx:for="{{sorts}}" wx:key="*this" class="sort {{sort===index?'selected':''}}" data-index="{{index}}" bindtap="sortBy">{{item}}</button>
+    </view>
+    <block wx:for="{{workers}}" wx:key="id"><template is="worker" data="{{person:item,service:''}}"/></block>
+    <view class="footnote">体验版仅展示虚构资料，不提供实际预约服务</view>
+  </view>
+</view>

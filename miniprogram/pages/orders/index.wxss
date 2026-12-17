@@ -1,0 +1,4 @@
+.tabs{background:white;white-space:nowrap;width:100%}
+.tab{display:inline-block;padding:25rpx 24rpx;color:#637876;font-size:28rpx}
+.chosen{color:#067665;border-bottom:5rpx solid #087e6c;font-weight:650}
+.portrait{width:116rpx;height:122rpx;border-radius:19rpx}

@@ -1,0 +1,33 @@
+<view wx:if="{{worker}}" class="wrap hasdock">
+  <view class="demo">体验资料为虚构示例，头像由 AI 生成，未进行真人认证。</view>
+  <view class="panel">
+    <view class="row gap">
+      <image class="avatar" src="{{worker.avatar}}" mode="aspectFill"/>
+      <view class="flex">
+        <view class="h1">{{worker.name}}</view>
+        <view class="muted">{{worker.gender}} · {{worker.age}}岁 · {{worker.years}}年照护经验</view>
+        <view class="row gap score"><text class="star">★ {{worker.rating}}</text><text class="muted">已服务 {{worker.count}} 单</text></view>
+      </view>
+    </view>
+    <view class="sep"></view>
+    <view class="muted">{{city}} · {{zones}}</view>
+    <view class="bio">{{worker.intro}}</view>
+  </view>
+  <view class="panel">
+    <view class="h3">选择服务</view>
+    <view class="wrapline mt"><button class="chip {{item.id===type.id?'on':''}}" wx:for="{{worker.types}}" wx:key="id" data-index="{{index}}" bindtap="choose">{{item.name}}</button></view>
+    <view class="mt">{{type.desc}}</view>
+    <view class="muted mt">可选开始时间　{{times}}</view>
+    <view class="muted">每周{{rest}}休息，具体余量见预约页</view>
+  </view>
+  <view class="panel">
+    <view class="h3">家属评价 <text class="muted">（示例）</text></view>
+    <view class="bio">{{worker.comment}}</view>
+  </view>
+  <view class="dock between gap">
+    <button class="save" bindtap="favorite"><image src="/assets/{{saved?'heart-on':'heart'}}.png"/>{{saved?'已收藏':'收藏'}}</button>
+    <view class="flex"><text class="cost">¥{{worker.price}}</text><text class="muted"> / 小时</text></view>
+    <button class="primary" bindtap="book">模拟预约</button>
+  </view>
+</view>
+<view class="empty" wx:else>未找到护工资料</view>

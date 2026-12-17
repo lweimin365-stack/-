@@ -1,0 +1,15 @@
+<view class="wrap">
+  <view class="h1">照护用品</view>
+  <view class="muted">可将示例用品加入备忘清单，暂不支持购买。</view>
+  <view class="row gap mt"><button class="chip {{only?'':'on'}}" bindtap="all">全部用品</button><button class="chip {{only?'on':''}}" bindtap="saved">我的清单（{{count}}）</button></view>
+  <view class="grid">
+    <view class="panel product" wx:for="{{list}}" wx:key="id">
+      <view class="art center"><image src="/assets/{{item.id}}.png" mode="aspectFit"/></view>
+      <view class="category">{{item.category}}</view>
+      <view class="h3">{{item.name}}</view>
+      <view class="muted spec">{{item.spec}}</view>
+      <button class="{{item.saved?'outline':'secondary'}} compact" bindtap="toggle" data-id="{{item.id}}">{{item.saved?'移出清单':'加入清单'}}</button>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!list.length}}">还没添加用品<button class="secondary" bindtap="all">浏览用品</button></view>
+</view>

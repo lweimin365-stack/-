@@ -1,0 +1,38 @@
+<view class="wrap hasdock" wx:if="{{worker}}">
+  <view class="demo">仅供体验，使用预设地点和称谓，不收集个人联系方式。</view>
+  <view class="panel">
+    <view class="row gap">
+      <image src="{{worker.avatar}}" class="mini"/>
+      <view class="flex"><view class="h3">{{worker.name}}</view><view class="muted">{{worker.years}}年经验 · ¥{{worker.price}}/小时</view></view>
+    </view>
+    <view class="wrapline mt"><button class="chip {{form.service===item.id?'on':''}}" wx:for="{{worker.types}}" wx:key="id" data-key="service" data-value="{{item.id}}" bindtap="choose">{{item.name}}</button></view>
+    <view class="muted mt">{{type.desc}}</view>
+  </view>
+  <view class="panel">
+    <view class="h3">为谁预约</view>
+    <view class="wrapline mt"><button class="chip {{form.family===item?'on':''}}" wx:for="{{family}}" wx:key="*this" data-key="family" data-value="{{item}}" bindtap="choose">{{item}}</button></view>
+    <view class="h3 mt">服务地点</view>
+    <view class="wrapline mt"><button class="chip {{form.zone===item?'on':''}}" wx:for="{{worker.zones}}" wx:key="*this" data-key="zone" data-value="{{item}}" bindtap="choose">{{item}}</button></view>
+    <view class="muted mt">{{city}} · {{form.zone}} · 示例{{type.place}}</view>
+  </view>
+  <view class="panel">
+    <picker range="{{days}}" range-key="label" value="{{day}}" bindchange="pick">
+      <view class="between date"><view class="h3">服务日期</view><view class="green">{{days[day].label}}<text class="chev"></text></view></view>
+    </picker>
+    <view class="muted">可选未来两周的出勤日</view>
+    <view class="h3 mt">服务时长</view>
+    <view class="row gap mt"><button class="chip flex {{form.hours===item?'on':''}}" wx:for="{{durations}}" wx:key="*this" data-key="hours" data-value="{{item}}" bindtap="choose">{{item}} 小时</button></view>
+    <view class="h3 mt">可约时段</view>
+    <view class="wrapline mt"><button class="chip {{index===slot?'on':''}}" wx:for="{{slots}}" wx:key="start" data-index="{{index}}" bindtap="pickTime">{{item.label}}</button></view>
+    <view class="muted" wx:if="{{!slots.length}}">当日无可约时段，请更换日期或时长</view>
+  </view>
+  <view class="panel">
+    <view class="h3">照护需求 <text class="muted">选填，可多选</text></view>
+    <view class="wrapline mt"><button class="chip {{item.selected?'on':''}}" wx:for="{{options}}" wx:key="name" data-name="{{item.name}}" bindtap="toggleNeed">{{item.name}}</button></view>
+  </view>
+  <view class="between dock gap">
+    <view><view class="muted">¥{{worker.price}} × {{form.hours}} 小时</view><view class="bold">预估 <text class="cost">¥{{worker.price*form.hours}}</text></view></view>
+    <button class="primary" disabled="{{busy||slot===-1}}" bindtap="submit">{{slot===-1?'请先选择时段':'提交模拟预约'}}</button>
+  </view>
+</view>
+<view class="empty" wx:else>未找到护工资料</view>

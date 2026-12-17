@@ -1,0 +1,27 @@
+.home{background:linear-gradient(180deg,#d9f6ed 0,#f1faf6 440rpx,#f5f8f7 760rpx);min-height:100vh}
+.mast{padding-left:30rpx}
+.brand{width:57rpx;height:57rpx;margin-right:9rpx}
+.brand-name{font-size:39rpx;font-weight:750;letter-spacing:2rpx;color:#10473e}
+.divider{height:26rpx;width:2rpx;background:#add4c8;margin:0 20rpx}
+.loc{width:29rpx;height:29rpx;margin-right:6rpx}
+.city{color:#365b52;font-size:28rpx}
+.pilot{font-size:21rpx;color:#287869;border:1rpx solid #95cabe;border-radius:10rpx;line-height:1.5;padding:0 9rpx;margin-left:13rpx}
+.hero{height:330rpx;background:#d8f5e7;border-radius:34rpx;overflow:hidden;position:relative;box-shadow:0 6rpx 20rpx rgba(25,95,74,.04)}
+.scene,.wash{height:100%;position:absolute;right:0;top:0;width:55%}
+.wash{background:linear-gradient(90deg,#d8f5e7,rgba(216,245,231,.68) 12%,rgba(216,245,231,0) 36%)}
+.copy{position:relative;padding:48rpx 0 0 34rpx}
+.headline{color:#123f34;font-size:45rpx;font-weight:750;letter-spacing:1rpx}
+.sub{font-size:26rpx;color:#427165;letter-spacing:1rpx;margin-top:4rpx}
+.cta{margin-top:41rpx;width:248rpx;font-size:29rpx;min-height:78rpx;padding:0;background:linear-gradient(105deg,#099781,#017967);box-shadow:0 10rpx 19rpx rgba(0,118,97,.14)}
+.cta .chev{margin-left:18rpx}
+.service-row{padding:36rpx 0 18rpx}
+.service{width:20%;font-size:25rpx;color:#23433d;white-space:nowrap}
+.art{width:99rpx;height:99rpx;margin:0 auto 13rpx;border-radius:34rpx}
+.art image{width:76rpx;height:76rpx}
+.hospital{background:#e3efff}.house{background:#d9f6ec}.support{background:#fff0db}.rehab{background:#eeeaff}.clinic{background:#ffe8e5}
+.section{margin:18rpx 0 14rpx}
+.section .h2{font-size:38rpx}
+.sample{font-size:22rpx;color:#637a74;margin-left:16rpx}
+.sorts{margin:0 0 22rpx}
+.sort{font-size:25rpx;line-height:62rpx;color:#516763;min-width:158rpx;border-radius:48rpx;background:white}
+.sort.selected{color:#057964;background:#d9f2eb;font-weight:650}

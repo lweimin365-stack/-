@@ -1,0 +1,6 @@
+.wrap{background:linear-gradient(#dcf6ed,#f5f8f7 480rpx)}
+.profile{padding:38rpx 6rpx 52rpx}
+.logo{width:124rpx;height:124rpx;background:white;border-radius:50%;margin-right:10rpx}
+.logo image{width:86rpx;height:86rpx}
+.entry{height:98rpx;border-bottom:1px solid #edf1f0}
+.entry:last-child{border:0}
