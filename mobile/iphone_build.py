@@ -17,6 +17,7 @@ assert len(scripts)==4
 core=scripts[-1]
 assert len(json.loads(scripts[-2][len('var bank='):-1])['questions'])==345
 assert len(json.loads(read('build/os-bank.json'))['questions'])==52
+assert len(json.loads(read('build/mcu-bank.json'))['questions'])==174
 def sub(a,b,n=1):
     global core
     count=core.count(a)
@@ -57,7 +58,8 @@ sub(" el('labSeek').value=time;"," iSayTick(m);\n el('labSeek').value=time;")
 sub('导出 WebM 视频','导出视频',core.count('导出 WebM 视频'))
 sub("请更新系统 WebView 后重新进入。","请更新 iOS 后重试。")
 sub('离线题库 · 学习记录保存在此设备','学习记录保存在当前设备')
-sub("var isOS=false;",read('iphone.js')+'\nvar isOS=false;')
+sub("var courses={",read('iphone.js')+'\nvar courses={')
+sub("var isOS=courseId", "if(iCourse)courseId=iCourse;\nvar isOS=courseId")
 sub('draw(0)\n})();','draw(0);iInit()\n})();')
 doc=doc.replace('<script>'+scripts[-1]+'</script>','<script>'+core+'</script>')
 doc=doc.replace("'sha256-"+digest(scripts[-1])+"'", "'sha256-"+digest(core)+"'")
@@ -78,12 +80,12 @@ draw.polygon([(540,337),(686,278),(854,278),(854,722),(675,722),(540,774)],fill=
 draw.polygon([(660,265),(754,265),(754,488),(707,450),(660,488)],fill='#f9bd62')
 for y in (422,516,610):draw.line([(236,y),(337,y),(422,y+33)],fill='#2a7a6a',width=30,joint='curve')
 for n,file in [(180,'apple-touch-icon.png'),(192,'icon-192.png'),(512,'icon-512.png')]:icon.resize((n,n),Image.Resampling.LANCZOS).save(site/file)
-put(site/'app.webmanifest',dump(dict(name='期末刷题 · 数据库与操作系统',short_name='期末刷题',id='./',start_url='./',scope='./',display='standalone',lang='zh-CN',background_color='#f4f6f3',theme_color='#f4f6f3',icons=[{'src':f'./icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':'any maskable'} for n in (192,512)])))
+put(site/'app.webmanifest',dump(dict(name='期末刷题 · 数据库、操作系统与单片机',short_name='期末刷题',id='./',start_url='./',scope='./',display='standalone',lang='zh-CN',background_color='#f4f6f3',theme_color='#f4f6f3',icons=[{'src':f'./icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':'any maskable'} for n in (192,512)])))
 (site/'print').mkdir(exist_ok=True)
 pdf={}
-for n in range(1,15):
+for n in range(1,21):
     f=Path('assets/print/v%d.pdf'%n);shutil.copyfile(f,site/'print'/f.name);pdf[str(n)]=b64(f.read_bytes())
-files=['index.html','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']+['print/v%d.pdf'%v for v in range(1,15)]
+files=['index.html','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']+['print/v%d.pdf'%v for v in range(1,21)]
 sig=hashlib.sha256(read('iphone-worker.js').encode())
 for f in files:sig.update((site/f).read_bytes())
 put(site/'sw.js',read('iphone-worker.js').replace('/*VERSION*/',sig.hexdigest()[:14]).replace('/*FILES*/',dump(files)))
@@ -97,7 +99,7 @@ body=read('iphone-container.js').replace('__DIGEST__',hashlib.sha256(payload.enc
 script={'name':'期末刷题','script':body,'icon':{'glyph':'book-open','color':'teal'},'always_run_in_app':True,'share_sheet_inputs':[],'types':['public.json']}
 put(Path('build/iphone-import.js'),body)
 with zipfile.ZipFile(dest/'期末刷题-iPhone离线包.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
-    z.writestr('期末刷题.scriptable',dump(script));z.writestr('双科题库.json',payload);z.writestr('使用说明.txt',read('iphone-guide.txt'))
+    z.writestr('期末刷题.scriptable',dump(script));z.writestr('三科题库.json',payload);z.writestr('使用说明.txt',read('iphone-guide.txt'))
     z.writestr('备用导入/期末刷题.js',body)
 with zipfile.ZipFile(dest/'期末刷题-iPhone离线包.zip') as z:assert z.testzip() is None
 print('iPhone checked',len(doc.encode()),len(payload.encode()),sig.hexdigest()[:14])

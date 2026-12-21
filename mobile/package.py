@@ -62,11 +62,11 @@ with zipfile.ZipFile(apk) as z:
     assert z.testzip() is None and z.read('assets/index.html')==Path('assets/index.html').read_bytes()
     assert z.read('classes.dex').startswith(b'dex\n')
     assert z.read('assets/lab-sql.json')==Path('assets/lab-sql.json').read_bytes()
-    for v in range(1,15):
+    for v in range(1,21):
         file=f'assets/print/v{v}.pdf'
         assert z.read(file)==Path(file).read_bytes() and z.read(file).startswith(b'%PDF')
     print(z.namelist())
-dest=Path(f'../output/mobile/期末刷题-{version}数据库与操作系统.apk')
+dest=Path(f'../output/mobile/期末刷题-{version}三科版.apk')
 dest.parent.mkdir(parents=True,exist_ok=True)
 shutil.copyfile(apk,dest)
 with zipfile.ZipFile(dest.with_suffix('.zip'),'w',compression=zipfile.ZIP_DEFLATED) as z:

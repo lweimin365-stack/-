@@ -22,7 +22,7 @@ function localError(){
 }
 function startArchive(){
  try{
-  var job=indexedDB.open('database.study.memories'+(isOS?'.os':''),1);
+  var job=indexedDB.open('database.study.memories'+courseSuffix,1);
   job.onupgradeneeded=function(){job.result.createObjectStore('turns',{keyPath:'id'})};
   job.onerror=localError;job.onblocked=localError;
   job.onsuccess=function(){
@@ -64,7 +64,7 @@ function makeTurn(st,question,answer){
  if(!key){
    var line=(title+' '+question.slice(0,80)).toLowerCase();
    var matches=[['close','闭包'],['key','候选码|主码|主键'],['bcnf','bcnf'],['normal','范式|3nf|2nf'],['filter','having|where'],['group','分组|group by'],['join','自然连接'],['sub','嵌套|exists'],['view','视图'],['idx','索引'],['dead','死锁'],['er','e-r|实体联系图'],['level','封锁协议'],['log','日志'],['arch','三级模式|外模式|内模式'],['fd','函数依赖'],['sql','sql']];
-   if(isOS)matches=pointKeys.map(function(k){return [k,bank.aliases[k].toLowerCase()]});
+   if(!isDB)matches=pointKeys.map(function(k){return [k,bank.aliases[k].toLowerCase()]});
    matches.some(function(m){if(new RegExp(m[1]).test(line)){key=m[0];return true}})
  }
  var topic=key?points[key].name:s.kind==='free'?'自由提问':s.name;

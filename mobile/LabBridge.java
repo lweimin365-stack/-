@@ -80,23 +80,27 @@ public final class LabBridge {
         }catch(Exception ignored){return "";}
     }
 
-    @JavascriptInterface public boolean exportVideo(String data){return saveFile(data,false);}
-    @JavascriptInterface public boolean exportDeck(String data){return saveFile(data,true);}
-    private synchronized boolean saveFile(String data,final boolean deck){
+    @JavascriptInterface public boolean exportVideo(String data){return saveFile(data,false,false);}
+    @JavascriptInterface public boolean exportDeck(String data){return saveFile(data,true,false);}
+    @JavascriptInterface public boolean exportNotes(String text){
+        if(text==null||text.length()>5000000)return false;
+        return saveFile(Base64.encodeToString(("\uFEFF"+text).getBytes(java.nio.charset.StandardCharsets.UTF_8),Base64.NO_WRAP),false,true);
+    }
+    private synchronized boolean saveFile(String data,final boolean deck,final boolean notes){
         if(pending!=null||data==null||data.length()>24000000)return false;
         try{
             byte[] bytes=Base64.decode(data,Base64.DEFAULT);
-            if(bytes.length<128)return false;
+            if(!notes&&bytes.length<128)return false;
             if(deck){
                 if(bytes[0]!=0x50||bytes[1]!=0x4b||bytes[2]!=3||bytes[3]!=4)return false;
-            }else if(bytes[0]!=0x1a||bytes[1]!=0x45||bytes[2]!=(byte)0xdf||bytes[3]!=(byte)0xa3)return false;
+            }else if(!notes&&(bytes[0]!=0x1a||bytes[1]!=0x45||bytes[2]!=(byte)0xdf||bytes[3]!=(byte)0xa3))return false;
             pending=bytes;
             host.runOnUiThread(new Runnable(){public void run(){
                 try{
                     Intent it=new Intent(Intent.ACTION_CREATE_DOCUMENT);
-                    it.setType(deck?"application/vnd.openxmlformats-officedocument.presentationml.presentation":"video/webm");
+                    it.setType(notes?"text/plain":deck?"application/vnd.openxmlformats-officedocument.presentationml.presentation":"video/webm");
                     it.addCategory(Intent.CATEGORY_OPENABLE);
-                    it.putExtra(Intent.EXTRA_TITLE,(deck?"期末课件-":"期末视频-")+System.currentTimeMillis()+(deck?".pptx":".webm"));
+                    it.putExtra(Intent.EXTRA_TITLE,(notes?"期末复习资料-":deck?"期末课件-":"期末视频-")+System.currentTimeMillis()+(notes?".txt":deck?".pptx":".webm"));
                     host.startActivityForResult(it,SAVE);
                 }catch(Exception error){pending=null;report(0);}
             }});

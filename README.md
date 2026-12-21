@@ -1,12 +1,14 @@
 # 期末刷题
 
-数据库原理和操作系统的双科复习工具。共 397 道题，支持逐题解析、错题和收藏、术语速查、分卷背题、打印、AI 答疑、实验和讲解课件。
+[打开网页版](https://lweimin365-stack.github.io/-/) · [直接复习单片机](https://lweimin365-stack.github.io/-/?course=mcu) · [单片机 174 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v20.pdf)
+
+数据库原理、操作系统与单片机原理与应用的三科复习工具。共 571 道题，支持逐题解析、错题和收藏、术语速查、分卷背题、打印、AI 答疑、实验和讲解课件。
 
 ## 下载和版本记录
 
-- [下载安卓 1.7 双科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.7/Final-Exam-Review-v1.7.apk)（安卓 7.0 及以上）
-- [查看 1.0 至 1.7 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
-- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.7 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.7/mobile)
+- [下载安卓 1.8 三科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.8/Final-Exam-Review-v1.8.apk)（安卓 7.0 及以上）
+- [查看 1.0 至 1.8 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
+- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.8 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.8/mobile)
 
 本项目在独立的 `final-exam-review` 分支中。下载本分支源码可用 [项目 ZIP](https://github.com/lweimin365-stack/-/archive/refs/heads/final-exam-review.zip)。如需保留版本历史，请使用下面的命令。
 
@@ -16,7 +18,7 @@ cd Final-Exam-Review
 git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 ```
 
-早期版本按原 APK 归档，历史提交时间对应整理时间。每个版本的 `index.html` 都直接来自该版 APK，保留了实际发布的 HTML、CSS、JavaScript 和题库。1.0 至 1.6 没有留存各自独立的安卓 Java 工程。1.7 起提供可编辑的完整项目，主分支还包含后续 iPhone 适配。仓库未启用网页托管。
+早期版本按原 APK 归档，历史提交时间对应整理时间。每个版本的 `index.html` 都直接来自该版 APK，保留了实际发布的 HTML、CSS、JavaScript 和题库。1.0 至 1.6 没有留存各自独立的安卓 Java 工程。1.7 起提供可编辑的完整项目，本分支还包含 iPhone 适配。网页版由 GitHub Pages 从独立分支 `final-exam-review-web` 发布。
 
 ## 功能
 
@@ -24,8 +26,20 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 | --- | --- | --- |
 | 数据库原理 | 10 卷、345 题 | 可编辑 SQLite、成绩筛选、候选码和死锁推演 |
 | 操作系统 | 6 章、52 题 | 作业调度、分页置换、磁盘调度、信号量与银行家算法 |
+| 单片机原理与应用 | 7 章、25 个知识点、174 题 | 端口指令、计数与中断、串口、数码管、矩阵键盘和接口芯片 |
 
-两门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
+三门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
+
+## 使用网页和导入资料
+
+手机、平板和电脑可以直接打开网页。首次加载请保持联网，等到“离线题库已就绪”。iPhone 用 Safari 的共享菜单添加到主屏幕。不同设备、浏览器和安装方式分别保存进度。清理浏览器数据可能清除个人资料。
+
+1. 选择课程，进入“导入复习资料”。可多选 PPTX、DOCX、PDF、常见图片、TXT、Markdown 和 CSV，也可以粘贴文字。旧版 PPT 和 DOC 只尝试恢复文字，顺序或编码有误时建议另存为 PDF。
+2. 核对页码、幻灯片或段落编号，取消不需要的部分。图文混排的 PDF 可在选择文件前勾选图像预览。手稿照片或扫描件可手动补录，也可以配置支持图片的接口，确认后发送所选图片进行识别。公式和数值请对照原稿检查。
+3. “本机生成复习卡”根据原文、标题和课程知识点整理。选择“AI 拆解知识点和重点题”会先显示服务商、处理范围和预计调用次数，确认后分批发送文字。AI 可能出错，建议对照来源复习。网页接口须允许浏览器跨域访问，密钥仅在当前页面内存中保留。
+4. 卡片可标重点、遮住答案自测、追问 AI、导出文本。网页版支持打印或存为 PDF。保存的资料按科目隔离，导入的私人文件不会进入公开仓库。复习卡包含原文摘录，使用共享设备时请及时清理。
+
+单片机保留原题编号和程序。部分参考答案和程序存在歧义，题内会标出核对提醒与补充写法。仿真使用经典 12T 教学模型，端口实验只支持界面列出的语句，完整 C51 工程还需专用编译器和硬件验证。
 
 ## 源码与构建
 
@@ -42,13 +56,14 @@ npm install
 python -X utf8 mobile/extract.py
 node mobile/make-print.cjs
 node mobile/make-os-print.cjs
+node mobile/make-os-print.cjs --mcu
 python -X utf8 mobile/merge-print.py
 python -X utf8 mobile/iphone_build.py
 python -m pip install --target mobile/build/iphone-deps segno==1.6.6
 python -X utf8 mobile/iphone-dist.py
 ```
 
-网页和 14 份打印材料生成在 `mobile/assets/`。iPhone 输出在 `output/iPhone/`。HTTPS 网站包和 Scriptable 离线包是两种独立的方式。局域网预览可使用生成的启动脚本，普通 HTTP 页面不接收 API 密钥。
+网页和 20 份打印材料生成在 `mobile/assets/`。iPhone 输出在 `output/iPhone/`。HTTPS 网站包和 Scriptable 离线包是两种独立的方式。局域网预览可使用生成的启动脚本，普通 HTTP 页面不接收 API 密钥。
 
 安卓构建前应先按上面的步骤生成打印材料。以下命令生成供开发者自行签名的 APK。
 
@@ -69,9 +84,13 @@ node mobile/test-os.cjs
 npx playwright install webkit
 node mobile/test-iphone.cjs
 node mobile/test-iphone-container.cjs
+node mobile/test-mcu.cjs
+python -X utf8 publish_web.py --check
 ```
 
 浏览器和模拟容器测试不能覆盖所有手机硬件或第三方服务的行为。语音和录制能力受设备影响。
+
+单片机结构化内容已纳入项目，普通构建无需原文件。需要从相同格式的原稿重新提取时，可安装 python-docx 1.2.0 并运行 `python -X utf8 mobile/import_mcu.py "原题库.docx"`，然后核对 `mcu-lessons.txt` 和 `mcu_bank.py` 中的原题号。导入功能使用随课件库打包的 JSZip，以及 `mobile/vendor` 下的 PDF.js 5.6.205 和 CFB 1.2.2，对应许可证同目录保留。
 
 ## 如何登记后续更新
 
@@ -88,5 +107,7 @@ git commit -m "发布新版本"
 git tag -a final-exam-review/vX.Y -m "版本说明"
 python -X utf8 publish.py
 ```
+
+网页版更新时，完成上面的构建和校验，确认发布目录后运行 `python -X utf8 publish_web.py`。它只提交经过检查的网页文件和打印材料到网站分支，保留历史。源码推送与网站部署可分别执行。
 
 原始题库、第三方依赖和试题材料各自保留原有权利。

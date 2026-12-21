@@ -33,6 +33,7 @@ var osScenes={
  mmap:['两进程共享映射同一文件区间','两进程都用私有写时复制映射','写入可共享，仍需同步','写入私有副本，不直接共享修改']
 };
 function osConfig(k,id){
+ if(isMCU)return mcuConfig(k,id);
  function spec(type,title,hint,code,modes){return {type:type,title:title,hint:hint,code:code,modes:modes||[]}}
  if(k==='schedule'||k==='turn'){
   var second=id==='os4q2';
@@ -72,9 +73,9 @@ function osLabDraw(p){
  var body=el('labBody'),q=B[p.qid],pt=points[p.k],c=p.cfg,d=p.d;
  body.innerHTML='<section class="osPanel"><small>'+esc(q?q.label+' · '+pt.name:'第 '+pt.ch+' 章 · '+pt.name)+'</small><h3>'+esc(c.title)+'</h3>'+
  (q?'<details><summary>展开原题和已知条件</summary>'+esc(q.stem)+(q.g?'<div class="material">'+bank.groups[q.g]+'</div>':'')+'</details>':'')+
- (c.modes.length?'<label>'+(c.type==='scene'?'情境条件':'选择算法')+'<select id="osMode" class="field">'+c.modes.map(function(m,i){return '<option value="'+i+'"'+selected(i,d.mode)+'>'+esc(m)+'</option>'}).join('')+'</select></label>':'')+
+ (c.modes.length?'<label>'+(isMCU?'实验模式':c.type==='scene'?'情境条件':'选择算法')+'<select id="osMode" class="field">'+c.modes.map(function(m,i){return '<option value="'+i+'"'+selected(i,d.mode)+'>'+esc(m)+'</option>'}).join('')+'</select></label>':'')+
  '<p class="osTip">'+esc(c.hint)+'</p>'+
- (c.code?'<label>'+(c.type==='pv'?'同步指令':'输入数据')+'<textarea class="field" id="osCode" rows="'+Math.max(2,d.code.split('\n').length)+'" spellcheck="false" autocapitalize="off" maxlength="1600">'+esc(d.code)+'</textarea></label>':'')+
+ (c.code?'<label>'+(isMCU?'修改后点运行':c.type==='pv'?'同步指令':'输入数据')+'<textarea class="field" id="osCode" rows="'+Math.max(2,d.code.split('\n').length)+'" spellcheck="false" autocapitalize="off" maxlength="1600">'+esc(d.code)+'</textarea></label>':'')+
  '<div class="osControls">'+btn('osRun',aiIcon('Play')+' 运行')+(p.qid==='os4q2'?btn('osZero','同时到达'):'')+btn('osReset','还原')+'</div></section><div id="osOut" aria-live="polite"></div>';
  function invalidate(){p.result=null;el('osOut').innerHTML=''}
  if(el('osCode'))el('osCode').oninput=function(){d.code=this.value;invalidate()};
@@ -84,12 +85,13 @@ function osLabDraw(p){
 function osOutput(p){
  var r=p.result;
  el('osOut').innerHTML='<div class="simVerdict"><small>运行结果 · '+esc(r.label)+'</small><strong>'+esc(r.summary)+'</strong></div>'+
+ (isMCU?mcuDisplay(r):'')+
  (r.flow?'<div class="osFlow">'+r.flow.map(function(x){return '<span style="flex:'+x[1]+'">'+esc(x[0])+'<small>'+x[2]+'–'+x[3]+'</small></span>'}).join('')+'</div>':'')+
  btn('osSave',aiIcon('Clapperboard')+'生成视频并记入实验记录','filmLink')+
  r.steps.map(function(s,i){return '<div class="osSteps"><b>'+(i+1)+' · '+esc(s.name)+'</b><pre>'+esc(s.code)+'</pre>'+labTable(s.table)+'<p>'+esc(s.note)+'</p></div>'}).join('')
 }
 function osAction(a){
- if(!isOS||!a[0].startsWith('os'))return false;
+ if(isDB||!a[0].startsWith('os'))return false;
  var p=labPage;
  if(!p||p.view!=='os')return false;
  if(a[0]==='osSave'){if(p.result)labRun();return true}
@@ -105,6 +107,7 @@ function osRecord(p){
  return {id:now.toString(36)+'-'+Math.random().toString(36).slice(2),time:now,sim:'os',k:p.k,title:points[p.k].name,qid:p.qid,label:r.label,mode:'本机仿真',summary:r.summary,steps:r.steps,settings:Object.assign({},p.d)}
 }
 function osEvaluate(p){
+ if(isMCU)return mcuEvaluate(p);
  var d=p.d,k=p.k,c=p.cfg,m=c.modes[d.mode]||points[k].name,steps=[],flow=null;
  function requireThat(ok,msg){if(!ok)throw Error(msg||'格式不符，请对照输入说明或点还原。')}
  function add(name,code,table,note){steps.push(simStep(name,String(code),table.map(function(row){return row.map(String)}),note))}

@@ -14,7 +14,7 @@ function filmSetup(p){
  el('labBody').innerHTML=studioSwitch(p)+'<div class="filmTitle"><small>'+esc(s.label)+'</small><h2>'+esc(s.name)+'</h2></div>'+
  '<div class="filmTags">'+keys.map(function(k){return '<span>'+esc(points[k].name)+'</span>'}).join('')+'</div>'+
  '<h3 class="filmH">讲解重点</h3><div class="labOptions">'+['从零讲起','考前速记'].map(function(t,i){return btn('filmStyle:'+i,t,p.style===i?'on':'')}).join('')+'</div>'+
- '<label class="filmH" for="filmFocus">想多讲哪一步？<small>选填</small></label><textarea id="filmFocus" maxlength="300" rows="2" class="field" placeholder="'+(q?'例如，为什么不能选另一个答案？':isOS?'例如，跟着一个程序从启动讲到结束':'例如，用一张成绩表串起本章知识点')+'">'+esc(p.focus||'')+'</textarea>'+
+ '<label class="filmH" for="filmFocus">想多讲哪一步？<small>选填</small></label><textarea id="filmFocus" maxlength="300" rows="2" class="field" placeholder="'+(q?'例如，为什么不能选另一个答案？':isMCU?'例如，用流水灯演示高低电平':isOS?'例如，跟着一个程序从启动讲到结束':'例如，用一张成绩表串起本章知识点')+'">'+esc(p.focus||'')+'</textarea>'+
  dirSetup(p)+'<div class="filmRun"><div id="filmNotice" role="status"></div>'+
  (cfg.saved?btn('filmGenerate',aiIcon('Sparkles')+(p.deck?'生成 AI 课件':'AI 自由创作动画'),'primary full')+
  '<p>'+esc(cfg.model)+' · '+esc((cfg.address||'').split('/')[2]||'')+'</p><p>发送'+(q?'题目、选项、共用材料与解析':'本章讲义')+'和创作要求。调用一次 API，可能产生费用。</p>':
@@ -96,15 +96,22 @@ function filmLocal(p){
  if(q){
   pageOf('先读题',[['题型',types[q.k]],['考点',pt.name]],clipWords(q.stem,88));
   pageOf('概念拆解',[['概念',pt.name],['记忆线索',clipWords(pt.tip,26)]],pt.body);
-  var ex=!isOS&&(experiments[q.id]||experiments[q.tags[0]]);
+  var ex=isDB&&(experiments[q.id]||experiments[q.tags[0]]);
   if(!p.style&&ex){
    var v=ex.variants[0],st=v.steps[2];
    pageOf('举个例子',[['场景',ex.title],['条件',clipWords(v.label,24)],['结果',clipWords(v.result,25)]],st.note,'flow')
   }
-  var answer=isOS?q.guide+"\n"+q.answerText+(q.warn?"\n"+aiText(q.ex).split("\n")[1]:""):aiText(q.ex),parts=answer.match(/[\s\S]{1,78}(?:[。！？\n]|$)|[\s\S]{1,78}/g)||[answer];
-  parts.slice(0,isOS?(p.style?2:parts.length):p.style?1:4).forEach(function(t,i){
+  var answer=isMCU?[q.correction,q.guide,q.warn&&[65,153].includes(q.j)?'':q.answerText].filter(Boolean).join("\n"):isOS?q.guide+"\n"+q.answerText+(q.warn?"\n"+aiText(q.ex).split("\n")[1]:""):aiText(q.ex),parts=answer.match(/[\s\S]{1,78}(?:[。！？\n]|$)|[\s\S]{1,78}/g)||[answer];
+  parts.slice(0,!isDB?(p.style?2:parts.length):p.style?1:4).forEach(function(t,i){
    pageOf('原题解析'+(i?' · '+(i+1):''),[['题目',clipWords(q.title,21)],[q.ans?'参考答案':'题型',q.ans||types[q.k]]],t.trim())
   });
+  if(isMCU&&!p.style&&q.k>=3){
+   var config=mcuConfig(q.tags[0],q.id);
+   var trial=mcuEvaluate({k:q.tags[0],cfg:config,qid:q.id,d:{mode:0,code:config.code}});
+   trial.steps.slice(0,3).forEach(function(step){
+    pageOf('推演 · '+step.name,step.table.slice(1,5).map(row=>[row[0],row.slice(1).join(' / ')]),step.code+'。'+step.note,'flow')
+   })
+  }
   if(isOS&&!p.style&&q.k===4){
    var config=osConfig(q.tags[0],q.id);
    config.modes.forEach(function(m,i){
@@ -128,10 +135,10 @@ function filmLocal(p){
   var last=points[sets[sets.length-1]];pageOf('考前自查',[['易错点',last.name],['回顾',pt.name]],last.tip)
  }
  var chapter=q?q.c:+p.source.slice(7);
- if(!p.style&&isOS&&q){
+ if(!p.style&&!isDB&&q){
   slides.splice(2,0,{name:'换个场景想一想',kind:'compare',rows:[['考点',pt.name],['问题',clipWords(q.title,22)]],note:pt.example})
  }
- if(!p.style&&!isOS){
+ if(!p.style&&isDB){
   var demo;
   if((!q&&[2,4].includes(chapter))||s.tags.some(function(k){return ['filter','sp','having','group'].includes(k)}))
    demo={name:'另举一例 · 逐行筛选',kind:'filter',rows:[['小雨','92'],['小林','75'],['阿宁','80'],['小周','59']],op:'>=',limit:80,note:'WHERE 分数 >= 80 会留下小雨和阿宁。等于 80 也符合条件。分组前就可以按这个条件筛掉不合格的行。'};

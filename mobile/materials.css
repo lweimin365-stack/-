@@ -1,0 +1,35 @@
+.matEntry{display:flex;width:100%;margin:12px auto;align-items:center;text-align:left;gap:12px;padding:14px;border:1px solid #cfe1dd;background:linear-gradient(112deg,#fff,#eaf5ee);border-radius:16px;color:#164e46}
+.matEntry>svg:first-child{width:37px;height:37px;border-radius:12px;padding:8px;color:#fff;background:#196b61}
+.matEntry>span,.matSrc summary span{flex:1;min-width:0}.matEntry b,.matEntry small,.matSrc small{display:block}.matEntry small{color:#516e66;font-size:.81rem;margin-top:3px}.matEntry i{font-style:normal;font-size:.8rem;color:#315b50}
+.matHeading{margin:12px 0;background:linear-gradient(135deg,#123b3b,#166254);padding:21px;color:#fff;border-radius:18px}
+.matHeading h2{font-size:1.28rem;margin:5px 0 8px;line-height:1.4}.matHeading p,.matHeading small{color:#dcf4ea;font-size:.85rem}
+.matBox{background:white;padding:16px;border:1px solid #e1e9e5;border-radius:17px;margin:12px 0;overflow-wrap:anywhere;line-height:1.7}
+.matBox small,.matHint,.matMeta{color:#526b65;font-size:.83rem}
+.matDrop{display:grid;place-items:center;gap:5px;padding:18px 10px;background:#f1f8f4;border:1.5px dashed #7fada0;border-radius:14px;cursor:pointer;text-align:center;position:relative}
+.matDrop svg{color:#086350;width:26px;height:26px}.matDrop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.matDrop:focus-within{outline:2px solid #077d69}
+.matDrop span,.matBox label{font-size:.92rem;color:#19584d}.matBox .matToggle{display:flex;align-items:flex-start;gap:8px;margin:14px 0;font-size:.83rem}
+.matBox input[type=checkbox]{accent-color:#116957;width:19px;height:19px;flex:none;margin:1px}
+.matBox summary{cursor:pointer;color:#166457;font-weight:600;padding:8px 0;min-height:40px}
+.matPaste{padding:5px 0 11px;border-block:1px solid #e1e9e6;margin:11px 0}
+.matBox .field{margin:5px 0 12px}.matBox textarea{resize:vertical;font-size:1rem}
+.matTools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.matTools button{justify-content:center;text-align:center;display:flex;align-items:center;background:#e5efeb;color:#145344;font-weight:620;font-size:.86rem;flex:1;min-height:41px;padding:6px;border-radius:10px}
+.matTools .known{background:#186758;color:white}.matList{max-height:49vh;overflow:auto;overscroll-behavior:contain}
+.matSrc{border-block-start:1px solid #dde7e2}.matSrc summary{display:flex;gap:9px;align-items:center;font-size:.89rem}
+.matSrc small{font-weight:400}.matSrc img{width:100%;height:auto}.matNotice,.matWarn{background:#fff3dc;border-radius:11px;color:#754613;padding:10px 12px;margin:10px 0;font-size:.89rem;white-space:pre-line;overflow-wrap:anywhere}
+.matCard h3{margin:8px 0;line-height:1.5}.matBox p,.matQ b{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.96rem;margin:6px 0}.matMeta{display:flex;align-items:center;justify-content:space-between;gap:8px}.matMeta b{flex:none;padding:2px 9px;border-radius:9px;background:#ffecd0;color:#7a4b16}
+.matQ{margin:14px 0 0;background:#f0f6f7;border-radius:13px;padding:13px}.matQ b{display:block;font-weight:630;line-height:1.6}.matQ summary{color:#135873}
+.matTabs{position:sticky;top:calc(59px + var(--top,0px));background:#f4f6f3;padding:6px 0;z-index:2}
+@media(max-width:370px){.matEntry{gap:7px;padding:12px 9px}.matEntry small{font-size:.75rem}.matEntry i{display:none}.matBox{padding:12px}}
+
+@media print{
+ @page{size:A4;margin:13mm}
+ .matPrinting #top,.matPrinting #bottom,.matPrinting .matTools,.matPrinting .matCard>details,.matPrinting .matWrap>details,.matPrinting .matCard button,.matPrinting .matQ summary,.matPrinting #matStatus{display:none!important}
+ .matPrinting,.matPrinting #content,.matPrinting #layout{margin:0;padding:0;width:100%;max-width:none;overflow:visible}
+ .matPrinting .matHeading{color:#113936;background:none;border-bottom:2px solid #185f55;padding:0 0 10px;border-radius:0}
+ .matPrinting .matHeading p,.matPrinting .matHeading small{color:#164c45}
+ .matPrinting .matCard{break-inside:avoid;padding:12px;border:1px solid #aac2bd}
+ .matPrinting .matQ details:before{content:'答案与思路';font-weight:bold;color:#1a6354}
+ .matPrinting .matQ,.matPrinting .matWarn{background:none;padding:0}
+}

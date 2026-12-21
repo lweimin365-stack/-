@@ -43,27 +43,37 @@ from experiments import build_labs
 labs,sql=build_labs(bank)
 Path('assets').mkdir(exist_ok=True)
 Path('assets/lab-sql.json').write_text(json.dumps(sql,ensure_ascii=False),encoding='utf8')
-logic=txt('ui.js').replace('/*TUTOR*/','\n'.join(txt(f) for f in ['tutor.js','study.js','lab.js','recall.js','film.js','studio.js','sim.js','director.js','screening.js','showcase.js','sound.js','editor.js','os-lab.js'])).replace('/*ICONS*/',txt('lucide.json')).replace('/*LABS*/',json.dumps(labs,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+logic=txt('ui.js').replace('/*TUTOR*/','\n'.join(txt(f) for f in ['tutor.js','study.js','lab.js','recall.js','film.js','studio.js','sim.js','director.js','screening.js','showcase.js','sound.js','editor.js','os-lab.js','mcu-lab.js','materials-read.js','materials.js'])).replace('/*ICONS*/',txt('lucide.json')).replace('/*LABS*/',json.dumps(labs,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 from os_bank import build_os
 os_data=json.dumps(build_os(),ensure_ascii=False,separators=(',',':'))
 Path('build').mkdir(exist_ok=True)
 Path('build/os-bank.json').write_text(os_data,encoding='utf8')
 logic=logic.replace('/*OS_BANK*/',os_data.replace('</','<\\/'))
+from mcu_bank import build_mcu
+mcu_data=json.dumps(build_mcu(),ensure_ascii=False,separators=(',',':'))
+Path('build/mcu-bank.json').write_text(mcu_data,encoding='utf8')
+logic=logic.replace('/*MCU_BANK*/',mcu_data.replace('</','<\\/'))
 import base64
 clips=[base64.b64encode(Path(f'audio/line{n}.mp3').read_bytes()).decode() for n in range(9)]
 logic=logic.replace('/*VOICE_CLIPS*/',json.dumps(clips))
 engine={'wasm':base64.b64encode(Path('sql-wasm.wasm').read_bytes()).decode(),'worker':base64.b64encode((txt('sql-wasm.js')+'\n'+txt('sql-worker.js')).encode()).decode()}
 logic=logic.replace('/*SQL_ASSETS*/',json.dumps(engine)).replace('/*SQL_EXAMPLES*/',json.dumps(sql,ensure_ascii=False).replace('</','<\\/'))
-notices='\n'.join(txt(f) for f in ['pptxgen-LICENSE.txt','jszip-LICENSE.txt','sql-LICENSE.txt'])
-doc=txt('ui.html').replace('</body>','<!--'+notices.replace('--','—')+'-->\n</body>').replace('/*STYLE*/','\n'.join(txt(f) for f in ['ui.css','tutor.css','study.css','lab.css','recall.css','film.css','studio.css','director.css','editor.css','os.css'])).replace('/*DATA*/',data).replace('/*LOGIC*/',logic)
-doc=doc.replace('<script>var bank=', '<script>'+txt('webm-muxer.js')+'</script><script>'+txt('pptxgen.bundle.js')+'\n'+'</script><script>var bank=')
+notices='\n'.join(txt(f) for f in ['pptxgen-LICENSE.txt','jszip-LICENSE.txt','sql-LICENSE.txt','vendor/pdfjs-LICENSE.txt','vendor/cfb-LICENSE.txt'])
+doc=txt('ui.html').replace('</body>','<!--'+notices.replace('--','—')+'-->\n</body>').replace('/*STYLE*/','\n'.join(txt(f) for f in ['ui.css','tutor.css','study.css','lab.css','recall.css','film.css','studio.css','director.css','editor.css','os.css','mcu.css','materials.css'])).replace('/*DATA*/',data).replace('/*LOGIC*/',logic)
+doc=doc.replace('<script>var bank=', '<script>'+txt('webm-muxer.js')+'</script><script>'+txt('vendor/cfb.min.js')+'\n;'+txt('pptxgen.bundle.js')+'\n'+'</script><script>var bank=')
 doc=doc.replace("img-src data:","img-src data: blob:; media-src blob:").replace('</head>','<!--\n'+txt('webm-LICENSE.txt').replace('--','__')+'\n--></head>')
 doc=doc.replace('</head>','<!--\n'+txt('lucide-LICENSE.txt').replace('---','___')+'\n--></head>')
 import hashlib,base64
 scripts=re.findall(r'<script>(.*?)</script>',doc,re.S)
 digests=["'sha256-"+base64.b64encode(hashlib.sha256(s.replace('\r\n','\n').encode()).digest()).decode()+"'" for s in scripts]
 assert len(digests)==4
+# Isolate the PDF module from the main script so older engines can still study.
+for file in ['vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs']:
+    module=txt(file)+'\n'
+    assert '</script' not in module
+    digests.append("'sha256-"+base64.b64encode(hashlib.sha256(module.encode()).digest()).decode()+"'")
+    doc=doc.replace('</body>', '<script type="module">'+module+'</script></body>')
 doc=doc.replace("script-src 'unsafe-inline'",'script-src '+' '.join(digests)+" 'wasm-unsafe-eval'; worker-src blob:; frame-src 'none'; base-uri 'none'; form-action 'none'")
 Path('assets').mkdir(exist_ok=True)
 Path('assets/index.html').write_text(doc,encoding='utf8')
-print('phone app',len(bank['questions']),'+ 52 questions,',len(doc.encode()),'bytes')
+print('phone app',len(bank['questions']),'+ 52 + 174 questions,',len(doc.encode()),'bytes')

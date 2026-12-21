@@ -1,7 +1,7 @@
 {
   "name": "final-exam-review",
   "private": true,
-  "description": "数据库原理和操作系统双科复习",
+  "description": "数据库原理、操作系统和单片机三科复习",
   "devDependencies": {
     "jszip": "3.10.1",
     "playwright": "1.62.1"

@@ -1,0 +1,23 @@
+.courses{grid-template-columns:repeat(3,minmax(0,1fr))}
+.courses button{font-size:.92rem;gap:5px;padding:3px;white-space:nowrap}
+.mcuCourse .hero{background:linear-gradient(115deg,#113542,#195f69 90%);isolation:isolate}
+.mcuCourse .heroArt{opacity:.22;transform:rotate(15deg);right:6%;top:19%;z-index:-1}
+.mcuCourse .heroArt .ico{width:108px;height:108px;stroke:#9bffdf;stroke-width:.7}
+.mcuCourse .hero p{color:#d8f4ed}
+.mcuCourse .problem,.mcuCourse .recLeft p{white-space:pre-line}
+.mcuCourse .problem,.mcuCourse .material,.mcuCourse .ex,.mcuCourse .article,.mcuCourse .recWhy,.mcuCourse .labRow span{min-width:0;overflow-wrap:anywhere}
+.mcuCourse pre{font: .89rem/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.mcuCourse .ex pre,.mcuCourse .material pre,.mcuCourse .recWhy pre{border-radius:11px;padding:12px;background:#102e36;color:#e3fcf4;margin:8px 0 15px}
+.mcuCourse .ex h4,.mcuCourse .recWhy h4{margin:14px 0 5px}
+.mcuCourse .recRow pre{font-size:.79rem;line-height:1.55;padding:7px;white-space:pre;overflow-x:auto;max-width:100%}
+.mcuCourse .recRow .material h3{font-size:.84rem;margin-top:12px}
+.mcuCourse .article details{padding:10px 0}.mcuCourse .article summary{font-weight:600}
+.mcuCourse .article .words{min-width:0}.mcuCourse .osSteps .labTable{max-width:100%;overflow:auto}
+.mcuCourse .osSteps .labTable td{white-space:normal;overflow-wrap:anywhere}.mcuCourse .osGuide{margin:12px 0}.mcuCourse .paperLine .row .txt{font-size:.96rem}
+.mcuRead{margin:12px auto;color:#d4ede8;background:#102e36;border-radius:16px;text-align:center;padding:13px;font:14px/1.6 monospace}
+.mcuRead>div{display:grid;align-items:center;grid-template-columns:36px repeat(8,1fr);margin:6px auto;max-width:470px}
+.mcuRead i{font-style:normal;display:inline-block;justify-self:center;border-radius:50%;width:23px;background:#385559}
+.mcuRead i.lit{background:#ffbf62;box-shadow:0 0 9px #ffbf6277;color:#372700}
+@media(max-width:415px){.courses button{font-size:.86rem}.courses svg{width:16px;height:16px}.mcuCourse .recActions button{font-size:.8rem;padding-inline:2px}.mcuCourse .recActions button svg{width:14px}}
+@media(max-width:369px){.courses svg{display:none}.mcuRead{padding-inline:6px}.mcuRead i{width:20px}.mcuCourse .recActions button svg{display:none}}
+@media(min-width:850px){.web #layout,.web #top,.web #bottom{max-width:960px}.web #layout{margin:auto}.web #content{max-width:960px;margin:auto}.web .recRow pre{white-space:pre-wrap}.web .courses button{font-size:1rem}.web .hero{padding:28px 34px}.web .heroArt{right:11%}}

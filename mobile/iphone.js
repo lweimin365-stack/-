@@ -7,6 +7,12 @@ document.documentElement.classList.add(iPath);
 var iQueue=[],iReceiver=null,iDirty=false,iModal=null,iPrev=null,iApi=null,iCalls=new Map();
 var iOffline=iNative?'离线题库 · 本机保存':iLan?'局域网 · 需电脑在线':'准备离线题库…';
 var iState=iNative?iNative.state:null;
+if(iState&&!iState.mcu)iState.mcu={notes:[],labs:[]};
+var iCourse=!iNative&&new URLSearchParams(location.search).get('course');
+if(!['db','mcu','os'].includes(iCourse))iCourse='';
+if(iCourse){
+ try{history.replaceState(null,'',location.pathname);window.localStorage.setItem('study.subject',iCourse)}catch(e){}
+}
 function iPush(obj){
  if(!iNative)return;
  iQueue.push(obj);iFlush()
@@ -111,15 +117,15 @@ function iLayer(title,body){
  iModal.querySelector('.closeApple').focus({preventScroll:true})
 }
 function iHome(){
- return '<button class="iphoneLink" data-action="phoneHelp"><span id="iPhoneStatus">'+esc(iOffline)+'</span><span>'+(iNative?'使用说明':iLan?'下载离线包':'添加到主屏幕')+ic('right')+'</span></button>'
+ return '<button class="iphoneLink" data-action="phoneHelp"><span id="iPhoneStatus">'+esc(iOffline)+'</span><span>'+(iNative?'使用说明':iLan?'下载离线包':innerWidth>800?'离线使用说明':'添加到主屏幕')+ic('right')+'</span></button>'
 }
 function iHow(){
  if(iNative){
-  iLayer('iPhone 离线版','<div class="phoneInfo"><strong>两门课 · 397 题</strong><p>题库、实验、课件和背题 PDF 已放进手机。做题记录会自动保存在本机。用完请正常关闭窗口。</p></div><p>AI 需要网络。在首页的 API 设置中填入自己的服务商地址和模型。只有测试或提问时才会调用接口。</p><p>旁白使用系统中文朗读。保存 PDF 后在“文件”中打开，点共享可打印。</p>');return
+  iLayer('iPhone 离线版','<div class="phoneInfo"><strong>三门课 · 571 题</strong><p>题库、实验、课件和背题 PDF 已放进手机。做题记录会自动保存在本机。用完请正常关闭窗口。</p></div><p>AI 需要网络。在首页的 API 设置中填入自己的服务商地址和模型。只有测试或提问时才会调用接口。</p><p>旁白使用系统中文朗读。保存 PDF 后在“文件”中打开，点共享可打印。</p>');return
  }
- var lan='<div class="phoneInfo"><strong>不带电脑也能用</strong><ol><li>在 iPhone 安装 Scriptable，点下方下载。</li><li>到“文件”解压，打开“期末刷题.scriptable”导入，点运行。</li><li>首次选取同目录里的“双科题库.json”，之后直接打开脚本。</li></ol><a class="primary full" download="期末刷题-iPhone离线包.zip" href="./iphone.zip">下载 iPhone 离线包</a></div><p>局域网预览需要电脑在线，关闭后无法重新加载。此页不接收密钥。离线包的记录和 API 设置独立保存。</p>';
- var web='<div class="phoneInfo"><strong>保存到 iPhone 主屏幕</strong><ol><li>在 Safari 打开本页，点共享。</li><li>选择“添加到主屏幕”，如有“作为网页 App 打开”请开启。</li><li>从主屏幕首次打开时保持联网，等首页显示“离线题库已就绪”。</li></ol></div><p>学习进度保存在当前浏览环境。系统清理网站数据后需要重新下载离线资源。AI 提问需要网络。</p>';
- iLayer('在 iPhone 上复习',iLan?lan:web)
+ var lan='<div class="phoneInfo"><strong>不带电脑也能用</strong><ol><li>在 iPhone 安装 Scriptable，点下方下载。</li><li>到“文件”解压，打开“期末刷题.scriptable”导入，点运行。</li><li>首次选取同目录里的“三科题库.json”，之后直接打开脚本。</li></ol><a class="primary full" download="期末刷题-iPhone离线包.zip" href="./iphone.zip">下载 iPhone 离线包</a></div><p>局域网预览需要电脑在线，关闭后无法重新加载。此页不接收密钥。离线包的记录和 API 设置独立保存。</p>';
+ var web='<div class="phoneInfo"><strong>在手机或电脑上使用</strong><ol><li>iPhone 用 Safari 打开本页，点共享。</li><li>选择“添加到主屏幕”，如有“作为网页 App 打开”请开启。</li><li>从主屏幕首次打开时保持联网，等首页显示“离线题库已就绪”。</li></ol><p>安卓手机在浏览器菜单中选择“安装应用”或“添加到主屏幕”。电脑可直接收藏网址。</p></div><p>学习进度保存在当前浏览环境。系统清理网站数据后需要重新下载离线资源。AI 提问需要网络。</p>';
+ iLayer(iLan?'在 iPhone 上复习':'三科复习 · 571 题',iLan?lan:web)
 }
 function iSecureConfig(){
  aiState.settings=true;
@@ -140,7 +146,7 @@ function iSave(blob,name){
  setTimeout(function(){URL.revokeObjectURL(url)},300000)
 }
 window.StudyPaper={output:function(v,print){
- var name=(v>10?'操作系统-'+bank.volumes[v-10]:'数据库原理-试卷'+v)+'-背题本.pdf';
+ var name=(v>14?'单片机-'+bank.volumes[v-14]:v>10?'操作系统-'+bank.volumes[v-10]:'数据库原理-试卷'+v)+'-背题本.pdf';
  if(iNative){iPush({kind:'pdf',v:v,name:name});return toast('保存后在“文件”中打开，可共享打印')}
  var a=document.createElement('a');a.href='./print/v'+v+'.pdf';a.rel='noopener';
  if(print){a.target='_blank';toast('打开后点共享，再选择打印')}else a.download=name;
@@ -170,17 +176,17 @@ function iInit(){
  }).catch(function(){status('在线使用 · 尚未缓存')})
 }
 function iNativeNotes(){
- archive=iState[isOS?'os':'db'].notes;
+ archive=iState[courseId].notes;
  memReady=true;memIssue=false
 }
 function iNativeRecords(){
- labRows=iState[isOS?'os':'db'].labs;return Promise.resolve()
+ labRows=iState[courseId].labs;return Promise.resolve()
 }
 function iKeepNotes(){
- iState[isOS?'os':'db'].notes=archive;iWrite()
+ iState[courseId].notes=archive;iWrite()
 }
 function iKeepLabs(){
- iState[isOS?'os':'db'].labs=labRows;iWrite()
+ iState[courseId].labs=labRows;iWrite()
 }
 // On iPhone, record the same timeline to a supported MP4 or WebM stream.
 async function iExport(b){

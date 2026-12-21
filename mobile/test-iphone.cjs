@@ -29,8 +29,8 @@ const server=http.createServer((q,r)=>{
   await p.waitForFunction(()=>document.querySelector('#iPhoneStatus').textContent.includes('已就绪'));
   await p.reload();await context.setOffline(true);await p.reload();await p.waitForSelector('.hero');
   await course(true);await course(false);
-  let sizes=await p.evaluate(async()=>Promise.all(Array.from({length:14},async(_,i)=>(await(await fetch('./print/v'+(i+1)+'.pdf')).blob()).size)));
-  assert.ok(sizes.every(s=>s>480000));await context.setOffline(false);console.log('offline 2 courses + 14 PDFs OK')
+  let sizes=await p.evaluate(async()=>Promise.all(Array.from({length:20},async(_,i)=>(await(await fetch('./print/v'+(i+1)+'.pdf')).blob()).size)));
+  assert.ok(sizes.every(s=>s>300000));await context.setOffline(false);console.log('offline DB/OS + 20 PDFs OK')
  }
  await tap('labHome');await tap('sqlOpen');await p.waitForFunction(()=>!document.querySelector('[data-action="sqlRun"]').disabled||document.querySelector('.sqlErr'));
  if(await p.locator('.sqlErr').count())throw Error(await p.innerText('#sqlOutput'));

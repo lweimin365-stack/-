@@ -1,0 +1,10 @@
+{
+  "version": "1.8",
+  "versionCode": 9,
+  "package": "cn.studydeck.database",
+  "title": "三科复习与资料导入",
+  "notes": "新增单片机 174 题、25 个知识点、程序推演及 6 份背题本。支持导入课件、Word、PDF 和手稿，生成可核对的个人复习卡，开放三科网页版。",
+  "apk": "Final-Exam-Review-v1.8.apk",
+  "sha256": "7099ad8d945dad53d677485709e0c66bc4becc222d65c04283b2675ef941ec37",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

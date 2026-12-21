@@ -49,7 +49,7 @@ def archive(apk,title,notes,expected=None):
     (d/'index.html').write_bytes(page)
     (d/'release.json').write_bytes((json.dumps(r,ensure_ascii=False,indent=2)+'\n').encode())
     rows.append(r)
-    log=['# 安卓版本记录','','按安卓安装包中的版本号归档。每个目录含原签名 APK、包内网页源码和校验信息。早期标签是本次整理的快照，提交时间为归档时间。1.0 至 1.6 的独立 Java 源文件未留存。完整可维护源码从 1.7 收录，iPhone 适配另见主分支。','','| 版本 | 更新内容 | 安装包 | 网页源码 |','| --- | --- | --- | --- |']
+    log=['# 安卓版本记录','','按安卓安装包中的版本号归档。每个目录含原签名 APK、包内网页源码和校验信息。早期标签是本次整理的快照，提交时间为归档时间。1.0 至 1.6 的独立 Java 源文件未留存。完整可维护源码从 1.7 收录，iPhone 适配见本项目源码分支。','','| 版本 | 更新内容 | 安装包 | 网页源码 |','| --- | --- | --- | --- |']
     for entry in reversed(rows):
         path='releases/android/v'+entry['version']+'/'
         log.append('| v{} · {} | {} | [APK]({}{}) | [HTML]({}index.html) |'.format(entry['version'],entry['title'],entry['notes'],path,entry['apk'],path))

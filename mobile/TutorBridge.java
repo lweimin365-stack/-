@@ -76,7 +76,7 @@ public final class TutorBridge {
     }
 
     @JavascriptInterface public synchronized boolean submit(final int id,final String data,final String input){
-        if(closed||active!=null||id<=0||data==null||data.length()>90000||input==null||input.length()>2048)return false;
+        if(closed||active!=null||id<=0||data==null||data.length()>2600000||input==null||input.length()>2048)return false;
         job=id;
         final ChatHttp request=new ChatHttp();
         active=request;
@@ -130,7 +130,15 @@ public final class TutorBridge {
             if(in.length()<2||in.length()>12||in.length()%2!=0)throw new ConfigError("对话过长，请清空本次对话后重新提问。");
             for(int i=0;i<in.length();i++){
                 String role=i==0?"system":(i%2==1?"user":"assistant");
-                messages.put(new JSONObject().put("role",role).put("content",in.getJSONObject(i).getString("content")));
+                Object part=in.getJSONObject(i).get("content");
+                if(part instanceof JSONArray && i==1 && in.length()==2 && cmd.optBoolean("vision",false)){
+                    JSONArray fields=(JSONArray)part;
+                    if(fields.length()!=2||!"text".equals(fields.getJSONObject(0).getString("type"))||
+                       !"image_url".equals(fields.getJSONObject(1).getString("type"))||
+                       !fields.getJSONObject(1).getJSONObject("image_url").getString("url").startsWith("data:image/jpeg;base64,"))
+                        throw new ConfigError("图片格式无效。");
+                }else if(!(part instanceof String))throw new ConfigError("内容格式无效。");
+                messages.put(new JSONObject().put("role",role).put("content",part));
             }
         }else messages.put(new JSONObject().put("role","user").put("content","请只回复 OK"));
         JSONObject body=new JSONObject().put("model",model).put("messages",messages).put("stream",false);

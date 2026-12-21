@@ -61,7 +61,7 @@ small{font-weight:700;color:#167765;letter-spacing:1px}h1{font-size:29px;line-he
 a{color:#0a6359;overflow-wrap:anywhere}figure{margin:0;text-align:center}button{background:#116753;color:white;border:0;border-radius:12px;padding:12px 20px;font-size:16px;cursor:pointer}figcaption{font:13px/1.55 monospace}#timer{font-weight:700}
 @media(max-width:620px){main{grid-template-columns:1fr;gap:12px;padding:18px}img{max-width:280px;margin:auto}}</style>
 <main><figure><img src="扫码复习.png" alt="本机临时二维码"><figcaption><a href="URLHERE">URLHERE</a></figcaption></figure>
-<section><small>期末刷题　/　双科版</small><h1>用 iPhone 相机扫码</h1><p>手机和电脑连同一 Wi-Fi，用 Safari 打开。电脑保持开机，启动窗口保持运行。</p>
+<section><small>期末刷题　/　三科版</small><h1>用 iPhone 相机扫码</h1><p>手机和电脑连同一 Wi-Fi，用 Safari 打开。电脑保持开机，启动窗口保持运行。</p>
 <p>带走题库请点手机首页的「下载离线包」，解压后用 Scriptable 导入。</p>
 <aside>临时地址有效期两小时。若校园网限制设备互访，请直接将同一目录的 iPhone 离线包发到手机。<div id="timer"></div></aside></section></main>
 <script>function show(){let n=Math.ceil((EXPIRES-Date.now())/60000);document.getElementById('timer').textContent=n>0?'剩余 '+n+' 分钟':'已过期，请重新启动扫码版' }show();setInterval(show,20000)</script></html>'''
@@ -70,7 +70,7 @@ a{color:#0a6359;overflow-wrap:anywhere}figure{margin:0;text-align:center}button{
 if __name__=='__main__':
     ip=address()
     if not ipaddress.ip_address(ip).is_private:raise ValueError('只支持局域网地址。')
-    files={k:root/'web'/k for k in ['index.html','sw.js','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']+['print/v%d.pdf'%i for i in range(1,15)]}
+    files={k:root/'web'/k for k in ['index.html','sw.js','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']+['print/v%d.pdf'%i for i in range(1,21)]}
     files['iphone.zip']=root/'期末刷题-iPhone离线包.zip'
     assert all(f.is_file() for f in files.values())
     try:server=Server((ip,18763),Handler)

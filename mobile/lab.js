@@ -1,13 +1,13 @@
 var experiments=/*LABS*/;
 var labLayer=document.createElement('section'),labStack=[],labPage=null,labPlayer=null;
 labLayer.id='labLayer';labLayer.hidden=true;labLayer.setAttribute('role','dialog');
-labLayer.setAttribute('aria-modal','true');labLayer.setAttribute('aria-label',(isOS?'操作系统实验室':'数据库实验室'));
+labLayer.setAttribute('aria-modal','true');labLayer.setAttribute('aria-label',labTitle);
 document.body.appendChild(labLayer);
 var labDb,labRows=[],labTemp={},labJob=null,labStorage=true;
 var labReady=new Promise(function(resolve){
  function fail(){labStorage=false;resolve()}
  try{
-  var req=indexedDB.open('cn.studydeck.experiments'+(isOS?'.os':''),1);
+  var req=indexedDB.open('cn.studydeck.experiments'+courseSuffix,1);
   req.onupgradeneeded=function(){req.result.createObjectStore('records',{keyPath:'id'});req.result.createObjectStore('clips')};
   req.onerror=req.onblocked=fail;
   req.onsuccess=function(){
@@ -35,7 +35,7 @@ function labCount(){
  if(labPage&&labPage.view==='list')labList()
 }
 function labHome(){
- return '<div class="labEntry">'+btn('labHome',aiIcon('FlaskConical')+(isOS?'操作系统实验室':'数据库实验室'))+btn('labHistory',aiIcon('History')+'<span id="labTotal">实验记录'+(labRows.some(function(r){return !r.film})?' · '+labRows.filter(function(r){return !r.film}).length:'')+'</span>')+'</div>'
+ return '<div class="labEntry">'+btn('labHome',aiIcon('FlaskConical')+labTitle)+btn('labHistory',aiIcon('History')+'<span id="labTotal">实验记录'+(labRows.some(function(r){return !r.film})?' · '+labRows.filter(function(r){return !r.film}).length:'')+'</span>')+'</div>'
 }
 function labClosePlayer(){
  if(!labPlayer)return;
@@ -63,14 +63,14 @@ function labGo(p,replace){
  document.body.classList.add('labActive');labDraw()
 }
 function labStart(qid,key,index,replace){
- if(isOS)return osStart(qid,key,null,replace);
+ if(!isDB)return osStart(qid,key,null,replace);
  var q=B[qid],k=key||q.tags[0],lesson=q&&q.tags[0]===k&&experiments[qid]?qid:k;
  labGo({view:'setup',qid:qid||'',k:k,lesson:lesson,index:index||0,pred:-1,reverse:Math.random()<.5},replace)
 }
 function labDraw(){
  var p=labPage,q=B[p.qid],list=p.view==='list';
  var film=p.view==='studio'||p.view==='deck'||p.view==='film'||p.view==='films'||p.film||p.r&&p.r.film;
- var head='<div class="labHead">'+aiTool('labBack','ChevronLeft','返回')+'<h2>'+(p.view==='sql'?'SQL 编辑器':p.view==='os'?'操作系统实验':p.view==='sim'?'仿真实验台':film?(p.view==='films'?'动画与课件记录':p.view==='play'?'动画回放':p.view==='deck'?'PPT 课件':'AI 动画与课件'):list?(isOS?'操作系统实验室':'数据库实验室'):p.view==='setup'?'实验准备':'实验回放')+'</h2>'+
+ var head='<div class="labHead">'+aiTool('labBack','ChevronLeft','返回')+'<h2>'+(p.view==='sql'?'SQL 编辑器':p.view==='os'?(isMCU?'单片机实验':'操作系统实验'):p.view==='sim'?'仿真实验台':film?(p.view==='films'?'动画与课件记录':p.view==='play'?'动画回放':p.view==='deck'?'PPT 课件':'AI 动画与课件'):list?labTitle:p.view==='setup'?'实验准备':'实验回放')+'</h2>'+
  (film?(p.view==='films'||p.view==='wait'||filmJob?'':aiTool('filmRecords','History','全部讲解记录')):list||p.view==='sql'?'':btn('labHistory:'+(p.qid||''),aiIcon('History')+(q?'本题记录':'记录'),'labLink'))+'</div>';
  labLayer.innerHTML=head+'<div id="labBody"></div>';
  var body=el('labBody');
@@ -96,7 +96,7 @@ function labDate(t){
  return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())
 }
 function labList(){
- if(isOS)return osList();
+ if(!isDB)return osList();
  var p=labPage,term=(p.find||'').trim().toLowerCase(),history=p.mode==='history',exam=p.mode==='exam',out='',prev=0,n=0;
  var items=history?labRows.filter(function(r){return !r.film}):exam?Q.filter(function(q){return q.k===4||q.k===5}):pointKeys;
  items.forEach(function(item){

@@ -1,0 +1,10 @@
+.kind{color:#6c4524}.kind b{background:#f9eada;color:#7c411c}
+.stem{white-space:pre-line}.why h4{color:#305c50}
+.pair .left pre,.pair .right pre{font-size:12.5px;line-height:1.36;tab-size:2}
+.pair .wide.program{column-count:2;column-gap:15px;column-rule:1px solid #c6d7d3;background:#edf2f7;padding:7px 9px}
+.wide.program pre{padding:2px;font-size:12px;line-height:1.33;white-space:pre-wrap}
+.wide.program h4{margin:0 0 3px;font-size:13px;break-after:avoid}
+.why p{line-height:1.5}
+.why .note{font-size:13px}
+.why .result{color:#26574c}
+.pair .target{gap:9px}

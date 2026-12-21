@@ -2,13 +2,13 @@ function studioHome(){
  return '<div class="studioHome">'+btn('studio',aiIcon('Clapperboard')+'AI 动画与 PPT','studioMain')+btn('filmRecords',aiIcon('History')+'讲解记录')+'</div>'
 }
 function studioTools(r){
- var ch=points[r.k].ch,sim=isOS?'':ch===7?'lock':ch===5||r.k==='key'?'key':ch===2||ch===4?'sql':'';
+ var ch=points[r.k].ch,sim=!isDB?'':ch===7?'lock':ch===5||r.k==='key'?'key':ch===2||ch===4?'sql':'';
  var action=sim?'simOpen:'+sim+':'+r.qid:r.qid?'labOpen:'+r.qid:'labTopic:'+r.k;
  return '<div class="studioTools">'+btn(action,aiIcon('FlaskConical')+(sim?simScenes[sim][0]:'做实验'),'labLink')+btn('studioDeck',aiIcon('PanelTopOpen')+'预览并导出 PPT','labLink')+'</div>'
 }
 function studioPicker(){
  var wrong=Q.filter(function(q){return progress.wrong[q.id]});
- el('labBody').innerHTML=btn('dirDemo',aiIcon('Play')+'死锁 · 两列车相互等待<small>离线示范</small>'+aiIcon('ChevronRight'),'dirHero')+'<h3 class="filmH">选择章节</h3>'+chTitles.slice(1).map(function(name,i){
+ el('labBody').innerHTML=(isMCU?btn('film:mcu154',aiIcon('Play')+'流水灯 · 追踪一个 0 的位置<small>单片机示例</small>'+aiIcon('ChevronRight'),'dirHero'):btn('dirDemo',aiIcon('Play')+'死锁 · 两列车相互等待<small>离线示范</small>'+aiIcon('ChevronRight'),'dirHero'))+'<h3 class="filmH">选择章节</h3>'+chTitles.slice(1).map(function(name,i){
   return row('film:chapter'+(i+1),name,'',i+1)
  }).join('')+'<h3 class="filmH">按题讲解</h3><input type="search" class="field" id="studioQuery" placeholder="输入题干、知识点或题号" aria-label="搜索题目">'+
  '<div id="studioMatches"></div>';

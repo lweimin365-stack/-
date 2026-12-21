@@ -16,12 +16,12 @@ lexBox.querySelectorAll('.words tr').forEach(function(tr){
 var courseAliases={
  arch:'三级模式|外模式|内模式|存储模式|概念模式',map:'数据独立性|逻辑独立性|物理独立性|两级映像',sys:'数据库系统|数据库管理系统|DBMS|DBS|DB',evo:'数据管理|数据冗余|数据不一致|文件系统',model:'关系模型|数据模型',tuple:'关系数据库|元组|二维表|关系数据模型',key:'主码|主键|候选键|组合码|复合主键',sql:'SQL|DDL|DML|DCL|SELECT|INSERT|UPDATE|DELETE',ddl:'建表|CREATE TABLE|ALTER TABLE|DROP TABLE',like:'LIKE|模糊查询|通配符',null:'NULL|空值|三值逻辑',basic:'关系代数|笛卡尔积|并运算|差运算',sp:'投影|选择运算',join:'自然连接|等值连接|JOIN',sort:'DISTINCT|ORDER BY|排序|去重',sub:'EXISTS|嵌套查询|相关子查询',agg:'COUNT|SUM|AVG|聚合函数',filter:'WHERE|HAVING',view:'视图|基本表',idx:'索引',protect:'数据库保护|安全性|完整性',audit:'审计|加密',access:'自主存取控制|强制存取控制|DAC|MAC',grant:'GRANT|REVOKE|查询权限|授权|授予|收回权限',integrity:'实体完整性|参照完整性|用户定义的完整性|用户自定义完整性',fk:'外码|外键|级联删除',trigger:'触发器',two:'两表连接',three:'三表连接',diff:'差集',group:'GROUP BY|分组统计',having:'HAVING|分组筛选',makeview:'建立视图|CREATE VIEW',distinct:'去重计数',fd:'传递依赖|部分依赖|完全函数依赖|部分函数依赖|函数依赖集',close:'闭包',normal:'1NF|2NF|3NF|第一范式|第二范式|第三范式|范式级别',bcnf:'BCNF',four:'4NF|第四范式|多值依赖',split:'模式分解|分解',loss:'无损连接|无损分解',preserve:'保持函数依赖|保持依赖',plan:'数据库设计|概念设计|逻辑设计|物理设计',req:'需求分析',er:'E-R 图|E-R图|ER图|联系类型|概念模型|一对多|多对多',convert:'转换为关系模式',acid:'原子性|一致性|隔离性|持久性|ACID',lock:'共享锁|排它锁|排他锁|读锁|写锁|S 锁|X 锁|S锁|X锁',level:'三级封锁协议|一级封锁协议|二级封锁协议|封锁协议',twophase:'两段锁协议|两段锁|2PL',grain:'封锁粒度|锁粒度',dead:'死锁|等待图',starve:'活锁|饥饿',serial:'冲突可串行化|可串行化|优先图|前驱图',anomaly:'并发控制|丢失修改|读脏数据|脏读|不可重复读',log:'日志文件|先写日志|WAL',check:'检查点',redo:'UNDO|REDO|重做|撤销',failure:'系统故障|介质故障|事务故障',backup:'数据库恢复|数据恢复|转储|镜像'
 };
-if(isOS)courseAliases=bank.aliases;
+if(!isDB)courseAliases=bank.aliases;
 Object.keys(courseAliases).forEach(function(k){var pt=points[k];defineWords(courseAliases[k],pt.body,pt.example)});
-if(isOS)lexBox.querySelectorAll('.words tr').forEach(function(tr){
+if(!isDB)lexBox.querySelectorAll('.words tr').forEach(function(tr){
  if(tr.querySelector('td'))defineWords(tr.cells[0].textContent.split('、').join('|'),tr.cells[1].textContent,tr.cells[2].textContent)
 });
-if(!isOS)[
+if(isDB)[
  ['数据库','按统一规则组织并长期保存的一批相关数据。','教务处的学生、课程和选课记录可以放在同一个库里。'],
  ['关系数据库|关系模型|关系数据模型','用一张张二维表来组织数据，表与表通过列中的值联系起来。','学号把学生表和成绩表关联起来。'],
  ['模式|概念模式','整个数据库的逻辑结构。它描述全体数据怎样组织、受到哪些约束。','学校统一规定学生表有学号和姓名两列。'],
@@ -80,7 +80,7 @@ function recallAnswer(q){
 function paperView(){
  var v=page.v,rows=getIds('v',v),mode=page.filter||'all',done=rows.filter(function(id){return progress.recall[id]==='yes'}).length;
  var revisit=rows.filter(function(id){return progress.recall[id]==='again'}).length;
- header((isOS?(v===4?'总复习':bank.volumes[v].slice(5,9)+bank.volumes[v].slice(-2)):'卷'+digits[v])+' · 背题',false,btn('recOutput',aiIcon('Download')+'导出打印','aiQuick'));
+ header((isMCU?volumeName(v):isOS?(v===4?'总复习':bank.volumes[v].slice(5,9)+bank.volumes[v].slice(-2)):'卷'+digits[v])+' · 背题',false,btn('recOutput',aiIcon('Download')+'导出打印','aiQuick'));
  bar.innerHTML='<div class="recFooter">'+btn('recMask',aiIcon(page.mask?'BookOpenText':'PanelTopOpen')+(page.mask?'显示答案':'遮住答案'),'secondary')+btn('recJump',ic('grid')+'题号','subtle')+btn('recTop',aiIcon('ArrowUp')+'顶部','subtle')+'</div>';
  var last='',list=rows.filter(function(id){return mode==='all'||(mode==='again'?progress.recall[id]==='again':progress.recall[id]!=='yes')});
  var t='<div class="recFilters">'+[['all','全部 '+rows.length],['unfinished','未掌握 '+(rows.length-done)],['again','待复习 '+revisit]].map(function(a){return btn('recFilter:'+a[0],a[1],a[0]===mode?'on':'')}).join('')+'</div>';
@@ -91,9 +91,9 @@ function paperView(){
   last=q.g;
   var opts=q.k===1?q.choices.map(function(x,i){return '<div><b>'+('ABCD'[i])+'</b>'+esc(x)+'</div>'}).join(''):'';
   var ans=q.ans?(q.k===2?(q.ans==='√'?'正确':'错误'):q.ans):'';
-  return g+'<article class="recRow" id="rec-'+id+'"><div class="recLeft"><small>'+('0'+num).slice(-2)+'　'+types[q.k]+'</small><p>'+studiedText(q,true)+'</p><div class="recOpts">'+opts+'</div></div>'+
+  return (isMCU?'':g)+'<article class="recRow" id="rec-'+id+'"><div class="recLeft"><small>'+(isMCU?q.j:String(num).padStart(2,'0'))+'　'+types[q.k]+'</small><p>'+studiedText(q,true)+'</p><div class="recOpts">'+opts+'</div>'+(isMCU&&q.g?'<div class="material">'+bank.groups[q.g]+'</div>':'')+'</div>'+
    '<div class="recRight">'+(show?'<div class="recKey">'+(ans?'<b>'+esc(ans)+'</b>':'')+esc(q.title)+'</div><div class="recWhy">'+recallAnswer(q)+'</div>':btn('recShow:'+id,aiIcon('BookOpenText')+'看答案','recCover'))+'</div>'+
-   '<div class="recActions">'+btn('film:'+id,aiIcon('Video')+'视频')+(isOS?btn('labOpen:'+id,aiIcon('FlaskConical')+'实验'):'')+btn('recFlag:'+id+':again',aiIcon('Bookmark')+'待复习',state==='again'?'again':'')+btn('recFlag:'+id+':yes',aiIcon('CheckCheck')+'已掌握',state==='yes'?'yes':'')+'</div></article>'
+   '<div class="recActions">'+btn('film:'+id,aiIcon('Video')+'视频')+(!isDB?btn('labOpen:'+id,aiIcon('FlaskConical')+'实验'):'')+btn('recFlag:'+id+':again',aiIcon('Bookmark')+'待复习',state==='again'?'again':'')+btn('recFlag:'+id+':yes',aiIcon('CheckCheck')+'已掌握',state==='yes'?'yes':'')+'</div></article>'
  }).join('')||'<div class="empty">这组没有题目了。</div>')
 }
 function recDraw(id){
@@ -119,7 +119,7 @@ function recAction(a,b){
  }else if(op==='recFilter'){page.filter=arg;draw(0)}
  else if(op==='recTop')window.scrollTo(0,0);
  else if(op==='recJump'){
-  modal.innerHTML='<div>'+line('跳到题目',aiTool('recClose','X','关闭'))+'<div class="qgrid">'+getIds('v',page.v).map(function(id,i){return btn('recAt:'+id,i+1,progress.recall[id]==='yes'?'knew':progress.recall[id]==='again'?'missed':'')}).join('')+'</div></div>';modal.hidden=false
+  modal.innerHTML='<div>'+line('跳到题目',aiTool('recClose','X','关闭'))+'<div class="qgrid">'+getIds('v',page.v).map(function(id,i){return btn('recAt:'+id,isMCU?B[id].j:i+1,progress.recall[id]==='yes'?'knew':progress.recall[id]==='again'?'missed':'')}).join('')+'</div></div>';modal.hidden=false
  }else if(op==='recAt'){
   modal.hidden=true;if(!el('rec-'+arg)){page.filter='all';draw(0)}
   el('rec-'+arg).scrollIntoView({block:'start'})
@@ -128,8 +128,8 @@ function recAction(a,b){
  }else if(op==='recClose')modal.hidden=true;
  else if(op==='recPdf'||op==='recPrint'){
   modal.hidden=true;
-  if(window.StudyPaper)window.StudyPaper.output(isOS?10+page.v:page.v,op==='recPrint');
-  else{var link=document.createElement('a');link.href='print/v'+(isOS?10+page.v:page.v)+'.pdf';link.download=volumeName(page.v)+'-背题本.pdf';link.click()}
+  if(window.StudyPaper)window.StudyPaper.output(paperNumber(page.v),op==='recPrint');
+  else{var link=document.createElement('a');link.href='print/v'+(paperNumber(page.v))+'.pdf';link.download=volumeName(page.v)+'-背题本.pdf';link.click()}
  }
  return true
 }

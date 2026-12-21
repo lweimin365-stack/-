@@ -1,6 +1,8 @@
 * text=auto eol=lf
 *.apk binary
 *.mp3 binary
+mobile/vendor/*.js -text
+mobile/vendor/*.mjs -text
 *.wasm binary
 *.png binary
 *.ttf binary
