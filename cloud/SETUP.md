@@ -16,8 +16,8 @@
 | --- | --- | --- |
 | `workers` | 已审核护工资料与服务端档期 | `_id`, `status`, `enabled`, `name`, `areas`, `services`, `price`, `rest`, `starts`, `activeSlots`, `recentRequests` |
 | `bookings` | 预约订单 | `_id`, `openid`, `workerId`, `state`, `date`, `start`, `hours`, `price`, `total` |
-| `users` | 家属、护工、运营角色 | `_id` 或 `openid`, `role`, `status` |
-| `workerApplications` | 护工入驻申请，后续运营审核使用 | `openid`, `status`, `profile` |
+| `users` | 家属、护工、运营角色 | `_id`, `role`, `enabled` |
+| `workerApplications` | 护工入驻申请，后续运营审核使用 | `_id`, `status`, `profile` |
 
 先录入至少一名真实且已审核的护工，`workers.status` 必须为 `approved`，`enabled` 必须为 `true`。不要把身份证、病历、银行卡或联系方式放进公开的护工资料字段。
 
@@ -36,7 +36,9 @@ module.exports = {
 
 不要把真实环境编号、管理员凭据或 AppSecret 写入仓库。环境编号属于本机项目配置，提交前检查 `git diff`。
 
-## 4. 当前已实现的线上切片
+## 4. 运营账号与当前线上切片
+
+首个运营账号需要在云开发数据库中人工建立 `users` 文档。文档 `_id` 使用「我的」页面复制的账号编号，字段设置为 `role: 'operator'` 和 `enabled: true`。运营账号不能审核自己的入驻申请。
 
 - 只返回 `approved + enabled` 的护工。
 - 预约时服务端重新检查护工、区域、服务、日期、休息日、时长、时段和价格。
@@ -44,4 +46,5 @@ module.exports = {
 - 订单号由 OPENID 和客户端请求号在服务端生成，重复点击不会重复创建同一预约。
 - 护工档期和订单创建、待确认取消使用数据库事务，减少并发重复预约。
 - 订单查询只返回当前微信账号自己的订单。
-- 目前没有支付、退款、护工接单后台、运营审核页面和短信通知。上线前必须补齐这些运营流程并用测试环境做多设备并发验收。
+- 已包含护工入驻申请、运营审核、护工接单、开始服务、完成服务和家属评价的云函数与小程序工作台。
+- 目前没有支付、退款、客服投诉、短信通知和自动结算。上线前需要用测试环境做多设备并发验收，并补齐这些运营流程。

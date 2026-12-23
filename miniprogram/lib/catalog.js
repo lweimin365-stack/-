@@ -50,7 +50,7 @@ function search(filter, source = workers) {
     (!q || [w.name, ...w.zones, ...w.types.map(s => s.name)].some(val => val.includes(q)))
   )
   if (filter.sort === 1) result.sort((a, b) => a.price - b.price)
-  if (filter.sort === 2) result.sort((a, b) => b.rating - a.rating)
+  if (filter.sort === 2) result.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0))
   if (filter.sort === 3) result.sort((a, b) => b.years - a.years)
   return result
 }

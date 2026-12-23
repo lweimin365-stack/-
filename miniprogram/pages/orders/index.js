@@ -19,7 +19,7 @@ Page({
     if (marketplace.isCloudMode()) {
       const token = (this._listToken || 0) + 1
       this._listToken = token
-      marketplace.listOrders().then(orders => {
+      marketplace.listOrders(filters[current].keys[0] || '', 0).then(orders => {
         if (token !== this._listToken) return
         const keys = filters[current].keys
         this.setData({ current, sample: false, notice: '', list: orders.filter(order => !keys.length || keys.includes(order.state)) })

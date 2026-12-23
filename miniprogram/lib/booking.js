@@ -23,8 +23,8 @@ function slots(worker, date, hours, orders) {
     start < o.start + o.hours && o.start < start + hours
   )).map(start => ({ start, label: clock(start) + ' – ' + clock(start + hours) }))
 }
-function createOrder(form, orders, now = new Date()) {
-  const w = find(form.workerId)
+function createOrder(form, orders, now = new Date(), directory) {
+  const w = find(form.workerId, directory)
   if (!w) throw new Error('未找到这位护工')
   const service = w.types.find(t => t.id === form.service)
   if (!service || !family.includes(form.family) || !w.zones.includes(form.zone) ||

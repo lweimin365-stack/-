@@ -68,7 +68,7 @@ Page({
   submit() {
     const { worker, type, days, day, slots, slot, form, busy } = this.data
     if (busy || !slots[slot] || !days[day]) return
-    const request = { ...form, date: days[day].date, start: slots[slot].start }
+    const request = { ...form, date: days[day].date, start: slots[slot].start, quotedPrice: worker.price }
     this.setData({ busy: true })
     wx.showModal({
       title: this.data.sample ? '确认模拟预约' : '确认预约请求',

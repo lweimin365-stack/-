@@ -1,0 +1,12 @@
+<view class="wrap">
+  <view wx:if="{{notice}}" class="demo">{{notice}}<button class="link" bindtap="load">重新加载</button></view>
+  <view class="panel" wx:for="{{list}}" wx:key="id">
+    <view class="between"><view class="h3">{{item.profile.name}}</view><text class="tag">待审核</text></view>
+    <view class="muted mt">{{item.profile.gender}} · {{item.profile.age}}岁 · {{item.profile.years}}年经验 · ¥{{item.profile.price}}/小时</view>
+    <view class="muted mt">区域：{{item.profile.areas.join('、')}}</view>
+    <view class="muted">服务：{{item.profile.services.join('、')}}</view>
+    <view class="muted">排班：周{{'日一二三四五六'[item.profile.rest]}}　{{item.profile.starts.join('、')}}点</view>
+    <view class="row gap mt"><button class="outline flex" data-id="{{item.id}}" data-revision="{{item.revision}}" data-decision="rejected" bindtap="decide">退回</button><button class="primary flex" data-id="{{item.id}}" data-revision="{{item.revision}}" data-decision="approved" bindtap="decide">通过</button></view>
+  </view>
+  <view class="empty" wx:if="{{!list.length&&!notice}}">暂无待审核申请</view>
+</view>

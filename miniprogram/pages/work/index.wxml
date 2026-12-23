@@ -1,0 +1,15 @@
+<view class="tabs"><view class="tab {{!filter?'chosen':''}}" data-state="" bindtap="choose">全部</view><view class="tab {{filter==='pending'?'chosen':''}}" data-state="pending" bindtap="choose">待确认</view><view class="tab {{filter==='ready'?'chosen':''}}" data-state="ready" bindtap="choose">待服务</view><view class="tab {{filter==='active'?'chosen':''}}" data-state="active" bindtap="choose">服务中</view><view class="tab {{filter==='review'?'chosen':''}}" data-state="review" bindtap="choose">待评价</view></view>
+<view class="wrap">
+  <view wx:if="{{notice}}" class="demo">{{notice}}</view>
+  <view class="panel" wx:for="{{list}}" wx:key="id">
+    <view class="between"><view class="h3">{{item.service}}</view><view class="green">{{status[item.state]}}</view></view>
+    <view class="row gap mt"><image class="portrait" src="{{item.avatar}}"/><view class="flex"><view class="bold">{{item.name}} · {{item.family}}</view><view class="muted">{{item.date}}　{{item.time}}</view><view class="muted">{{item.place}}</view></view></view>
+    <view class="row gap mt">
+      <button wx:if="{{item.state==='pending'}}" class="outline flex" data-id="{{item.id}}" data-action="decline" bindtap="process">拒绝</button>
+      <button wx:if="{{item.state==='pending'}}" class="primary flex" data-id="{{item.id}}" data-action="accept" bindtap="process">接受</button>
+      <button wx:if="{{item.state==='ready'}}" class="primary flex" data-id="{{item.id}}" data-action="start" bindtap="process">开始服务</button>
+      <button wx:if="{{item.state==='active'}}" class="primary flex" data-id="{{item.id}}" data-action="finish" bindtap="process">完成服务</button>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!list.length&&!notice}}">暂无分配订单</view>
+</view>

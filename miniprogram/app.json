@@ -8,7 +8,10 @@
     "pages/detail/index",
     "pages/book/index",
     "pages/order/index",
-    "pages/saved/index"
+    "pages/saved/index",
+    "pages/join/index",
+    "pages/audit/index",
+    "pages/work/index"
   ],
   "window": {
     "backgroundColor": "#F5F8F7",

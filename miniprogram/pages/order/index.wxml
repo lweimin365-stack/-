@@ -15,7 +15,7 @@
       <view class="sep"></view>
       <view class="between"><view class="muted">¥{{order.price}} × {{order.hours}} 小时</view><view>预估 <text class="cost">¥{{order.total}}</text></view></view>
     </view>
-    <view class="panel" wx:if="{{sample&&order.state==='review'}}">
+    <view class="panel" wx:if="{{order.state==='review'}}">
       <view class="h3">评价本次服务</view>
       <view class="row mt">
         <button wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="rating {{item<=stars?'star':'off'}}" data-stars="{{item}}" bindtap="rate" aria-label="{{item}}星">★</button>
@@ -23,9 +23,9 @@
       <view class="wrapline mt">
         <button class="chip {{item.checked?'on':''}}" wx:for="{{options}}" wx:key="name" data-name="{{item.name}}" bindtap="tag">{{item.name}}</button>
       </view>
-      <button class="primary mt" bindtap="review" disabled="{{!stars}}">提交模拟评价</button>
+      <button class="primary mt" bindtap="review" disabled="{{!stars}}">{{sample?'提交模拟评价':'提交评价'}}</button>
     </view>
-    <view class="panel" wx:if="{{sample&&order.review}}"><view class="h3">我的评价　<text class="star">{{order.review.stars}} 星</text></view><view wx:if="{{reviewTags}}" class="mt">{{reviewTags}}</view></view>
+    <view class="panel" wx:if="{{order.review}}"><view class="h3">我的评价　<text class="star">{{order.review.stars}} 星</text></view><view wx:if="{{reviewTags}}" class="mt">{{reviewTags}}</view></view>
     <view class="row gap" wx:if="{{sample&&steps[order.state]}}">
       <button class="outline" wx:if="{{order.state!=='active'}}" bindtap="cancel">取消预约</button>
       <button class="primary flex" bindtap="advance">{{steps[order.state].label}}</button>

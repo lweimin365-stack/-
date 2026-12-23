@@ -1,0 +1,20 @@
+<view class="wrap">
+  <view class="demo">只填写服务资料，不填写身份证、病历、银行卡或联系方式。真实入驻前请由运营人员核验身份和资质。</view>
+  <view class="panel" wx:if="{{result}}">
+    <view class="between"><view class="h3">申请状态</view><text class="tag">{{result.status==='pending'?'待审核':result.status==='approved'?'已通过':'已退回'}}</text></view>
+    <view class="muted mt">{{result.status==='pending'?'运营审核通过后，护工资料才会出现在预约页。':result.status==='approved'?'你可以进入护工接单工作台。':'修改资料后可以重新提交。'}}</view>
+  </view>
+  <view class="panel">
+    <view class="h3">基础资料</view>
+    <input class="field mt" placeholder="服务称呼，例如王阿姨" value="{{name}}" maxlength="6" data-key="name" bindinput="input"/>
+    <view class="h3 mt">性别</view><view class="wrapline mt"><button wx:for="{{genders}}" wx:key="*this" class="chip {{gender===item?'on':''}}" data-index="{{index}}" bindtap="chooseGender">{{item}}</button></view>
+    <view class="row gap mt"><input class="field flex" type="number" placeholder="年龄" value="{{age}}" data-key="age" bindinput="input"/><input class="field flex" type="number" placeholder="照护年限" value="{{years}}" data-key="years" bindinput="input"/><input class="field flex" type="number" placeholder="期望价格/小时" value="{{price}}" data-key="price" bindinput="input"/></view>
+  </view>
+  <view class="panel">
+    <view class="h3">服务区域</view><view class="wrapline mt"><button wx:for="{{areaOptions}}" wx:key="*this" class="chip {{areas[0]===item?'on':''}}" data-index="{{index}}" bindtap="toggleArea">{{item}}</button></view>
+    <view class="h3 mt">服务类型</view><view class="wrapline mt"><button wx:for="{{serviceOptions}}" wx:key="id" class="chip {{services.indexOf(item.id)!==-1?'on':''}}" data-id="{{item.id}}" bindtap="toggleService">{{item.name}}</button></view>
+    <view class="h3 mt">每周休息</view><picker range="{{rests}}" value="{{rest}}" bindchange="chooseRest"><view class="filter mt">每周{{rests[rest]}}休息 <text class="down"></text></view></picker>
+    <view class="h3 mt">可接单时间</view><view class="wrapline mt"><button wx:for="{{startOptions}}" wx:key="*this" class="chip {{starts.indexOf(item)!==-1?'on':''}}" data-value="{{item}}" bindtap="toggleStart">{{item}}:00</button></view>
+  </view>
+  <button class="primary" disabled="{{busy||result.status==='pending'||result.status==='approved'}}" bindtap="submit">{{busy?'提交中…':result.status==='rejected'?'重新提交申请':'提交入驻申请'}}</button>
+</view>

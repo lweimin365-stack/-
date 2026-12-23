@@ -8,12 +8,14 @@ function isCloudMode() { return config.mode === 'cloud' }
 
 function listWorkers() {
   if (isCloudMode()) return cloud.call('workers', 'list')
-  return Promise.resolve(catalog.workers)
+  return Promise.resolve(demoStore.directory())
 }
 
 function getWorker(id) {
-  if (isCloudMode()) return cloud.call('workers', 'get', { workerId: id })
-  return Promise.resolve(catalog.find(id))
+  if (isCloudMode()) return cloud.call('workers', 'get', { workerId: id }).then(worker => ({
+    ...worker, types: worker.services.map(key => catalog.services.find(s => s.id === key)).filter(Boolean)
+  }))
+  return Promise.resolve(catalog.find(id, demoStore.directory()))
 }
 
 function availability(worker, date, hours) {
@@ -21,8 +23,8 @@ function availability(worker, date, hours) {
   return Promise.resolve(slots(worker, date, hours, demoStore.read().orders))
 }
 
-function listOrders() {
-  if (isCloudMode()) return cloud.call('bookings', 'list')
+function listOrders(state = '', offset = 0) {
+  if (isCloudMode()) return cloud.call('bookings', 'list', { state, offset })
   return Promise.resolve(demoStore.read().orders)
 }
 
@@ -32,12 +34,12 @@ function getOrder(id) {
 }
 
 function makeRequestId() {
-  return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12)
+  return 'r' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e12).toString().padStart(12, '0')
 }
 
 function createBooking(form) {
   if (!isCloudMode()) return Promise.resolve(demoStore.submit(form))
-  return cloud.call('bookings', 'create', { ...form, requestId: makeRequestId() })
+  return cloud.call('bookings', 'create', { ...form, requestId: form.requestId || makeRequestId() })
 }
 
 function cancelBooking(id) {
@@ -48,4 +50,8 @@ function cancelBooking(id) {
   return cloud.call('bookings', 'cancel', { orderId: id })
 }
 
-module.exports = { isCloudMode, listWorkers, getWorker, availability, listOrders, getOrder, createBooking, cancelBooking }
+function submitReview(id, review) {
+  return cloud.call('bookings', 'review', { orderId: id, review })
+}
+module.exports = { isCloudMode, listWorkers, getWorker, availability, listOrders, getOrder,
+  createBooking, cancelBooking, makeRequestId, submitReview }

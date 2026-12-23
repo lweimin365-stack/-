@@ -13,7 +13,7 @@ Page({
   onShow() { this.reload() },
   reload() {
     if (marketplace.isCloudMode()) {
-      marketplace.getOrder(this.id).then(order => this.setData({ order: order || null, notice: '', needs: order && order.needs.length ? order.needs.join('、') : '无' }))
+      marketplace.getOrder(this.id).then(order => this.setData({ order: order || null, notice: '', needs: order && order.needs.length ? order.needs.join('、') : '无', reviewTags: order && order.review ? order.review.tags.join('、') : '' }))
         .catch(error => this.setData({ order: null, notice: error.message }))
       return
     }
@@ -27,8 +27,11 @@ Page({
   },
   apply(next) {
     if (marketplace.isCloudMode()) {
-      if (next !== 'cancelled') return
-      marketplace.cancelBooking(this.id).then(() => this.reload()).catch(showError)
+      const action = next === 'cancelled' ? 'cancel' : next === 'done' ? 'review' : ''
+      if (!action) return
+      const request = action === 'review' ? { stars: this.data.stars, tags: this.data.selected } : null
+      const run = action === 'cancel' ? marketplace.cancelBooking(this.id) : marketplace.submitReview(this.id, request)
+      run.then(() => this.reload()).catch(showError)
       return
     }
     try {
