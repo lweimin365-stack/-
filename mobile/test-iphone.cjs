@@ -22,14 +22,14 @@ const server=http.createServer((q,r)=>{
  const tap=async a=>p.locator(':is(#layout:not([inert]),#panel:not([hidden]),#aiLayer:not([hidden]),#labLayer:not([hidden]),#studySheet) [data-action="'+a+'"]:visible').first().click();
  const back=()=>p.evaluate(()=>window.goBack());
  const shot=s=>p.screenshot({path:'build/iphone-'+s+'.png'});
- const course=async os=>{await tap('course:'+(os?'os':'db'));await p.waitForFunction(os=>bank.questions.length===(os?52:345),os)};
+ const course=async os=>{await tap('course:'+(os?'os':'db'));await p.waitForFunction(os=>bank.questions.length===(os?110:345),os)};
  await p.goto(url);await p.waitForSelector('.hero');await shot(web?'webkit':'edge');
  console.log(engine.name(),await p.innerText('#iPhoneStatus'));
  if(!web){
   await p.waitForFunction(()=>document.querySelector('#iPhoneStatus').textContent.includes('已就绪'));
   await p.reload();await context.setOffline(true);await p.reload();await p.waitForSelector('.hero');
   await course(true);await course(false);
-  let sizes=await p.evaluate(async()=>Promise.all(Array.from({length:20},async(_,i)=>(await(await fetch('./print/v'+(i+1)+'.pdf')).blob()).size)));
+  let sizes=await p.evaluate(async()=>Promise.all(Array.from({length:25},async(_,i)=>(await(await fetch('./print/v'+(i+1)+'.pdf')).blob()).size)));
   assert.ok(sizes.every(s=>s>300000));await context.setOffline(false);console.log('offline DB/OS + 20 PDFs OK')
  }
  await tap('labHome');await tap('sqlOpen');await p.waitForFunction(()=>!document.querySelector('[data-action="sqlRun"]').disabled||document.querySelector('.sqlErr'));
@@ -81,3 +81,4 @@ const server=http.createServer((q,r)=>{
  }finally{await browser.close()}
  }
 })().catch(e=>{console.log(String(e.stack).slice(0,950));process.exitCode=1}).finally(()=>server.close());
+

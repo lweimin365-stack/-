@@ -9,7 +9,7 @@ def build_os():
     notes=json.loads(Path('os-lessons.json').read_text(encoding='utf8'))
     points=notes['points']
     kinds=['全部题型','单选题','辨析题','算法设计与分析','综合题']
-    vol=['','2023—2024（2）A卷','2025—2026（2）A卷','2025—2026（2）B卷','全题库复习']
+    vol=['','2023—2024（2）A卷','2025—2026（2）A卷','2025—2026（2）B卷','全题库复习（原有52题）','计科期末复习·大二下（PPT 46题 + 学习通 12题）']
     bank=dict(titles=notes['titles'],types=kinds,volumes=vol,points=points,aliases=notes['aliases'],questions=[],groups={},chapters={},extras={})
     tables=content['tables']
     assert len(tables)==5 and len(a)==398 and sum(t.startswith('【来源】') for t in a)==52
@@ -102,6 +102,64 @@ def build_os():
         q=dict(id=qid,k=k,j=j,v=vols[0],vols=vols,source='、'.join(refs),label=label,stem=stem,title=title,g=qid if material else '',ans=ans,choices=choices,c=pt['ch'],tags=entry['tags'],guide=entry['guide'],warn=bool(warn),ex=body,answerText=lead)
         bank['questions'].append(q)
     extras=bank['extras']
+    supplement=json.loads(Path('inputs/os-supplement.json').read_text(encoding='utf8'))
+    for item in supplement['questions']:
+        tag=item['tag'];pt=points[tag]
+        stem=item['stem'];answer=item['answer'];choices=[];ans=''
+        if item['kind']=='PPT' and item['sourceType']=='选择':
+            marks=list(re.finditer(r'(?<![A-Za-z])([ABCD])\.\s*',stem))
+            if len(marks)==4:
+                choices=[stem[m.end():(marks[i+1].start() if i+1<4 else len(stem))].strip() for i,m in enumerate(marks)]
+                stem=stem[:marks[0].start()].strip()
+                am=re.match(r'\s*([ABCD])(?:[.、\s]|$)',answer)
+                if not am:raise ValueError(f"Missing answer letter in {item['id']}")
+                ans=am.group(1)
+            elif item['number']==38:
+                lead,options=stem.split('：',1)
+                choices=[x.strip() for x in options.split('、')]
+                if len(choices)!=4 or '删除此文件所在的目录' not in answer:raise ValueError('Bad file-delete choices')
+                stem=lead+'中不可能执行的操作是？';ans='A'
+            else:raise ValueError(f"Cannot split choices in {item['id']}")
+            k=1
+        elif item['sourceType']=='判断' and answer.strip() in ('正确','错误','对','错','√','×'):
+            choices=['正确','错误'];ans='√' if answer.strip() in ('正确','对','√') else '×';k=2
+        elif item['sourceType'] in ('计算','地址','银行家','同步') or item['kind']=='学习通':
+            k=3
+        else:k=4
+        sourceName='PPT题目' if item['kind']=='PPT' else '学习通题目'
+        source=f"计科期末复习·大二下｜{sourceName} {item['number']}｜{item['source']}"
+        if item.get('sourceOriginalQuestion'):
+            source+=f"｜原资料题号 {item['sourceOriginalQuestion']}"
+        guide=pt['tip']
+        body=para('参考答案','lead')+para(answer)
+        body+='<h4>做题思路</h4>'+para(item['explanation'])
+        if item['id']=='osstudy-1':
+            body+='<h4>资料中的调度结果表</h4>'+grid([
+                ['作业','到达','执行','优先级','FCFS完成','FCFS周转','SJF完成','SJF周转','优先级完成','优先级周转'],
+                ['J1','0','10','3','10','10','10','10','10','10'],['J2','1','3','1','13','12','16','15','13','12'],
+                ['J3','2','2','3','15','13','13','11','20','18'],['J4','3','1','4','16','13','11','8','21','18'],
+                ['J5','4','5','2','21','17','21','17','18','14']], 'words')
+        if item['id']=='osstudy-2':
+            body+='<h4>资料中的三种算法结果表</h4>'+grid([
+                ['作业','到达','执行','FCFS完成','FCFS周转','SJF完成','SJF周转','HRRN完成','HRRN周转'],
+                ['1','0','30','30','30','30','30','30','30'],['2','10','60','90','80','150','140','90','80'],
+                ['3','20','40','130','110','120','70','150','130'],['4','30','20','150','120','50','20','110','80']], 'words')
+        if item.get('pitfall'):body+=para('容易漏掉　'+item['pitfall'],'note')
+        body+=para('对应知识点　'+pt['name'],'result')+para('通俗记法　'+pt['body'])
+        q=dict(id=item['id'],k=k,j=item['number'],v=5,vols=[5],source=source,
+            label=f"{sourceName}　{item['number']:02}　{item['sourceType'] or '综合题'}",
+            stem=stem,title=item['concept'] or pt['name'],g='',ans=ans,choices=choices,
+            c=pt['ch'],tags=[tag],guide=guide,warn=bool(item.get('pitfall')),
+            ex=body,answerText=answer)
+        bank['questions'].append(q)
+    outline='<h2>计科期末复习·大二下提纲</h2><p>这份补充提纲按原资料的八章结构整理。原有 52 题与本资料的 58 题分卷保留，便于按老师的课件和学习通题号复习。</p>'
+    for ch in supplement['chapters']:
+        outline+='<h3>第 '+str(ch['number'])+' 章　'+e(ch['title'])+'</h3>'
+        if ch['knowledge']:
+            outline+=grid([['知识点','做题时这样理解']]+[[x['term'],x['explain']] for x in ch['knowledge']],'words')
+        if ch['templates']:
+            outline+='<h4>题型模板</h4><ul>'+''.join('<li>'+e(s)+'</li>' for s in ch['templates'])+'</ul>'
+    extras['secondyear']=outline
     extras['check']='<h2>闭卷自查</h2>'+para('先用自己的话回答，再展开核对。')
     extras['route']='<h2>从开机到读取文件</h2>'+para('先认识内核，再跟着一次程序运行理解调度与同步。最后沿着地址和设备请求找到数据。')
     for ch,title in enumerate(notes['titles'][1:],1):
@@ -121,6 +179,8 @@ def build_os():
         extras['words'+str(n)]='<h2>'+['核心知识','常用术语'][n]+'</h2>'+grid([['术语','通俗解释','小例子']]+part,'words')
     assert set(k for q in bank['questions'] for k in q['tags'])==set(points)
     assert [sum(i in q['vols'] for q in bank['questions']) for i in range(1,5)]==[23,19,19,52]
+    assert len(bank['questions'])==110 and sum(5 in q['vols'] for q in bank['questions'])==58
     assert sum(q['ex'].count('<img') for q in bank['questions'])+sum(g.count('<img') for g in bank['groups'].values())==9
     print('OS checked: 52 questions, 3 attributed sets, 5 tables, 9 images,',len(points),'concepts')
     return bank
+

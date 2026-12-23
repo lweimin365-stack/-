@@ -8,7 +8,7 @@ repo='lweimin365-stack/-'
 url='https://github.com/'+repo+'.git'
 branch='final-exam-review-web'
 target='refs/heads/'+branch
-files=['index.html','sw.js','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']+[f'print/v{i}.pdf' for i in range(1,21)]
+files=['index.html','sw.js','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']+[f'print/v{i}.pdf' for i in range(1,26)]
 
 def git(*args,body=None):
     return sp.check_output(['git','-c','http.version=HTTP/1.1',*args],input=body).decode('utf8').strip()
@@ -36,7 +36,7 @@ def check():
         else:out[name]=data
     assert sig.hexdigest()[:14].encode() in out['sw.js']
     doc=out['index.html']
-    assert all(x.encode() in doc for x in ('单片机原理与应用','os4q7','mcu174','v10k','导入复习资料','window.StudyTutor='))
+    assert all(x.encode() in doc for x in ('计算机网络','osppt-1','osstudy-12','netq80','mcu174','v10k','导入复习资料','window.StudyTutor='))
     assert not re.search(rb'(?i)wxid_|[a-z]:[\\/]+Users[\\/]|OneDrive[\\/]|(?:gh[pousr]_|github_pat_|sk-(?:proj-)?)[a-zA-Z0-9_-]{24,}|-----BEGIN [^-]*PRIVATE KEY-----',doc)
     print('Verified website snapshot',hashlib.sha256(doc).hexdigest())
     return out

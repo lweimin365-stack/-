@@ -63,6 +63,7 @@ function labGo(p,replace){
  document.body.classList.add('labActive');labDraw()
 }
 function labStart(qid,key,index,replace){
+ if(isNetwork)return networkStart(qid,key,replace);
  if(!isDB)return osStart(qid,key,null,replace);
  var q=B[qid],k=key||q.tags[0],lesson=q&&q.tags[0]===k&&experiments[qid]?qid:k;
  labGo({view:'setup',qid:qid||'',k:k,lesson:lesson,index:index||0,pred:-1,reverse:Math.random()<.5},replace)
@@ -75,6 +76,7 @@ function labDraw(){
  labLayer.innerHTML=head+'<div id="labBody"></div>';
  var body=el('labBody');
  if(p.view==='os')osLabDraw(p);
+ else if(p.view==='network')networkLabDraw(p);
  else if(p.view==='sql')sqlBody(p);
  else if(p.view==='studio')studioPicker();
  else if(p.view==='deck')deckDraw(p);
@@ -96,6 +98,7 @@ function labDate(t){
  return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())
 }
 function labList(){
+ if(isNetwork)return networkList();
  if(!isDB)return osList();
  var p=labPage,term=(p.find||'').trim().toLowerCase(),history=p.mode==='history',exam=p.mode==='exam',out='',prev=0,n=0;
  var items=history?labRows.filter(function(r){return !r.film}):exam?Q.filter(function(q){return q.k===4||q.k===5}):pointKeys;
@@ -162,7 +165,7 @@ function labSnapshot(p){
 }
 async function labRun(){
  if(labJob){toast('上一个视频还在生成，请稍候');return}
- var p=labPage,r=p.view==='os'?osRecord(p):p.view==='sim'?simRecord(p):labSnapshot(p),wait={view:'wait',qid:p.qid};
+ var p=labPage,r=p.view==='os'?osRecord(p):p.view==='network'?networkRecord(p):p.view==='sim'?simRecord(p):labSnapshot(p),wait={view:'wait',qid:p.qid};
  labJob=r.id;labGo(wait);
  await labReady;
  labRows.unshift(r);

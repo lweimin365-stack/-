@@ -43,7 +43,7 @@ from experiments import build_labs
 labs,sql=build_labs(bank)
 Path('assets').mkdir(exist_ok=True)
 Path('assets/lab-sql.json').write_text(json.dumps(sql,ensure_ascii=False),encoding='utf8')
-logic=txt('ui.js').replace('/*TUTOR*/','\n'.join(txt(f) for f in ['tutor.js','study.js','lab.js','recall.js','film.js','studio.js','sim.js','director.js','screening.js','showcase.js','sound.js','editor.js','os-lab.js','mcu-lab.js','materials-read.js','materials.js'])).replace('/*ICONS*/',txt('lucide.json')).replace('/*LABS*/',json.dumps(labs,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+logic=txt('ui.js').replace('/*TUTOR*/','\n'.join(txt(f) for f in ['tutor.js','study.js','lab.js','recall.js','film.js','studio.js','sim.js','director.js','screening.js','showcase.js','sound.js','editor.js','os-lab.js','mcu-lab.js','network-lab.js','materials-read.js','materials.js'])).replace('/*ICONS*/',txt('lucide.json')).replace('/*LABS*/',json.dumps(labs,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 from os_bank import build_os
 os_data=json.dumps(build_os(),ensure_ascii=False,separators=(',',':'))
 Path('build').mkdir(exist_ok=True)
@@ -53,6 +53,10 @@ from mcu_bank import build_mcu
 mcu_data=json.dumps(build_mcu(),ensure_ascii=False,separators=(',',':'))
 Path('build/mcu-bank.json').write_text(mcu_data,encoding='utf8')
 logic=logic.replace('/*MCU_BANK*/',mcu_data.replace('</','<\\/'))
+from network_bank import build_network
+network_data=json.dumps(build_network(),ensure_ascii=False,separators=(',',':'))
+Path('build/network-bank.json').write_text(network_data,encoding='utf8')
+logic=logic.replace('/*NETWORK_BANK*/',network_data.replace('</','<\\/'))
 import base64
 clips=[base64.b64encode(Path(f'audio/line{n}.mp3').read_bytes()).decode() for n in range(9)]
 logic=logic.replace('/*VOICE_CLIPS*/',json.dumps(clips))
@@ -76,4 +80,4 @@ for file in ['vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs']:
 doc=doc.replace("script-src 'unsafe-inline'",'script-src '+' '.join(digests)+" 'wasm-unsafe-eval'; worker-src blob:; frame-src 'none'; base-uri 'none'; form-action 'none'")
 Path('assets').mkdir(exist_ok=True)
 Path('assets/index.html').write_text(doc,encoding='utf8')
-print('phone app',len(bank['questions']),'+ 52 + 174 questions,',len(doc.encode()),'bytes')
+print('phone app',len(bank['questions']),'+ 110 + 174 + 80 questions,',len(doc.encode()),'bytes')

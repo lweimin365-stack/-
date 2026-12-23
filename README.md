@@ -1,14 +1,14 @@
 # 期末刷题
 
-[打开网页版](https://lweimin365-stack.github.io/-/) · [直接复习单片机](https://lweimin365-stack.github.io/-/?course=mcu) · [单片机 174 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v20.pdf)
+[打开网页版](https://lweimin365-stack.github.io/-/) · [直接复习计算机网络](https://lweimin365-stack.github.io/-/?course=net) · [单片机 174 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v21.pdf) · [计算机网络 80 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v25.pdf)
 
-数据库原理、操作系统与单片机原理与应用的三科复习工具。共 571 道题，支持逐题解析、错题和收藏、术语速查、分卷背题、打印、AI 答疑、实验和讲解课件。
+数据库原理、操作系统、单片机原理与应用、计算机网络的四科复习工具。共 709 道题，支持逐题解析、错题和收藏、术语速查、分卷背题、打印、AI 答疑、实验和讲解课件。
 
 ## 下载和版本记录
 
-- [下载安卓 1.8 三科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.8/Final-Exam-Review-v1.8.apk)（安卓 7.0 及以上）
-- [查看 1.0 至 1.8 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
-- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.8 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.8/mobile)
+- [下载安卓 1.9 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.9/Final-Exam-Review-v1.9.apk)（安卓 7.0 及以上）
+- [查看 1.0 至 1.9 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
+- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.9 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.9/mobile)
 
 本项目在独立的 `final-exam-review` 分支中。下载本分支源码可用 [项目 ZIP](https://github.com/lweimin365-stack/-/archive/refs/heads/final-exam-review.zip)。如需保留版本历史，请使用下面的命令。
 
@@ -25,8 +25,8 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 | 课程 | 题库 | 实验 |
 | --- | --- | --- |
 | 数据库原理 | 10 卷、345 题 | 可编辑 SQLite、成绩筛选、候选码和死锁推演 |
-| 操作系统 | 6 章、52 题 | 作业调度、分页置换、磁盘调度、信号量与银行家算法 |
-| 单片机原理与应用 | 7 章、25 个知识点、174 题 | 端口指令、计数与中断、串口、数码管、矩阵键盘和接口芯片 |
+| 操作系统 | 6 章、原有 52 题 + 计科期末复习·大二下 58 题 | 作业调度、分页置换、磁盘调度、信号量与银行家算法 |
+| 单片机原理与应用 | 7 章、25 个知识点、174 题 | 端口指令、计数与中断、串口、数码管、矩阵键盘和接口芯片 |\n| 计算机网络 | 5 章、80 题 | 分层通信、局域网、IP 路由、TCP、DNS 与网络排障 |
 
 三门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
 
@@ -63,7 +63,7 @@ python -m pip install --target mobile/build/iphone-deps segno==1.6.6
 python -X utf8 mobile/iphone-dist.py
 ```
 
-网页和 20 份打印材料生成在 `mobile/assets/`。iPhone 输出在 `output/iPhone/`。HTTPS 网站包和 Scriptable 离线包是两种独立的方式。局域网预览可使用生成的启动脚本，普通 HTTP 页面不接收 API 密钥。
+网页和 25 份打印材料生成在 `mobile/assets/`。iPhone 输出在 `output/iPhone/`。HTTPS 网站包和 Scriptable 离线包是两种独立的方式。局域网预览可使用生成的启动脚本，普通 HTTP 页面不接收 API 密钥。
 
 安卓构建前应先按上面的步骤生成打印材料。以下命令生成供开发者自行签名的 APK。
 

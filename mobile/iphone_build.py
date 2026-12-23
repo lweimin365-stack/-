@@ -16,8 +16,9 @@ scripts=re.findall(r'<script>(.*?)</script>',doc,re.S)
 assert len(scripts)==4
 core=scripts[-1]
 assert len(json.loads(scripts[-2][len('var bank='):-1])['questions'])==345
-assert len(json.loads(read('build/os-bank.json'))['questions'])==52
+assert len(json.loads(read('build/os-bank.json'))['questions'])==110
 assert len(json.loads(read('build/mcu-bank.json'))['questions'])==174
+assert len(json.loads(read('build/network-bank.json'))['questions'])==80
 def sub(a,b,n=1):
     global core
     count=core.count(a)
@@ -83,9 +84,9 @@ for n,file in [(180,'apple-touch-icon.png'),(192,'icon-192.png'),(512,'icon-512.
 put(site/'app.webmanifest',dump(dict(name='期末刷题 · 数据库、操作系统与单片机',short_name='期末刷题',id='./',start_url='./',scope='./',display='standalone',lang='zh-CN',background_color='#f4f6f3',theme_color='#f4f6f3',icons=[{'src':f'./icon-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':'any maskable'} for n in (192,512)])))
 (site/'print').mkdir(exist_ok=True)
 pdf={}
-for n in range(1,21):
+for n in range(1,26):
     f=Path('assets/print/v%d.pdf'%n);shutil.copyfile(f,site/'print'/f.name);pdf[str(n)]=b64(f.read_bytes())
-files=['index.html','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']+['print/v%d.pdf'%v for v in range(1,21)]
+files=['index.html','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']+['print/v%d.pdf'%v for v in range(1,26)]
 sig=hashlib.sha256(read('iphone-worker.js').encode())
 for f in files:sig.update((site/f).read_bytes())
 put(site/'sw.js',read('iphone-worker.js').replace('/*VERSION*/',sig.hexdigest()[:14]).replace('/*FILES*/',dump(files)))

@@ -9,6 +9,7 @@ var paths={
  search:'M18 10.5 A7.5 7.5 0 1 1 3 10.5 A7.5 7.5 0 1 1 18 10.5 M16 16 L21.5 21.5',
  left:'M14.5 5 L7.5 12 14.5 19', right:'M9 5 L16 12 9 19', arrow:'M4 12 H20 M13 5 L20 12 13 19',
  grid:'M3 3 H10 V10 H3 Z M14 3 H21 V10 H14 Z M3 14 H10 V21 H3 Z M14 14 H21 V21 H14 Z',
+ globe:'M12 2 A10 10 0 1 0 12 22 A10 10 0 1 0 12 2 M2 12H22 M12 2C15 5 15 19 12 22 M12 2C9 5 9 19 12 22',
  close:'M5 5L19 19 M5 19L19 5',
  stack:'M3 6 C3 1 21 1 21 6 S3 11 3 6 V18 C3 23 21 23 21 18 V6 M3 12 C3 17 21 17 21 12',
  list:'M8 5 H21 M8 12 H21 M8 19 H21 M3 5 H4 M3 12 H4 M3 19 H4',
@@ -22,25 +23,26 @@ function row(a,label,sub,prefix){return btn(a,(prefix?'<span class="badge">'+pre
 function rowset(s){return '<div class="list">'+s+'</div>'}
 function line(t,sub){return '<div class="line"><h2>'+esc(t)+'</h2><small>'+(sub||'')+'</small></div>'}
 function selected(i,k){return +i===+k?' selected':''}
-var courses={db:'数据库原理',os:'操作系统',mcu:'单片机原理与应用'};
+var courses={db:'数据库原理',os:'操作系统',mcu:'单片机原理与应用',net:'计算机网络'};
 var courseId='db';
 try{
  var savedCourse=localStorage.getItem('study.subject');
  if(Object.prototype.hasOwnProperty.call(courses,savedCourse))courseId=savedCourse;
 }catch(e){}
-var isOS=courseId==='os',isMCU=courseId==='mcu',isDB=courseId==='db';
+var isOS=courseId==='os',isMCU=courseId==='mcu',isDB=courseId==='db',isNetwork=courseId==='net';
 if(isOS)bank=/*OS_BANK*/;
 if(isMCU)bank=/*MCU_BANK*/;
+if(isNetwork)bank=/*NETWORK_BANK*/;
 var subject=courses[courseId],numVolumes=isDB?10:bank.volumes.length-1;
 var courseSuffix=isDB?'':'.'+courseId;
-var labTitle=isMCU?'单片机实验室':isOS?'操作系统实验室':'数据库实验室';
+var labTitle=isMCU?'单片机实验室':isOS?'操作系统实验室':isNetwork?'计算机网络实验室':'数据库实验室';
 document.documentElement.classList.toggle('osCourse',isOS);
 document.documentElement.classList.toggle('mcuCourse',isMCU);
-function paperNumber(v){return (isMCU?14:isOS?10:0)+v}
+function paperNumber(v){return (isMCU?15:isOS?10:isNetwork?21:0)+v}
 function volumeName(i){return isDB?'试卷'+digits[i]:bank.volumes[i]}
 function courseSwitch(){
  return '<nav class="courses" aria-label="切换科目">'+Object.keys(courses).map(function(key){
-  return btn('course:'+key,ic({db:'stack',os:'grid',mcu:'chip'}[key])+(key==='mcu'?'单片机':courses[key]),courseId===key?'current':'')
+  return btn('course:'+key,ic({db:'stack',os:'grid',mcu:'chip',net:'globe'}[key]||'grid')+(key==='mcu'?'单片机':courses[key]),courseId===key?'current':'')
  }).join('')+'</nav>'
 }
 var Q=bank.questions,ids=Q.map(function(q){return q.id}),B={},types=['全部题型','单项选择','判断','简答','关系代数','SQL','规范化','数据库设计','事务与恢复'],digits='〇一二三四五六七八九十',chTitles=['','认识数据库','关系代数与 SQL','安全性和完整性','十套查询实战','候选码与范式','E-R 图与数据库设计','并发与封锁','故障恢复与日志'];
@@ -76,17 +78,17 @@ function cards(n){return Object.keys(progress[n]).filter(function(id){return B[i
 function home(){
  header(subject,true,btn('extra:route',ic('list'),'','学习路线'));nav('home');
  var n=count(ids),last=progress.last&&B[progress.last.id],a=last?'resume':'chapter:1';
- var ttl=last?'继续上次的练习':isMCU?'从点亮第一盏灯开始':isOS?'从电脑开机讲起':'从一张成绩表开始';
- var sub=last?last.label:isMCU?'7 章知识讲解　·　174 道习题':isOS?'6 章知识讲解　·　52 道习题':'8 章知识讲解　·　10 套期末试卷';
+ var ttl=last?'继续上次的练习':isMCU?'从点亮第一盏灯开始':isOS?'从电脑开机讲起':isNetwork?'从一条数据包开始':'从一张成绩表开始';
+ var sub=last?last.label:isMCU?'7 章知识讲解　·　174 道习题':isOS?'6 章知识讲解　·　原有 52 题 + 计科期末复习·大二下 58 题':isNetwork?'5 章知识讲解　·　80 道习题':'8 章知识讲解　·　10 套期末试卷';
  var t=courseSwitch()+'<div class="hero"><div class="heroArt">'+(isMCU?ic("chip"):'<svg viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="2.3"><g transform="rotate(-14,60,60)"><ellipse cx="68" cy="31" rx="40" ry="17"/><path d="M28 31V83C28 106 108 106 108 83V31 M28 48C28 71 108 71 108 48 M28 65C28 88 108 88 108 65"/></g></svg>')+'</div><small>学习进度　'+n+' / '+Q.length+' 题</small><h2>'+ttl+'</h2><p>'+esc(sub)+'</p><div class="progress"><span style="width:'+(100*n/Q.length)+'%"></span></div>'+btn(a,(last?'继续练习':'开始第一章')+ic('arrow'))+'</div>';
- t+='<div class="actions">'+btn('extra:words',ic('book')+'术语速查')+btn('extra:check',ic('grid')+'考前自查')+'</div>'+materialsLink()+tutorHome()+labHome()+studioHome()+homeNotes()+line('按章节学习','先看知识点，再练题');
+ t+='<div class="actions">'+btn('extra:words',ic('book')+'术语速查')+btn('extra:check',ic('grid')+'考前自查')+(isOS?btn('extra:secondyear',ic('paper')+'计科期末复习·大二下提纲'):'')+'</div>'+materialsLink()+tutorHome()+labHome()+studioHome()+homeNotes()+line('按章节学习','先看知识点，再练题');
  var r='';
  for(var i=1;i<chTitles.length;i++){var l=getIds('c',i);r+=row('chapter:'+i,chTitles[i],statLabel(l),'0'+i)}
  return t+rowset(r)+'<div class="footText">离线题库 · 学习记录保存在此设备</div>'
 }
 function paper(){
  header('按卷练习',true);nav('paper');
- var t=isMCU?line('单片机 · 分组复习','原题号 1–174')+'<p class="savedText">选择一组练习，或打开全卷背题。各组共用本课程的学习进度。</p>':isOS?line('操作系统 · 分卷复习','按来源整理')+'<p class="savedText">同一道题可能来自多份试卷，进度共享。全题库共 52 题，每题只计一次。</p>':line('十套原卷','原卷顺序 · 每卷 100 分'),r='';
+ var t=isMCU?line('单片机 · 分组复习','原题号 1–174')+'<p class="savedText">选择一组练习，或打开全卷背题。各组共用本课程的学习进度。</p>':isOS?line('操作系统 · 分卷复习','按来源整理')+'<p class="savedText">原有 52 题与“计科期末复习·大二下”补充 58 题分卷保留，学习进度共享。</p>':isNetwork?line('计算机网络 · 分组复习','原题号 1–80')+'<p class="savedText">按单选、简答、分析分组，也可打开全卷背题。</p>':line('十套原卷','原卷顺序 · 每卷 100 分'),r='';
  for(var i=1;i<=numVolumes;i++){var list=getIds('v',i);r+='<div class="paperLine">'+row('start:v:'+i,volumeName(i),statLabel(list)+(!isDB?'':'　·　7 道大题'),String(i).padStart?String(i).padStart(2,'0'):i)+btn('recall:'+i,aiIcon('BookOpenText')+'背题','recBtn')+'</div>'}
  return t+rowset(r)+line('按题型练习')+rowset(types.map(function(s,i){return !i?'':row('start:k:'+i,s,statLabel(getIds('k',i)),ic('paper'))}).join(''))
 }
@@ -95,7 +97,7 @@ function chapter(){
  return filmLink('chapter'+c)+ '<div class="box article">'+bank.chapters[c].content+'</div>'+btn('start:c:'+c,'练习本章 '+getIds('c',c).length+' 题 '+ic('arrow'),'primary full')+(c<chTitles.length-1?btn('chapter:'+(c+1),'下一章 · '+chTitles[c+1],'secondary full'):'')
 }
 function extra(){
- var t=page.n;header({check:'考前自查',words:'术语速查',route:'学习路线'}[t],false,tutorShortcut());nav('home');
+ var t=page.n;header({check:'考前自查',words:'术语速查',route:'学习路线',secondyear:'计科期末复习·大二下提纲'}[t],false,tutorShortcut());nav('home');
  var filter=t==='words'?'<div class="dictSearch"><input type="search" class="field" id="lookup" aria-label="查找术语" placeholder="搜索术语、解释或例子" value="'+esc(page.word||'')+'"><small id="dictCount" aria-live="polite"></small></div>':'';
  return filter+(t==='words'?['words0','words1']:[t]).map(function(id){return '<div class="box article">'+bank.extras[id]+'</div>'}).join('')
 }
@@ -223,7 +225,7 @@ document.addEventListener('click',function(e){
  var a=b.getAttribute('data-action').split(':'),op=a[0],arg=a[1],q;
  if(op==='course'){if(arg!==courseId&&Object.prototype.hasOwnProperty.call(courses,arg)){try{localStorage.setItem('study.subject',arg);location.reload()}catch(e){toast('无法保存科目，请检查本机存储')}}return}
  if(matBusy&&op!=='matStop')return;
- if(materialsAction(a,b)||osAction(a,b)||sqlAction(a,b)||dirAction(a)||studioAction(a,b)||simAction(a,b)||recAction(a,b)||filmAction(a,b)||labAction(a,b)||studyAction(a,b)||tutorAction(op,arg,b))return;
+ if(materialsAction(a,b)||networkAction(a)||osAction(a,b)||sqlAction(a,b)||dirAction(a)||studioAction(a,b)||simAction(a,b)||recAction(a,b)||filmAction(a,b)||labAction(a,b)||studyAction(a,b)||tutorAction(op,arg,b))return;
  if(op==='tab'){root(arg);return}
  if(op==='back'){window.goBack();return}
  if(op==='size'){progress.large=!progress.large;document.documentElement.style.fontSize=progress.large?'18px':'16px';b.textContent=progress.large?'A−':'A+';save();checkTips();return}
@@ -252,3 +254,6 @@ document.addEventListener('click',function(e){
 /*TUTOR*/
 draw(0)
 })();
+
+
+

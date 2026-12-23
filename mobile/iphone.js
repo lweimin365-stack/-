@@ -8,8 +8,9 @@ var iQueue=[],iReceiver=null,iDirty=false,iModal=null,iPrev=null,iApi=null,iCall
 var iOffline=iNative?'离线题库 · 本机保存':iLan?'局域网 · 需电脑在线':'准备离线题库…';
 var iState=iNative?iNative.state:null;
 if(iState&&!iState.mcu)iState.mcu={notes:[],labs:[]};
+if(iState&&!iState.net)iState.net={notes:[],labs:[]};
 var iCourse=!iNative&&new URLSearchParams(location.search).get('course');
-if(!['db','mcu','os'].includes(iCourse))iCourse='';
+if(!['db','mcu','os','net'].includes(iCourse))iCourse='';
 if(iCourse){
  try{history.replaceState(null,'',location.pathname);window.localStorage.setItem('study.subject',iCourse)}catch(e){}
 }

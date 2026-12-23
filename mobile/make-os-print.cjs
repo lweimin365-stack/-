@@ -2,8 +2,9 @@ const {chromium}=require('playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 process.chdir(__dirname);
 const mcu=process.argv.includes('--mcu');
-const bank=JSON.parse(fs.readFileSync(mcu?'build/mcu-bank.json':'build/os-bank.json','utf8'));
-const subject=mcu?'单片机原理与应用':'操作系统';
+const net=process.argv.includes('--net');
+const bank=JSON.parse(fs.readFileSync(mcu?'build/mcu-bank.json':net?'build/network-bank.json':'build/os-bank.json','utf8'));
+const subject=mcu?'单片机原理与应用':net?'计算机网络':'操作系统';
 const style=fs.readFileSync('print.css','utf8')+fs.readFileSync('os-print.css','utf8')+(mcu?fs.readFileSync('mcu-print.css','utf8'):'');
 const digits='〇一二三四五六七八九十';
 (async()=>{
@@ -96,12 +97,13 @@ const digits='〇一二三四五六七八九十';
    },{data,groups:bank.groups,v,cn:bank.volumes[v],kinds:bank.types,subject,mcu});
    assert.equal(res.questions,data.length);assert.equal(res.materials,data.filter(q=>q.g).length);count+=res.questions;
    console.log(v,res.pages,res.questions,res.used.join('/'));
-   await p.pdf({path:'assets/print/v'+(v+(mcu?14:10))+'.pdf',preferCSSPageSize:true,printBackground:true,tagged:false});
+   await p.pdf({path:'assets/print/v'+(v+(mcu?15:net?21:10))+'.pdf',preferCSSPageSize:true,printBackground:true,tagged:false});
    await p.close()
   }
-  assert.equal(count,mcu?348:113);
+  assert.equal(count,mcu?348:net?160:171);
   fs.mkdirSync('../output/pdf',{recursive:true});
-  if(mcu)fs.copyFileSync('assets/print/v20.pdf','../output/pdf/单片机原理与应用-174题背题本.pdf');
-  else fs.copyFileSync('assets/print/v14.pdf','../output/pdf/操作系统-52题背题本.pdf')
+  if(mcu)fs.copyFileSync('assets/print/v21.pdf','../output/pdf/单片机原理与应用-174题背题本.pdf');
+  else if(net)fs.copyFileSync('assets/print/v25.pdf','../output/pdf/计算机网络-80题背题本.pdf');
+  else fs.copyFileSync('assets/print/v15.pdf','../output/pdf/操作系统-110题背题本.pdf')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

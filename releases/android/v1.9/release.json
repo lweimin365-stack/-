@@ -1,0 +1,10 @@
+{
+  "version": "1.9",
+  "versionCode": 10,
+  "package": "cn.studydeck.database",
+  "title": "四科复习与计科大二下题库",
+  "notes": "新增计算机网络 80 题与实验，操作系统补入计科期末复习·大二下 58 题，支持四科切换、25 份分卷背题 PDF、网络参数实验和 iPhone 四科离线适配。",
+  "apk": "Final-Exam-Review-v1.9.apk",
+  "sha256": "92b2202a4183b3780408cdf5d6e13993476f91dd57502525fc96485b3408a262",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}
