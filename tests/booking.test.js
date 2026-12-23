@@ -12,10 +12,37 @@ const form = {
   date: dates(lin, now)[0].date, start: 8, hours: 4
 }
 
+test('阜阳各示例城区都能筛选护工并生成对应地点的订单', () => {
+  assert.equal(catalog.city, '阜阳')
+  assert.deepEqual(catalog.areas, ['颍州区', '颍泉区', '颍东区'])
+  for (const w of catalog.workers) {
+    assert.ok(w.zones.length > 0 && w.zones.every(zone => catalog.areas.includes(zone)))
+    assert.equal(new Set(w.zones).size, w.zones.length)
+  }
+  for (const area of catalog.areas) {
+    const matches = catalog.search({ area })
+    assert.ok(matches.length && matches.every(w => w.zones.includes(area)))
+    const w = matches[0]
+    const order = createOrder({
+      ...form, workerId: w.id, service: w.types[0].id, zone: area,
+      date: dates(w, now)[0].date, start: w.starts[0]
+    }, [], now)
+    assert.equal(order.city, '阜阳')
+    assert.equal(order.place, '阜阳 · ' + area + ' · 示例' + w.types[0].place)
+  }
+})
+test('旧版无城市的订单和外地订单不占用本地时段', () => {
+  const order = createOrder(form, [], now)
+  const legacy = { ...order }
+  delete legacy.city
+  const previous = [legacy, { ...order, city: '其他城市' }]
+  assert.doesNotThrow(() => createOrder(form, previous, now))
+  assert.throws(() => createOrder(form, [order], now), /该时段不可用/)
+})
 test('每种服务均可找到样例，区域、价格、性别和经验可组合筛选', () => {
   for (const type of catalog.services) assert.ok(catalog.search({ service: type.id }).length)
-  assert.deepEqual(catalog.search({ area: '滨江区', gender: '男', years: 9, max: 42, keyword: '周' }).map(w => w.id), ['zhou'])
-  assert.equal(catalog.search({ area: '滨江区', gender: '男', max: 41 }).length, 0)
+  assert.deepEqual(catalog.search({ area: '颍东区', gender: '男', years: 9, max: 42, keyword: '周' }).map(w => w.id), ['zhou'])
+  assert.equal(catalog.search({ area: '颍东区', gender: '男', max: 41 }).length, 0)
   assert.equal(catalog.search({ sort: 1 })[0].price, 35)
   assert.equal(catalog.search({ sort: 2 })[0].id, 'wang')
   assert.equal(catalog.workers[0].id, 'lin')
@@ -38,7 +65,7 @@ test('订单按资料重新计价，只保存预设信息', () => {
   assert.equal(Object.hasOwn(order, 'address'), false)
 })
 test('无效地点、服务、时段和自由输入均被拒绝', () => {
-  for (const data of [{ zone: '滨江区' }, { family: '张三' }, { service: 'support' }, { start: 9 },
+  for (const data of [{ zone: '颍东区' }, { family: '张三' }, { service: 'support' }, { start: 9 },
     { hours: -1 }, { needs: ['abc'] }, { date: '2027-01-05' }, { date: '2026-12-29' }, { workerId: 'n/a' }]) {
     assert.throws(() => createOrder({ ...form, ...data }, [], now))
   }
@@ -130,7 +157,7 @@ test('页面联动，从陪诊服务选区域到模拟预约、持久化、订�
   assert.equal(page('saved').data.list.length, 1)
   detail.book()
   const book = page('book', query())
-  assert.equal(book.data.form.zone, '拱墅区')
+  assert.equal(book.data.form.zone, '颍泉区')
   assert.equal(book.data.form.service, 'clinic')
   book.choose(event({ key: 'hours', value: 8 }))
   book.toggleNeed(event({ name: '用餐协助' }))
@@ -145,6 +172,7 @@ test('页面联动，从陪诊服务选区域到模拟预约、持久化、订�
   const id = query().id
   const order = page('order', { id })
   assert.equal(order.data.order.total, 304)
+  assert.equal(order.data.order.place, '阜阳 · 颍泉区 · 示例医院')
   assert.deepEqual(order.data.order.needs, ['用餐协助'])
   order.advance()
   order.advance()

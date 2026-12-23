@@ -1,6 +1,6 @@
 // 仅供本地体验。价格单位为元/小时，id 仅在演示数据内使用。
-const city = '杭州'
-const areas = ['西湖区', '拱墅区', '滨江区', '上城区']
+const city = '阜阳'
+const areas = ['颍州区', '颍泉区', '颍东区']
 const services = [
   { id: 'hospital', name: '医院陪护', place: '医院', desc: '住院期间的生活陪伴与照料' },
   { id: 'house', name: '居家照护', place: '住宅', desc: '日常起居、用餐和出行陪伴' },
@@ -11,7 +11,7 @@ const services = [
 const workers = [
   {
     id: 'lin', name: '林阿姨', age: 46, gender: '女', years: 8, rating: '4.9', count: 326, price: 38,
-    areas: [0, 1, 3], services: ['hospital', 'house', 'clinic'], rest: 2, starts: [8, 13, 18],
+    areas: [0, 1], services: ['hospital', 'house', 'clinic'], rest: 2, starts: [8, 13, 18],
     intro: '我习惯先了解长者的作息和饮食偏好，陪伴住院时也会把每天的生活情况整理给家属。',
     comment: '每天都会和我们说说爸爸的情况，做事很细心。'
   },
@@ -23,13 +23,13 @@ const workers = [
   },
   {
     id: 'zhou', name: '周师傅', age: 43, gender: '男', years: 9, rating: '4.9', count: 352, price: 42,
-    areas: [1, 2, 3], services: ['support', 'rehab', 'hospital'], rest: 1, starts: [8, 12, 16],
+    areas: [1, 2], services: ['support', 'rehab', 'hospital'], rest: 1, starts: [8, 12, 16],
     intro: '我有多年陪护行动不便长者的经验，服务前会和家属一起确认需要协助的事项和生活习惯。',
     comment: '出门前会提前确认路线，陪同出行很有耐心。'
   },
   {
     id: 'wang', name: '王阿姨', age: 52, gender: '女', years: 12, rating: '5.0', count: 480, price: 40,
-    areas: [3, 0, 1, 2], services: ['clinic', 'hospital', 'house'], rest: 0, starts: [8, 10, 14],
+    areas: [2, 0, 1], services: ['clinic', 'hospital', 'house'], rest: 0, starts: [8, 10, 14],
     intro: '我经常陪长者就诊，熟悉就诊流程。见面前会和家属核对时间、地点及随身物品。',
     comment: '陪妈妈去医院，来回的安排都交代得很清楚。'
   }

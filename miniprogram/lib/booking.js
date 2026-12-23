@@ -1,4 +1,4 @@
-const { find } = require('./catalog')
+const { find, city } = require('./catalog')
 const family = ['母亲', '父亲', '本人', '其他家人']
 const durations = [2, 4, 8]
 const needs = ['用餐协助', '行动辅助', '日常陪伴', '到达后联系家属']
@@ -19,7 +19,7 @@ function dates(worker, now = new Date()) {
 }
 function slots(worker, date, hours, orders) {
   return worker.starts.filter(start => start + hours <= 24 && !orders.some(o =>
-    o.workerId === worker.id && o.date === date && ['pending', 'ready', 'active'].includes(o.state) &&
+    o.city === city && o.workerId === worker.id && o.date === date && ['pending', 'ready', 'active'].includes(o.state) &&
     start < o.start + o.hours && o.start < start + hours
   )).map(start => ({ start, label: clock(start) + ' – ' + clock(start + hours) }))
 }
@@ -35,7 +35,7 @@ function createOrder(form, orders, now = new Date()) {
   if (!dates(w, now).some(d => d.date === form.date) || !slot) throw new Error('该时段不可用，请重新选择')
   return {
     id: 'HJ' + now.getTime() + '-' + orders.length, workerId: w.id, name: w.name, avatar: w.avatar,
-    service: service.name, place: form.zone + ' · 示例' + service.place, family: form.family,
+    service: service.name, city, place: city + ' · ' + form.zone + ' · 示例' + service.place, family: form.family,
     date: form.date, start: form.start, time: slot.label, hours: form.hours, price: w.price,
     total: w.price * form.hours, needs: form.needs.slice(), state: 'pending'
   }

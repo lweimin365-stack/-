@@ -47,7 +47,7 @@ Page({
     this.setData({ busy: true })
     wx.showModal({
       title: '确认模拟预约',
-      content: [worker.name + ' · ' + type.name + ' · ' + form.zone, request.date + '  ' + slots[slot].label,
+      content: [worker.name + ' · ' + type.name + ' · ' + city + form.zone, request.date + '  ' + slots[slot].label,
         '预计 ¥' + worker.price * form.hours + '，仅保存在本机，不会扣款或派单。'].join('\n'),
       confirmText: '模拟提交', confirmColor: '#087e6c',
       success: result => {
