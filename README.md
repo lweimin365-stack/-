@@ -1,6 +1,6 @@
 # 期末刷题
 
-[打开网页版](https://lweimin365-stack.github.io/-/) · [直接复习计算机网络](https://lweimin365-stack.github.io/-/?course=net) · [单片机 174 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v21.pdf) · [计算机网络 80 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v25.pdf)
+[打开网页版](https://lweimin365-stack.github.io/-/) · [单片机 174 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v21.pdf) · [计算机网络 80 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v25.pdf)
 
 数据库原理、操作系统、单片机原理与应用、计算机网络的四科复习工具。共 709 道题，支持逐题解析、错题和收藏、术语速查、分卷背题、打印、AI 答疑、实验和讲解课件。
 
