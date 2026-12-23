@@ -1,5 +1,6 @@
 <view class="wrap hasdock" wx:if="{{worker}}">
-  <view class="demo">仅供体验，使用预设地点和称谓，不收集个人联系方式。</view>
+  <view wx:if="{{sample}}" class="demo">仅供体验，使用预设地点和称谓，不收集个人联系方式。</view>
+  <view wx:else class="demo">仅接受服务预约信息，当前不收款。请勿填写病历或身份证等敏感信息。</view>
   <view class="panel">
     <view class="row gap">
       <image src="{{worker.avatar}}" class="mini"/>
@@ -13,7 +14,7 @@
     <view class="wrapline mt"><button class="chip {{form.family===item?'on':''}}" wx:for="{{family}}" wx:key="*this" data-key="family" data-value="{{item}}" bindtap="choose">{{item}}</button></view>
     <view class="h3 mt">服务地点</view>
     <view class="wrapline mt"><button class="chip {{form.zone===item?'on':''}}" wx:for="{{worker.zones}}" wx:key="*this" data-key="zone" data-value="{{item}}" bindtap="choose">{{item}}</button></view>
-    <view class="muted mt">{{city}} · {{form.zone}} · 示例{{type.place}}</view>
+    <view class="muted mt">{{city}} · {{form.zone}} · {{sample?'示例':''}}{{type.place}}</view>
   </view>
   <view class="panel">
     <picker range="{{days}}" range-key="label" value="{{day}}" bindchange="pick">
@@ -32,7 +33,7 @@
   </view>
   <view class="between dock gap">
     <view><view class="muted">¥{{worker.price}} × {{form.hours}} 小时</view><view class="bold">预估 <text class="cost">¥{{worker.price*form.hours}}</text></view></view>
-    <button class="primary" disabled="{{busy||slot===-1}}" bindtap="submit">{{slot===-1?'请先选择时段':'提交模拟预约'}}</button>
+    <button class="primary" disabled="{{busy||slot===-1}}" bindtap="submit">{{slot===-1?'请先选择时段':(sample?'提交模拟预约':'提交预约')}}</button>
   </view>
 </view>
 <view class="empty" wx:else>未找到护工资料</view>

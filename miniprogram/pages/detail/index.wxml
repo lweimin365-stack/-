@@ -1,5 +1,5 @@
 <view wx:if="{{worker}}" class="wrap hasdock">
-  <view class="demo">体验资料为虚构示例，头像由 AI 生成，未进行真人认证。</view>
+  <view wx:if="{{sample}}" class="demo">体验资料为虚构示例，头像由 AI 生成，未进行真人认证。</view>
   <view class="panel">
     <view class="row gap">
       <image class="avatar" src="{{worker.avatar}}" mode="aspectFill"/>
@@ -21,13 +21,13 @@
     <view class="muted">每周{{rest}}休息，具体余量见预约页</view>
   </view>
   <view class="panel">
-    <view class="h3">家属评价 <text class="muted">（示例）</text></view>
+    <view class="h3">家属评价 <text wx:if="{{sample}}" class="muted">（示例）</text></view>
     <view class="bio">{{worker.comment}}</view>
   </view>
   <view class="dock between gap">
     <button class="save" bindtap="favorite"><image src="/assets/{{saved?'heart-on':'heart'}}.png"/>{{saved?'已收藏':'收藏'}}</button>
     <view class="flex"><text class="cost">¥{{worker.price}}</text><text class="muted"> / 小时</text></view>
-    <button class="primary" bindtap="book">模拟预约</button>
+    <button class="primary" bindtap="book">{{sample?'模拟预约':'预约服务'}}</button>
   </view>
 </view>
 <view class="empty" wx:else>未找到护工资料</view>

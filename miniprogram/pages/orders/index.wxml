@@ -2,7 +2,8 @@
   <view wx:for="{{filters}}" wx:key="name" id="filter{{index}}" data-index="{{index}}" class="tab {{current===index?'chosen':''}}" bindtap="choose">{{item.name}}</view>
 </scroll-view>
 <view class="wrap">
-  <view class="demo">这里是本机的模拟订单，不会派单或扣款。</view>
+  <view wx:if="{{sample}}" class="demo">这里是本机的模拟订单，不会派单或扣款。</view>
+  <view wx:else class="demo">展示当前微信账号的预约记录。当前版本不收款，服务人员确认后订单状态会更新。</view>
   <view class="panel" wx:for="{{list}}" wx:key="id" bindtap="open" data-id="{{item.id}}" hover-class="pressed">
     <view class="between"><view class="h3">{{item.service}}</view><view class="green">{{status[item.state]}}</view></view>
     <view class="sep"></view>
@@ -13,5 +14,6 @@
     </view></view>
     <view class="between mt"><view>预估 <text class="cost">¥{{item.total}}</text></view><view class="secondary compact">{{item.state==='review'?'去评价':'查看订单'}}</view></view>
   </view>
-  <view class="empty" wx:if="{{!list.length}}"><image src="/assets/book.png"/>{{current?'该状态下暂无订单':'还没有模拟订单'}}<button class="secondary" bindtap="find">去找护工</button></view>
+  <view class="empty" wx:if="{{notice}}">{{notice}}</view>
+  <view class="empty" wx:elif="{{!list.length}}"><image src="/assets/book.png"/>{{current?'该状态下暂无订单':(sample?'还没有模拟订单':'还没有预约记录')}}<button class="secondary" bindtap="find">去找护工</button></view>
 </view>

@@ -5,7 +5,7 @@
       <image class="brand" src="/assets/brand.png"/>
       <text class="brand-name">护尔健</text>
       <text class="divider"></text><image class="loc" src="/assets/pin.png"/><text class="city">{{city}}</text>
-      <text class="pilot">体验版</text>
+      <text class="pilot">{{sample?'体验版':'阜阳服务'}}</text>
     </view>
   </view>
   <view class="wrap">
@@ -25,13 +25,14 @@
       </button>
     </view>
     <view class="between section">
-      <view class="row"><view class="h2">推荐护工</view><text class="sample">示例资料</text></view>
+      <view class="row"><view class="h2">推荐护工</view><text wx:if="{{sample}}" class="sample">示例资料</text></view>
       <button class="link" bindtap="choose">查看全部<text class="chev"></text></button>
     </view>
     <view class="between sorts">
       <button wx:for="{{sorts}}" wx:key="*this" class="sort {{sort===index?'selected':''}}" data-index="{{index}}" bindtap="sortBy">{{item}}</button>
     </view>
     <block wx:for="{{workers}}" wx:key="id"><template is="worker" data="{{person:item,service:''}}"/></block>
-    <view class="footnote">体验版仅展示虚构资料，不提供实际预约服务</view>
+    <view wx:if="{{notice}}" class="empty">{{notice}}</view>
+    <view class="footnote">{{sample?'体验版仅展示虚构资料，不提供实际预约服务':'订单提交时会由服务端重新核验档期和价格'}}</view>
   </view>
 </view>

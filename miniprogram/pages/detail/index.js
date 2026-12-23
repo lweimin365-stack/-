@@ -2,14 +2,24 @@ const { find, city, areas } = require('../../lib/catalog')
 const { clock } = require('../../lib/booking')
 const store = require('../../lib/store')
 const { showError } = require('../../lib/ui')
+const marketplace = require('../../lib/marketplace')
 Page({
-  data: { worker: null, city, saved: false, type: null, area: -1 },
+  data: { worker: null, city, saved: false, type: null, area: -1, sample: !marketplace.isCloudMode() },
   onLoad(query) {
-    const w = find(query.id)
+    this.query = query
+    if (marketplace.isCloudMode()) {
+      marketplace.getWorker(query.id).then(worker => this.setWorker(worker, query)).catch(showError)
+      return
+    }
+    this.setWorker(find(query.id), query)
+  },
+  setWorker(w, query) {
     if (!w) return
-    const area = w.areas.includes(Number(query.area)) ? Number(query.area) : w.areas[0]
+    const requestedZone = areas[Number(query.area)]
+    const zone = w.zones.includes(requestedZone) ? requestedZone : w.zones[0]
+    const area = areas.indexOf(zone)
     this.setData({
-      worker: w, area, zone: areas[area], zones: w.zones.join('、'),
+      worker: w, area, zone, zones: w.zones.join('、'),
       rest: '日一二三四五六'[w.rest], times: w.starts.map(clock).join('、'),
       type: w.types.find(s => s.id === query.service) || w.types[0]
     })

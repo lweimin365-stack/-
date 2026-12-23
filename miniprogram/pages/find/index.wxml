@@ -19,7 +19,8 @@
   </view>
 </view>
 <view class="wrap">
-  <view class="between result"><view class="muted">{{city}} · {{results.length}} 位护工（示例）</view><button class="link" bindtap="reset">重置筛选</button></view>
+  <view class="between result"><view class="muted">{{city}} · {{results.length}} 位护工<text wx:if="{{sample}}">（示例）</text></view><button class="link" bindtap="reset">重置筛选</button></view>
   <block wx:for="{{results}}" wx:key="id"><template is="worker" data="{{person:item,service:filter.service}}"/></block>
-  <view class="empty" wx:if="{{!results.length}}"><image src="/assets/find.png"/>没有符合条件的护工<button class="secondary" bindtap="reset">查看全部</button></view>
+  <view class="empty" wx:if="{{notice}}">{{notice}}</view>
+  <view class="empty" wx:elif="{{!results.length}}"><image src="/assets/find.png"/>没有符合条件的护工<button class="secondary" bindtap="reset">查看全部</button></view>
 </view>

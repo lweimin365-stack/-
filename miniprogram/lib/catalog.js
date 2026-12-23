@@ -39,9 +39,9 @@ const workers = [
   types: w.services.map(id => services.find(s => s.id === id))
 }))
 
-function search(filter) {
+function search(filter, source = workers) {
   const q = (filter.keyword || '').trim()
-  const result = workers.filter(w =>
+  const result = source.filter(w =>
     (!filter.service || w.services.includes(filter.service)) &&
     (!filter.area || w.zones.includes(filter.area)) &&
     (!filter.gender || w.gender === filter.gender) &&
@@ -54,5 +54,5 @@ function search(filter) {
   if (filter.sort === 3) result.sort((a, b) => b.years - a.years)
   return result
 }
-function find(id) { return workers.find(w => w.id === id) }
+function find(id, source = workers) { return source.find(w => w.id === id) }
 module.exports = { city, areas, services, workers, search, find }
