@@ -118,7 +118,7 @@ def build_os():
                 lead,options=stem.split('：',1)
                 choices=[x.strip() for x in options.split('、')]
                 if len(choices)!=4 or '删除此文件所在的目录' not in answer:raise ValueError('Bad file-delete choices')
-                stem=lead+'中不可能执行的操作是？';ans='A'
+                stem=lead+'？';ans='A'
             else:raise ValueError(f"Cannot split choices in {item['id']}")
             k=1
         elif item['sourceType']=='判断' and answer.strip() in ('正确','错误','对','错','√','×'):
@@ -133,17 +133,13 @@ def build_os():
         guide=pt['tip']
         body=para('参考答案','lead')+para(answer)
         body+='<h4>做题思路</h4>'+para(item['explanation'])
-        if item['id']=='osstudy-1':
-            body+='<h4>资料中的调度结果表</h4>'+grid([
-                ['作业','到达','执行','优先级','FCFS完成','FCFS周转','SJF完成','SJF周转','优先级完成','优先级周转'],
-                ['J1','0','10','3','10','10','10','10','10','10'],['J2','1','3','1','13','12','16','15','13','12'],
-                ['J3','2','2','3','15','13','13','11','20','18'],['J4','3','1','4','16','13','11','8','21','18'],
-                ['J5','4','5','2','21','17','21','17','18','14']], 'words')
-        if item['id']=='osstudy-2':
-            body+='<h4>资料中的三种算法结果表</h4>'+grid([
-                ['作业','到达','执行','FCFS完成','FCFS周转','SJF完成','SJF周转','HRRN完成','HRRN周转'],
-                ['1','0','30','30','30','30','30','30','30'],['2','10','60','90','80','150','140','90','80'],
-                ['3','20','40','130','110','120','70','150','130'],['4','30','20','150','120','50','20','110','80']], 'words')
+        if item.get('answerTable'):
+            table=item['answerTable']
+            assert all(len(row)==len(table[0]) for row in table)
+            body+='<div class="osResults"><h4>原资料结果表</h4>'
+            if item['number']<=2:
+                body+=para('完、周、带依次表示完成时间、周转时间、带权周转时间。')
+            body+=grid(table,'osSchedule')+'</div>'
         if item.get('pitfall'):body+=para('容易漏掉　'+item['pitfall'],'note')
         body+=para('对应知识点　'+pt['name'],'result')+para('通俗记法　'+pt['body'])
         q=dict(id=item['id'],k=k,j=item['number'],v=5,vols=[5],source=source,
@@ -181,6 +177,5 @@ def build_os():
     assert [sum(i in q['vols'] for q in bank['questions']) for i in range(1,5)]==[23,19,19,52]
     assert len(bank['questions'])==110 and sum(5 in q['vols'] for q in bank['questions'])==58
     assert sum(q['ex'].count('<img') for q in bank['questions'])+sum(g.count('<img') for g in bank['groups'].values())==9
-    print('OS checked: 52 questions, 3 attributed sets, 5 tables, 9 images,',len(points),'concepts')
+    print('OS checked: 52 + 58 questions, 9 tables, 9 images,',len(points),'concepts')
     return bank
-

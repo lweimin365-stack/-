@@ -4,7 +4,7 @@
 const fm=FileManager.local(),root=fm.joinPath(fm.documentsDirectory(),'期末刷题');
 if(!fm.fileExists(root))fm.createDirectory(root,true);
 const version='__DIGEST__';
-const path=fm.joinPath(root,'三科-'+version.slice(0,16)+'.json'),record=fm.joinPath(root,'学习记录.json'),backup=fm.joinPath(root,'上次记录.json'),credential='cn.studydeck.iphone.api.v1';
+const path=fm.joinPath(root,'四科-'+version.slice(0,16)+'.json'),record=fm.joinPath(root,'学习记录.json'),backup=fm.joinPath(root,'上次记录.json'),credential='cn.studydeck.iphone.api.v1';
 function sha256(str){
  const len=Data.fromString(str).toBase64String().replace(/=+$/,'').length*3>>2;
  let bytes=[],offset=0,cursor=0;
@@ -44,12 +44,12 @@ async function alertBox(title,message){
 }
 async function run(){
  if(!fm.fileExists(path)){
-  let a=new Alert();a.title='导入三科题库';a.message='在解压后的文件夹里选“三科题库.json”。只需要导入一次。';a.addAction('选择题库');a.addCancelAction('取消');
+  let a=new Alert();a.title='导入四科题库';a.message='在解压后的文件夹里选“四科题库.json”。只需要导入一次。';a.addAction('选择题库');a.addCancelAction('取消');
   if(await a.presentAlert()<0)return;
   let files=await DocumentPicker.open(['public.json','public.text','public.data']);
   if(!files.length)return;
   let raw=fm.readString(files[0]);
-  if(!raw||sha256(raw)!==version){await alertBox('题库没有通过校验','请选和脚本放在同一份压缩包内的“三科题库.json”。');return}
+  if(!raw||sha256(raw)!==version){await alertBox('题库没有通过校验','请选和脚本放在同一份压缩包内的“四科题库.json”。');return}
   fm.writeString(path,raw)
  }
  let bank=JSON.parse(fm.readString(path));

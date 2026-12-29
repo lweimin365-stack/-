@@ -1,14 +1,14 @@
 # 期末刷题
 
-[打开网页版](https://lweimin365-stack.github.io/-/) · [单片机 174 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v21.pdf) · [计算机网络 80 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v25.pdf)
+[打开网页版](https://lweimin365-stack.github.io/-/) · [单片机 174 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v21.pdf) · [计算机网络 80 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v22.pdf)
 
 数据库原理、操作系统、单片机原理与应用、计算机网络的四科复习工具。共 709 道题，支持逐题解析、错题和收藏、术语速查、分卷背题、打印、AI 答疑、实验和讲解课件。
 
 ## 下载和版本记录
 
-- [下载安卓 1.9 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.9/Final-Exam-Review-v1.9.apk)（安卓 7.0 及以上）
-- [查看 1.0 至 1.9 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
-- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.9 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.9/mobile)
+- [下载安卓 1.10 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.10/Final-Exam-Review-v1.10.apk)（安卓 7.0 及以上）
+- [查看 1.0 至 1.10 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
+- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.10 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.10/mobile)
 
 本项目在独立的 `final-exam-review` 分支中。下载本分支源码可用 [项目 ZIP](https://github.com/lweimin365-stack/-/archive/refs/heads/final-exam-review.zip)。如需保留版本历史，请使用下面的命令。
 
@@ -26,9 +26,12 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 | --- | --- | --- |
 | 数据库原理 | 10 卷、345 题 | 可编辑 SQLite、成绩筛选、候选码和死锁推演 |
 | 操作系统 | 6 章、原有 52 题 + 计科期末复习·大二下 58 题 | 作业调度、分页置换、磁盘调度、信号量与银行家算法 |
-| 单片机原理与应用 | 7 章、25 个知识点、174 题 | 端口指令、计数与中断、串口、数码管、矩阵键盘和接口芯片 |\n| 计算机网络 | 5 章、80 题 | 分层通信、局域网、IP 路由、TCP、DNS 与网络排障 |
+| 单片机原理与应用 | 7 章、25 个知识点、174 题 | 端口指令、计数与中断、串口、数码管、矩阵键盘和接口芯片 |
+| 计算机网络 | 5 章、80 题 | 分层通信、局域网、IP 路由、TCP、DNS 与网络排障 |
 
-三门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
+在练习题或背题本中点「逐题解答」，AI 会直接收到当前题目。首次使用请先配置接口，点「保存并提问」。想自己写问题时点「问 AI」。快捷提问不会发送输入框里的草稿。重新打开旧对话时，公式会自动排版。
+
+四门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
 
 ## 使用网页和导入资料
 
@@ -46,7 +49,7 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 - `mobile/` 保存 Android Java 工程、网页、课件与仿真代码、测试，以及 iPhone 适配代码。
 - `mobile/inputs/` 保存生成复习应用所需的课程正文和表格。原始文档及其作者元数据不随仓库发布。
 - `releases/android/` 保存原签名安装包、网页快照、版本说明与校验值。快照依赖安卓接口，完整运行请安装 APK。
-- 第三方库及其许可文件位于 `mobile/`。请保留相应声明。
+- 公式使用本地 KaTeX 0.19.4 和内置字体，许可证在 `mobile/vendor/katex/LICENSE`。第三方库及其许可文件位于 `mobile/`。请保留相应声明。
 
 以下在 Windows 的仓库根目录运行。使用 Python 3.12、Node.js、Microsoft Edge 和 Java。安卓 SDK 工具使用项目内固定版本，通过 `toolchain.py` 下载并验证。
 
@@ -57,6 +60,7 @@ python -X utf8 mobile/extract.py
 node mobile/make-print.cjs
 node mobile/make-os-print.cjs
 node mobile/make-os-print.cjs --mcu
+node mobile/make-os-print.cjs --net
 python -X utf8 mobile/merge-print.py
 python -X utf8 mobile/iphone_build.py
 python -m pip install --target mobile/build/iphone-deps segno==1.6.6
@@ -82,6 +86,7 @@ node mobile/test.cjs
 node mobile/test-editor.cjs
 node mobile/test-os.cjs
 npx playwright install webkit
+node mobile/test-chat.cjs
 node mobile/test-iphone.cjs
 node mobile/test-iphone-container.cjs
 node mobile/test-mcu.cjs

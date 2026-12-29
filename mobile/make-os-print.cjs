@@ -40,7 +40,9 @@ const digits='〇一二三四五六七八九十';
          block.append(extra)
        }
      }
-     if(!mcu&&q.k===4&&q.j<=2){
+     const results=block.querySelector('.osResults');
+     if(results){results.classList.add('wide');block.append(results)}
+     if(block.querySelector('.osCharts')){
        block.classList.add('jobs');
        const why=block.querySelector('.why'),wide=$('div','wide'),charts=why.querySelector('.osCharts');
        let next=why.querySelector('h4');
@@ -103,7 +105,7 @@ const digits='〇一二三四五六七八九十';
   assert.equal(count,mcu?348:net?160:171);
   fs.mkdirSync('../output/pdf',{recursive:true});
   if(mcu)fs.copyFileSync('assets/print/v21.pdf','../output/pdf/单片机原理与应用-174题背题本.pdf');
-  else if(net)fs.copyFileSync('assets/print/v25.pdf','../output/pdf/计算机网络-80题背题本.pdf');
+  else if(net)fs.copyFileSync('assets/print/v22.pdf','../output/pdf/计算机网络-80题背题本.pdf');
   else fs.copyFileSync('assets/print/v15.pdf','../output/pdf/操作系统-计科期末复习大二下-58题背题本.pdf')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

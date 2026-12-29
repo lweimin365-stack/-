@@ -4,7 +4,7 @@ process.chdir(__dirname);
 const code=fs.readFileSync('build/iphone-import.js','utf8'),raw=fs.readFileSync('build/iphone-offline.json','utf8');
 const file=new Map([['/picked',raw]]),key=new Map(),saves=[],errors=[];
 const fm={documentsDirectory:()=>'/doc',joinPath:(x,y)=>x+'/'+y,fileExists:x=>file.has(x),readString:x=>file.get(x),createDirectory:x=>file.set(x,true),writeString:(x,y)=>file.set(x,y),remove:x=>file.delete(x),move:(x,y)=>{file.set(y,file.get(x));file.delete(x)}};
-const api={FileManager:{local:()=>fm},Keychain:{contains:k=>key.has(k),get:k=>key.get(k),set:(x,y)=>key.set(x,y),remove:x=>key.delete(x)},Script:{complete:()=>{}},DocumentPicker:{open:async()=>['/picked'],exportData:async(data,name)=>{saves.push({data,name});return [name]}},Data:{fromString:s=>({getBytes:()=>Buffer.from(s),toBase64String:()=>Buffer.from(s).toString('base64')}),fromBase64String:s=>Buffer.from(s,'base64')},Alert:class{addAction(){}addCancelAction(){}async presentAlert(){if(this.title!=='导入三科题库'){console.error(this.title,this.message);errors.push(this.title)}return 0}},Request:class{constructor(address){this.address=address}async loadString(){assert.equal(this.address,'https://example.invalid/v1/chat/completions');assert.equal(this.headers.Authorization,'Bearer testonly');this.response={statusCode:200};return JSON.stringify({choices:[{message:{content:'虚拟内存例题。'}}]})}}};
+const api={FileManager:{local:()=>fm},Keychain:{contains:k=>key.has(k),get:k=>key.get(k),set:(x,y)=>key.set(x,y),remove:x=>key.delete(x)},Script:{complete:()=>{}},DocumentPicker:{open:async()=>['/picked'],exportData:async(data,name)=>{saves.push({data,name});return [name]}},Data:{fromString:s=>({getBytes:()=>Buffer.from(s),toBase64String:()=>Buffer.from(s).toString('base64')}),fromBase64String:s=>Buffer.from(s,'base64')},Alert:class{addAction(){}addCancelAction(){}async presentAlert(){if(this.title!=='导入四科题库'){console.error(this.title,this.message);errors.push(this.title)}return 0}},Request:class{constructor(address){this.address=address}async loadString(){assert.equal(this.address,'https://example.invalid/v1/chat/completions');assert.equal(this.headers.Authorization,'Bearer testonly');this.response={statusCode:200};return JSON.stringify({choices:[{message:{content:'虚拟内存例题。'}}]})}}};
 (async()=>{
  const b=await webkit.launch();
  try{
@@ -25,14 +25,14 @@ const api={FileManager:{local:()=>fm},Keychain:{contains:k=>key.has(k),get:k=>ke
   if(await p.locator('.sqlErr').count())throw Error(await p.innerText('#sqlOutput'));
   await tap('sqlRun');await p.waitForFunction(()=>document.querySelector('#sqlOutput').textContent.includes('王明'));await back();await back();
   await tap('course:os');await p.waitForSelector('.osCourse .hero');await tap('tab:paper');await tap('start:v:4');await tap('answer:D');await back();await tap('recall:4');await tap('recOutput');await tap('recPdf');await p.waitForTimeout(250);
-  assert.equal(saves[0].data.subarray(0,4).toString(),'%PDF');assert.equal(saves[0].name,'操作系统-全题库复习-背题本.pdf');await back();await tap('tab:home');
+  assert.equal(saves[0].data.subarray(0,4).toString(),'%PDF');assert.equal(saves[0].name,'操作系统-全题库复习（原有52题）-背题本.pdf');await back();await tap('tab:home');
   await tap('api');await p.selectOption('#aiProvider','custom');await p.fill('#aiAddress','https://example.invalid/v1');await p.fill('#aiModel','simulated');await p.fill('#aiKey','testonly');await tap('aiSave');await tap('tutor');await p.fill('#aiQuestion','什么是虚拟内存？');await tap('aiSend');await p.waitForSelector('.aiAnswer');assert.match(await p.innerText('#aiLayer'),/虚拟内存例题/);await back();
   await tap('labHome');await tap('labTopic:page');await tap('osRun');await tap('osSave');await p.waitForSelector('#labToggle');await back();await back();await back();
   await tap('studio');await tap('film:chapter1');await tap('studioMode:deck');await tap('filmLocal');await tap('studioExport');
   for(let i=0;i<30&&saves.length<2;i++)await p.waitForTimeout(150);
   assert.equal(saves[1].data.subarray(0,2).toString(),'PK');console.log('simulated iPhone exports',saves.map(v=>v.data.length));
   stop();await run;assert.equal(errors.length,0);await p.goto('about:blank');
-  run=launch();await p.waitForSelector('.osCourse .hero');assert.match(await p.innerText('.hero'),/1 \/ 52/);assert.match(await p.innerText('#homeNotes'),/虚拟内存/);
+  run=launch();await p.waitForSelector('.osCourse .hero');assert.match(await p.innerText('.hero'),/1 \/ 110/);assert.match(await p.innerText('#homeNotes'),/虚拟内存/);
   await tap('labHistory');await p.waitForSelector('.labRow');assert.equal(await p.locator('.labRow').count(),1);
   stop();await run;assert.equal(errors.length,0);
   console.log('simulated native container PASS including full first import, switching, reload, storage, mock model, PDF, PPTX, SQL')

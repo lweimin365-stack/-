@@ -1,0 +1,130 @@
+/* Tutor reading view. Keep the actions reachable when the keyboard is visible. */
+#aiLayer{--gutter:clamp(12px,3vw,32px);max-width:900px;background:#f4f7f7;color:#183938;box-shadow:0 0 0 100vmax #17332f75}
+.aiTop{background:#fff;color:#102f31;min-height:62px;padding:6px 12px 6px 5px;border-color:#e6eeeb}
+.aiTop .aiTool{border-radius:12px;color:#456363}
+.aiTop .aiTool[data-confirm]{color:#a44725}
+.aiTop .aiTool[data-confirm] svg{display:none}
+.aiTop .aiTool svg{width:21px;height:21px}
+.aiHeading{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.4}
+.aiHeading b{font-size:1.08rem;letter-spacing:.03em}
+.aiHeading small{font-size:.75rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#5f7978}
+.aiFlow{padding:18px var(--gutter) 24px;min-width:0}
+.aiTopic,.aiReply,.aiForm{background:white;border-radius:19px;border:1px solid #e0eae7;box-shadow:0 3px 10px #193f3705;padding:clamp(14px,2.6vw,25px)}
+.aiTopic{background:linear-gradient(112deg,#f0fbf7,white 85%);border-color:#d4e8e2;padding-bottom:8px}
+.aiKicker{color:#126958;letter-spacing:.02em}
+.aiTopic h3{margin:10px 0 13px;font-size:1.09rem;line-height:1.65}
+.aiTopic .pointBar{margin:0 0 6px}
+.aiTopic .pointButton{font-size:.81rem;min-height:34px;padding:5px 9px;background:#dff2ec;color:#176656;border-radius:9px}
+.aiContext{margin:0}
+.aiContext summary{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:500;color:#4f6d66;padding:7px 0;min-height:40px}
+.aiContext summary svg:last-child{margin-left:auto}
+#aiMaterials{background:#eef4f1;max-height:42vh;overflow:auto;margin-bottom:6px}
+.aiFirst,.aiQueue{margin-top:12px;background:#fff5dd;color:#79511c;border:0;border-radius:12px;font-size:.86rem;padding:7px 12px}
+.aiQueue{margin:0;padding:12px}
+.aiFirst .apiLink{color:#7e4b11;min-height:40px;font-weight:680;font-size:.86rem}
+.aiFirst p{flex:1;font-size:.85rem;line-height:1.5}
+.aiModel{margin:9px 4px 16px;font-size:.78rem}
+.aiModel .ico{width:13px;height:13px;margin:0 6px 2px 0;color:#177a5d}
+.aiSamples>div:first-child{margin:18px 1px 10px;color:#224341;font-size:.96rem;font-weight:680;justify-content:space-between}
+.aiSamples small{font-size:.78rem;font-weight:400}
+.aiSamples .aiChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.aiChip{display:flex;align-items:center;text-align:left;gap:8px;min-height:52px;background:#fff;border:1px solid #dce8e4;border-radius:14px;color:#234643;padding:10px 13px;font-size:.92rem;font-weight:600}
+.aiChip span{flex:1}
+.aiChip svg.ico:first-child{color:#027763}
+.aiChip:nth-child(2) svg.ico:first-child{color:#4467b0}
+.aiChip:nth-child(3) svg.ico:first-child{color:#a06619}
+.aiChip svg.ico:last-child{width:16px;color:#778f8b}
+.aiChip:last-child:nth-child(odd),.aiChip.aiPrimary:first-child:nth-last-child(odd){grid-column:1/-1}
+.aiChip.aiPrimary:first-child:nth-last-child(odd)~.aiChip:last-child{grid-column:auto}
+.askAgain,.aiChip.aiPrimary{color:white;background:linear-gradient(110deg,#075948,#087762);border:0;box-shadow:0 4px 11px #0b594918}
+.askAgain svg.ico,.aiChip.aiPrimary svg.ico{color:#fff}
+.aiFine{font-size:.77rem;line-height:1.65;color:#637774;margin:14px 2px 0}
+.aiComposer{border:0;background:linear-gradient(0deg,#f4f7f7 82%,#f4f7f700);padding:8px var(--gutter) 16px}
+.aiInput{background:white;border:1px solid #ccdeda;box-shadow:0 4px 17px #20443f0c;min-height:58px;border-radius:22px;padding:6px 7px 6px 16px}
+.aiInput:focus-within{border-color:#108170;box-shadow:0 0 0 3px #0c786b14}
+.aiInput textarea{line-height:1.55;padding:2px 0}
+.aiInput textarea::placeholder{color:#6b827e}
+.aiSend{background:#066550;border-radius:16px}
+.aiSend svg.ico{width:22px;height:22px}
+.turnNav{background:white;gap:6px;padding:2px 8px 7px var(--gutter);border-bottom:1px solid #dfeae7;flex:none}
+.turnList{flex:1;min-width:0;gap:8px;overflow-x:auto;scrollbar-width:none}
+.turnList::-webkit-scrollbar{display:none}
+.turnNav>.aiTool{color:#406760;min-height:40px}
+.turnTab{gap:6px;background:#f0f4f4;color:#43645d;white-space:nowrap;padding:6px 13px 6px 7px;min-height:37px;border-radius:24px;flex:none;font-size:.83rem;font-weight:600}
+.turnTab span{font-size:.74rem;display:inline-block;min-width:23px;line-height:23px;text-align:center;background:white;border-radius:50%;color:#3d6661}
+.turnTab[aria-pressed=true]{background:#ddf4e9;color:#04614d}
+.turnTab[aria-pressed=true] span{background:#096c59;color:white}
+.chatTurn{padding:6px 0 12px}
+.aiMine{margin:0 0 14px auto;background:#106854;line-height:1.68;font-size:.96rem;color:white;border-radius:18px 18px 4px 18px;max-width:85%;padding:11px 16px}
+.aiReply{border-radius:5px 19px 19px;padding-top:16px}
+.aiBy{font-size:.92rem;color:#0e5f52;gap:9px;align-items:center;margin:0 0 14px}
+.aiBy span{width:31px;height:31px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#def3eb}
+.aiBy span svg.ico{width:18px;height:18px;color:#117160}
+.aiBy small{margin-left:auto;font-weight:400;font-size:.75rem;color:#617572}
+.aiBy.pending{padding:12px 14px;background:white;border-radius:5px 15px 15px 15px;width:fit-content}
+.aiAnswer{white-space:normal;color:#203936;font-size:1rem;line-height:1.8;word-break:normal;overflow-wrap:anywhere}
+.aiAnswer>*+*{margin-top:.86em}
+.aiAnswer h4{margin:1.15em 0 .45em;font-weight:700;color:#104e46;font-size:1.08rem;line-height:1.55}
+.aiAnswer h4:first-child{margin-top:0}
+.aiAnswer h4+*{margin-top:0}
+.aiAnswer b{font-weight:680;color:#143f37}
+.aiAnswer hr{border:0;border-top:1px solid #e3eeeb;margin:1.3em 0}
+.aiAnswer blockquote{border-left:3px solid #7dbeb0;padding:6px 12px;color:#34665a;background:#f3f9f7;margin:12px 0}
+.aiAnswer ol,.aiAnswer ul{padding-left:1.52em;margin-bottom:0}
+.aiAnswer li+li{margin-top:.42em}
+.aiAnswer li::marker{font-weight:700;color:#07735e}
+.aiAnswer pre{background:#172e38;color:#edf7ff;border-radius:12px;font-size:.89rem;line-height:1.65;padding:14px;white-space:pre;overflow-x:auto;margin:14px 0}
+.aiAnswer code{background:#edf3f6;color:#185675;padding:2px 5px;font-size:.92em;border-radius:6px}
+.aiAnswer .labTable{margin:14px 0;border-radius:12px;border-color:#d7e5e2}
+.aiAnswer .labTable th,.aiAnswer .labTable td{font-size:.9rem;line-height:1.65;padding:10px 12px;vertical-align:middle}
+.aiAnswer .labTable th{color:#14564e;background:#eaf6f1}
+.aiAnswer .labTable tr:last-child td{border-bottom:none}
+.aiAnswer .labTable tr:nth-child(2n+3) td{background:#f7faf9}
+.aiAnswer .labTable table{white-space:normal}
+.turnSummary{background:#fff7e5;color:#694d23;border-radius:12px;padding:12px 15px;margin-top:18px}
+.turnSummary>b{gap:6px;font-size:.86rem;color:#845613}
+.turnSummary p{font-size:.94rem;line-height:1.72;margin-top:5px}
+.recActions .recSolve{color:#086754;font-weight:650;flex:1.28}
+@media(hover:hover){.aiTool:hover,.aiChip:not(.aiPrimary):hover{background:#e7f3ef}.aiPrimary:hover,.askAgain:hover,.aiSend:hover{filter:brightness(1.1)}}
+@media(max-width:480px){
+ .recActions .ico{display:none}
+ .recActions button{font-size:.8rem}
+ .aiChip{font-size:.87rem;gap:6px;padding:9px}
+ .aiChip svg.ico:last-child{display:none}
+ .aiAnswer .labTable td,.aiAnswer .labTable th{padding:8px}
+ .aiFlow{padding-top:12px}
+ .aiMine{max-width:91%}
+}
+@media(max-width:365px){
+ .aiFirst .ico:first-child{display:none}
+ .aiTop{padding:4px}
+ .aiTop:has([data-confirm]) .topPoint{display:none}
+ .aiChip{font-size:.83rem}
+}
+@media(max-height:460px){
+ .aiTop{min-height:44px;padding:0 6px}
+ .aiHeading small{display:none}
+ .turnNav{padding:0 4px 3px 9px}
+ .turnTab{min-height:32px;padding-block:3px}
+ .aiComposer{padding:3px 9px 5px}
+ .aiInput{min-height:44px;padding:3px 5px 3px 12px}
+}
+@media(min-width:700px){
+ .aiMine{max-width:77%}
+ .aiSamples .aiChips{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+ .aiSamples .aiChips .aiChip{grid-column:auto}
+ .aiTop{padding-inline:16px 22px}
+ .aiFlow{padding-top:24px}
+ .aiReply{padding:22px 28px 24px}
+ .aiAnswer{font-size:1.04rem}
+}
+/* Formula overflow is local to the expression, even in tables or the memory list. */
+.mathBlock,.mathInline{max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;overflow-wrap:normal;word-break:normal;overscroll-behavior-x:contain}
+.mathInline{display:inline-block;vertical-align:middle;line-height:1.35;padding:2px 1px}
+.mathInline .katex{font-size:1.1em}
+.mathBlock{display:block;background:#f1f8f6;color:#0e5348;border:1px solid #dbece6;border-radius:13px;font-size:1.08rem;padding:16px 12px;margin:14px 0}
+.mathBlock .katex-display{margin:0 auto;width:max-content;min-width:100%}
+.mathBlock .katex-display>.katex{white-space:nowrap}
+.mathFallback{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.mathBlock .katex,.mathInline .katex{letter-spacing:normal;font-weight:400}
+@media(max-width:480px){.mathBlock{font-size:.94rem;padding:13px 8px}}

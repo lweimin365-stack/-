@@ -4,6 +4,7 @@
 
 | 版本 | 更新内容 | 安装包 | 网页源码 |
 | --- | --- | --- | --- |
+| v1.10 · 一键答疑与公式排版 | 练习和背题页可一键逐题解答，保留追问草稿。优化对话、表格与速记，支持离线排版新旧回答中的数学公式。更正操作系统学习通前四题调度表和四科背题本导出。 | [APK](releases/android/v1.10/Final-Exam-Review-v1.10.apk) | [HTML](releases/android/v1.10/index.html) |
 | v1.9 · 四科复习与计科大二下题库 | 新增计算机网络 80 题与实验，操作系统补入计科期末复习·大二下 58 题，支持四科切换、25 份分卷背题 PDF、网络参数实验和 iPhone 四科离线适配。 | [APK](releases/android/v1.9/Final-Exam-Review-v1.9.apk) | [HTML](releases/android/v1.9/index.html) |
 | v1.8 · 三科复习与资料导入 | 新增单片机 174 题、25 个知识点、程序推演及 6 份背题本。支持导入课件、Word、PDF 和手稿，生成可核对的个人复习卡，开放三科网页版。 | [APK](releases/android/v1.8/Final-Exam-Review-v1.8.apk) | [HTML](releases/android/v1.8/index.html) |
 | v1.7 · 双科复习 | 保留 345 道数据库题，新增 52 道操作系统题、调度和内存等实验、分科进度及四份背题材料。 | [APK](releases/android/v1.7/Final-Exam-Review-v1.7.apk) | [HTML](releases/android/v1.7/index.html) |

@@ -11,7 +11,7 @@
 .diag{margin:12px 0;background:white;border-radius:8px;border:1px solid #d8e5e1;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
 .diag>div{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:stretch;font-size:.91rem;line-height:1.6}
 .diag>div+div{border-top:1px solid #dce6e2}
-.diag b,.diag span{display:flex;align-items:center;padding:10px 11px}
+.diag b,.diag>div>span{display:flex;align-items:center;padding:10px 11px}
 .diag b{color:#205883;background:#edf4fa}
 .diag i{display:none}
 .diag.flow>div,.diag.er>div{grid-template-columns:38px minmax(0,37fr) minmax(0,63fr);align-items:center;padding:6px 0}

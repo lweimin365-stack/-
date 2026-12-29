@@ -14,7 +14,12 @@ public final class PaperBridge {
     private static final int BASE=2210;
     PaperBridge(StudyActivity host){this.host=host;}
 
-    private String name(int volume){if(volume>=15 && volume<=20)return "单片机-"+new String[]{"单选1-60","单选61-120","简答121-150","分析151-162","设计163-174","全174题"}[volume-15]+"-背题本.pdf";if(volume>=11 && volume<=14)return "操作系统-"+new String[]{"2023-2024第二学期A卷","2025-2026第二学期A卷","2025-2026第二学期B卷","全52题"}[volume-11]+"-背题本.pdf";return "数据库原理-试卷"+volume+"-背题本.pdf";}
+    private String name(int volume){
+        if(volume>=22)return "计算机网络-"+new String[]{"全80题","单选40题","简答20题","分析20题"}[volume-22]+"-背题本.pdf";
+        if(volume>=16)return "单片机-"+new String[]{"单选1-60","单选61-120","简答121-150","分析151-162","设计163-174","全174题"}[volume-16]+"-背题本.pdf";
+        if(volume>=11)return "操作系统-"+new String[]{"2023-2024第二学期A卷","2025-2026第二学期A卷","2025-2026第二学期B卷","原有52题","计科期末复习·大二下58题"}[volume-11]+"-背题本.pdf";
+        return "数据库原理-试卷"+volume+"-背题本.pdf";
+    }
     private void copy(int volume,OutputStream out,CancellationSignal cancel) throws IOException {
         try(InputStream in=host.getAssets().open("print/v"+volume+".pdf")){
             byte[] bytes=new byte[32768];
@@ -32,7 +37,7 @@ public final class PaperBridge {
         }});
     }
     @JavascriptInterface public void output(final int v,final boolean print){
-        if(v<1||v>20)return;
+        if(v<1||v>25)return;
         host.runOnUiThread(new Runnable(){public void run(){
             try{
                 if(print){
@@ -50,7 +55,7 @@ public final class PaperBridge {
     }
     void result(int code,int result,final Intent intent){
         final int v=code-BASE;
-        if(v<1||v>20||result!=Activity.RESULT_OK||intent==null||intent.getData()==null)return;
+        if(v<1||v>25||result!=Activity.RESULT_OK||intent==null||intent.getData()==null)return;
         new Thread(new Runnable(){public void run(){
             try{
                 try(OutputStream out=host.getContentResolver().openOutputStream(intent.getData(),"wt")){copy(v,out,null);}

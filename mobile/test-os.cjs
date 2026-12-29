@@ -37,17 +37,17 @@ const url='https://appassets.androidplatform.net/assets/index.html';
  await tap('extra:words');await p.fill('#lookup','快表');assert.ok(await p.locator('.words tr:visible').count());await back();
  await tap('chapter:2');await tap('point:schedule');await tap('dismissPoint');await tap('labTopic:turn');await tap('osRun');await back();await back();
  await tap('tab:search');
- for(const [i,n] of [23,19,19,52].entries()){
+ for(const [i,n] of [23,19,19,52,58].entries()){
   await p.selectOption('#vol',String(i+1));assert.match(await p.locator('#listHits .tops').innerText(),new RegExp(n+' 道'))
  }
  await tap('tab:paper');await shot('paper');
- for(const [i,n] of [23,19,19,52].entries()){
+ for(const [i,n] of [23,19,19,52,58].entries()){
   await tap('recall:'+(i+1));assert.equal(await p.locator('.recRow').count(),n);
   await tap('recMask');assert.equal(await p.locator('.recCover').count(),n);
   await p.locator('.recCover').first().click();assert.equal(await p.locator('.recCover').count(),n-1);
   await tap('recOutput');await tap('recPdf');await back()
  }
- assert.deepEqual(await p.evaluate(()=>exportsList),[11,12,13,14].map(i=>[i,false]));
+ assert.deepEqual(await p.evaluate(()=>exportsList),[11,12,13,14,15].map(i=>[i,false]));
  console.log('paper checks passed');
  await tap('start:v:4');await p.setViewportSize({width:320,height:740});
  const bad=await p.evaluate(()=>{

@@ -16,3 +16,7 @@ figcaption{font-size:11px;color:#48665a;text-align:center}
 .jobs .wide h4{margin:2px 0}.jobs .times{margin:4px 0}.jobs .pieces span{padding:1px}
 .jobs .left,.jobs .right{font-size:13px;line-height:1.48;padding:7px 11px}
 .jobs .wide p{font-size:12px}
+
+.osResults .tablewrap .osSchedule{font-size:11.5px;table-layout:auto}
+.osSchedule th,.osSchedule td{word-break:normal}
+.osSchedule tr>*:nth-child(n+3){white-space:nowrap}

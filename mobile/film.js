@@ -199,31 +199,6 @@ function filmInfo(r){
 function diagramHtml(kind,rows){
  return '<div class="diag '+kind+'">'+rows.map(function(row,i){return '<div><i>'+(kind==='flow'?i+1:'')+'</i><b>'+esc(row[0])+'</b><span>'+esc(row[1])+'</span></div>'}).join('')+'</div>'
 }
-function chatVisual(part){
- var lines=part.split('\n'),out=[],text=[];
- function flush(){
-  if(text.length)out.push(esc(text.join('\n')).replace(/^#{1,5} (.+)$/gm,'<strong>$1</strong>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\x60([^\x60\n]+)\x60/g,'<code>$1</code>'));
-  text=[]
- }
- function cols(s){return s.trim().replace(/^\||\|$/g,'').split('|').map(function(t){return t.trim().replace(/\*\*|\x60/g,'')})}
- for(var i=0;i<lines.length;i++){
-  var s=lines[i],m=s.match(/^\s*【(流程图|对照图|联系图)】\s*(.+)$/);
-  if(m){
-   var rows=m[2].split(/[；;]/).map(function(a){return a.split(/[：:]/).map(function(t){return t.trim()})});
-   if(rows.length>=2&&rows.length<=6&&rows.every(function(a){return a.length===2&&a[0]&&a[1]})){
-    flush();out.push(diagramHtml(m[1]==='联系图'?'er':m[1]==='流程图'?'flow':'compare',rows));continue
-   }
-  }
-  if(s.includes('|')&&i+1<lines.length&&lines[i+1].includes('|')&&cols(lines[i+1]).every(function(c){return /^:?-{2,}:?$/.test(c)})){
-   var grid=[cols(s)];i++;
-   while(i+1<lines.length&&lines[i+1].includes('|'))grid.push(cols(lines[++i]));
-   flush();out.push(labTable(grid));continue
-  }
-  text.push(s)
- }
- flush();return out.join('')
-}
-
 function filmPaint(canvas,r,time){
  var c=canvas.getContext('2d',{alpha:false}),idx=Math.min(r.steps.length-1,Math.floor(time/7)),s=r.steps[idx],t=time-idx*7;
  var beat=5.3/s.rows.length,active=Math.min(s.rows.length-1,Math.floor(t/beat)),blue='#245587',forest='#114e48';

@@ -30,7 +30,7 @@ const server=http.createServer((q,r)=>{
   await p.reload();await context.setOffline(true);await p.reload();await p.waitForSelector('.hero');
   await course(true);await course(false);
   let sizes=await p.evaluate(async()=>Promise.all(Array.from({length:25},async(_,i)=>(await(await fetch('./print/v'+(i+1)+'.pdf')).blob()).size)));
-  assert.ok(sizes.every(s=>s>300000));await context.setOffline(false);console.log('offline DB/OS + 20 PDFs OK')
+  assert.ok(sizes.every(s=>s>300000));await context.setOffline(false);console.log('offline DB/OS + 25 PDFs OK')
  }
  await tap('labHome');await tap('sqlOpen');await p.waitForFunction(()=>!document.querySelector('[data-action="sqlRun"]').disabled||document.querySelector('.sqlErr'));
  if(await p.locator('.sqlErr').count())throw Error(await p.innerText('#sqlOutput'));
@@ -72,7 +72,7 @@ const server=http.createServer((q,r)=>{
   await tap('tab:paper');await tap('start:v:4');await tap('answer:D');await back();await tap('tab:home');
   let events=await messages();state=JSON.parse(events.filter(x=>x.kind==='state').pop().data);
   assert.ok(JSON.parse(state.values['cn.studydeck.os.1']).record.os1q1);
-  await p.reload();assert.match(await p.innerText('.hero'),/1 \/ 52/);
+  await p.reload();assert.match(await p.innerText('.hero'),/1 \/ 110/);
   await tap('tab:paper');await tap('recall:4');await tap('recOutput');await tap('recPdf');let print=await messages();assert.ok(print.some(x=>x.kind==='pdf'&&x.v===14));await back();await tap('tab:home');
   await tap('course:db');events=await messages();assert.ok(events.find(x=>x.kind==='reload'));
   console.log('LAN guide, native data bridge, state changes and PDF request passed')
@@ -81,4 +81,3 @@ const server=http.createServer((q,r)=>{
  }finally{await browser.close()}
  }
 })().catch(e=>{console.log(String(e.stack).slice(0,950));process.exitCode=1}).finally(()=>server.close());
-

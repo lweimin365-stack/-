@@ -158,7 +158,7 @@ function quiz(){
  if(s)t+=q.choices.map(function(c,i){var val=(q.k===1?'ABCD':'√×')[i];return btn('answer:'+val,'<span class="letter">'+val+'</span><span>'+esc(c)+'</span>','option')}).join('');
  else t+='<div class="subject"><textarea class="field" id="scratch" placeholder="可以在这里写思路和步骤，也可以直接在纸上做。" aria-label="本题草稿">'+esc(progress.draft[q.id]||'')+'</textarea><small>本题草稿自动保存在手机上</small></div>';
  t+='<p class="status" id="status" role="status"></p>'+btn('reveal',s?'查看解析':'核对答案与步骤','secondary full')+'<div id="solution" hidden class="box ex"><div class="line" style="margin-top:0"><h2>逐步解析</h2>'+(q.warn?'<span class="warn">题库口径提醒</span>':'')+'</div><div class="tiny">'+esc(q.title)+'</div>'+q.ex+'<div id="grade">'+(!s?'<div class="actions" style="margin-top:16px">'+btn('grade:no','还需练习')+btn('grade:yes','已经掌握')+'</div>':'')+'</div><div id="stamp" class="status"></div>'+btn('retry','重做本题','linkBtn full')+'</div>';
- return t+btn('tutor',aiIcon('Sparkles')+' 问 AI 讲解这道题','askAgain')
+ return t+btn('aiSolve',aiIcon('Sparkles')+'AI 逐题解答'+aiIcon('ArrowUpRight'),'askAgain')
 }
 function record(q,yes){
  delete progress.record[q.id];progress.record[q.id]=yes?'yes':'no';
@@ -254,6 +254,3 @@ document.addEventListener('click',function(e){
 /*TUTOR*/
 draw(0)
 })();
-
-
-

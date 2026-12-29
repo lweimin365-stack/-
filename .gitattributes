@@ -4,6 +4,8 @@
 mobile/vendor/*.js -text
 mobile/vendor/*.mjs -text
 *.wasm binary
+*.woff2 binary
+mobile/vendor/katex/*.min.* -text
 *.png binary
 *.ttf binary
 *.cmd text eol=crlf

@@ -1,0 +1,10 @@
+{
+  "version": "1.10",
+  "versionCode": 11,
+  "package": "cn.studydeck.database",
+  "title": "一键答疑与公式排版",
+  "notes": "练习和背题页可一键逐题解答，保留追问草稿。优化对话、表格与速记，支持离线排版新旧回答中的数学公式。更正操作系统学习通前四题调度表和四科背题本导出。",
+  "apk": "Final-Exam-Review-v1.10.apk",
+  "sha256": "eb646cdd7ae3c7db029ba3e55496ff7e4045fd22fe8cb151878d485dc5c430ad",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

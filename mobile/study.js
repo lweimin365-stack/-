@@ -8,7 +8,7 @@ function homeNotes(){
  var recent=archive[0],n=archive.length;
  return '<section id="homeNotes"><div class="notesHead">'+btn('memories',aiIcon('NotebookTabs')+'记忆归纳'+(n?'<small>'+n+' 条</small>':'')+aiIcon('ChevronRight'),'openNotes')+
  btn('catalog',aiIcon('LibraryBig')+'知识点索引','openCatalog')+'</div>'+
- (recent?btn('readnote:'+recent.id,'<span class="memoMeta">'+esc(recent.topic)+' · '+esc(recent.title)+'</span><span class="memoBrief">'+esc(recent.brief)+'</span>','recentNote'):
+ (recent?btn('readnote:'+recent.id,'<span class="memoMeta">'+esc(recent.topic)+' · '+esc(recent.title)+'</span><span class="memoBrief">'+aiFormat(recent.brief,true)+'</span>','recentNote'):
  '<p class="mutedNotes">'+(!memReady?'正在读取本机记录…':memIssue?'本机存储不可用':'还没有问答记录')+'</p>')+'</section>'
 }
 function refreshMemory(){
@@ -18,7 +18,8 @@ function refreshMemory(){
 function localError(){
  memIssue=true;memReady=true;refreshMemory();
  if(aiState)aiNote('本机记录保存失败，本次对话暂时保留在内存中。',true);
- else toast('本机问答存储不可用')
+ else toast('本机问答存储不可用');
+ aiResumeAsk()
 }
 function startArchive(){
  try{
@@ -59,7 +60,7 @@ function makeTurn(st,question,answer){
    var presets=aiPrompts(s,false).concat(aiPrompts(s,true));
    presets.some(function(p){if(p[1]!==question)return false;tag=(s.tags&&s.tags.length?points[s.tags[0]].name+' · ':'')+p[0];return true})
  }
- var title=compactText(tag,14)||'本轮提问',brief=compactText(meta?meta[2]:fallback,96);
+ var title=compactText(tag,14)||'本轮提问',brief=(meta?meta[2]:fallback).replace(/\*\*|#/g,'').replace(/\s+/g,' ').trim().slice(0,140);
  var key=s.tags&&s.tags[0];
  if(!key){
    var line=(title+' '+question.slice(0,80)).toLowerCase();
@@ -91,7 +92,7 @@ function noteDate(n){
  return (d.getMonth()+1)+'月'+d.getDate()+'日 '+pad(d.getHours())+':'+pad(d.getMinutes())
 }
 function noteRow(n){
- return '<div class="noteRow">'+btn('readnote:'+n.id,'<small>'+esc(n.source.label)+' · '+noteDate(n)+'</small><b>'+esc(n.title)+'</b><span>'+esc(n.brief)+'</span>','noteOpen')+
+ return '<div class="noteRow">'+btn('readnote:'+n.id,'<small>'+esc(n.source.label)+' · '+noteDate(n)+'</small><b>'+esc(n.title)+'</b><span>'+aiFormat(n.brief,true)+'</span>','noteOpen')+
  aiTool('removeNote:'+n.id,'Trash2','删除这条记忆')+'</div>'
 }
 function memories(){
@@ -140,7 +141,7 @@ function pointPanel(k){
  layer.innerHTML='<section><div class="sheetHead"><span>'+aiIcon('BookOpenText')+'第 '+p.ch+' 章 · '+chTitles[p.ch]+'</span>'+aiTool('dismissPoint','X','关闭知识点')+'</div>'+
  '<div class="sheetScroll"><h2>'+esc(p.name)+'</h2><p>'+esc(p.body)+'</p><h3>'+aiIcon('Lightbulb')+'举个例子</h3><p>'+esc(p.example)+'</p><h3 class="trap">'+aiIcon('CircleAlert')+'容易出错的地方</h3><p>'+esc(p.tip)+'</p>'+
  (items?'<h3>'+aiIcon('ListChecks')+(onQuiz?'其他同类题':'相关题目')+' · '+other.length+'</h3>'+items:'')+'</div><div class="sheetActions">'+
- (onQuiz?btn('askPoint:'+k,aiIcon('Sparkles')+'问 AI','subtle'):'')+
+ (onQuiz?btn('askPoint:'+k,aiIcon('Sparkles')+'发给 AI 讲解','subtle'):'')+
  (other.length?btn('pointQ:'+k+':'+other[0],'练习 '+other.length+' 题'+aiIcon('ArrowRight'),'primary'):btn('dismissPoint','返回本题','primary'))+'</div></section>';
  document.body.appendChild(layer);document.body.classList.add('readingPoint');
  layer.addEventListener('click',function(e){if(e.target===layer)closePoint()})
@@ -160,7 +161,7 @@ function readMemory(n){
 }
 function readSaved(){
  var n=page.note;header('问答原文',false);nav('home');
- return '<div class="memDetail"><small>'+esc(n.topic)+' · '+noteDate(n)+'</small><h2>'+esc(n.title)+'</h2><div class="aiMine">'+esc(n.q)+'</div><div class="aiAnswer">'+aiFormat(n.a)+'</div></div>'
+ return '<div class="memDetail"><small>'+esc(n.topic)+' · '+noteDate(n)+'</small><h2>'+esc(n.title)+'</h2><div class="aiMine">'+aiFormat(n.q,true)+'</div><div class="aiAnswer">'+aiFormat(n.a)+'</div></div>'
 }
 function studyAction(a,b){
  var op=a[0],arg=a[1],n;
@@ -176,7 +177,7 @@ function studyAction(a,b){
  }
  if(op==='askPoint'){
    closePoint();if(!aiState)aiOpen(false);
-   if(aiState&&!aiJob){el('aiQuestion').value=aiState.chat.draft='这道题是怎么用到“'+points[arg].name+'”的？请用一个小例子讲清楚。';fitDraft();el('aiQuestion').focus()}
+   aiQuickAsk(['考点讲解','这道题是怎么用到“'+points[arg].name+'”的？请用一个小例子讲清楚。']);
    return true
  }
  if(aiState)return false;

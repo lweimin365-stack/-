@@ -68,7 +68,7 @@ function studiedText(q,compact){
 }
 function openWord(id,qid){
  var w=lookupTerms[id],box=document.createElement('div');box.id='studySheet';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',w.name);
- box.innerHTML='<section><div class="sheetHead"><span>'+aiIcon('BookOpenText')+'术语速查</span>'+aiTool('dismissPoint','X','关闭术语')+'</div><div class="sheetScroll"><h2>'+esc(w.name)+'</h2><p>'+esc(w.meaning)+'</p><h3>'+aiIcon('Lightbulb')+'举个例子</h3><p>'+esc(w.example)+'</p></div><div class="sheetActions">'+btn('wordAsk:'+id,aiIcon('Sparkles')+'问 AI','subtle')+btn('dismissPoint','返回题目','primary')+'</div></section>';
+ box.innerHTML='<section><div class="sheetHead"><span>'+aiIcon('BookOpenText')+'术语速查</span>'+aiTool('dismissPoint','X','关闭术语')+'</div><div class="sheetScroll"><h2>'+esc(w.name)+'</h2><p>'+esc(w.meaning)+'</p><h3>'+aiIcon('Lightbulb')+'举个例子</h3><p>'+esc(w.example)+'</p></div><div class="sheetActions">'+btn('wordAsk:'+id,aiIcon('Sparkles')+'发给 AI 讲解','subtle')+btn('dismissPoint','返回题目','primary')+'</div></section>';
  box.querySelector('[data-action^="wordAsk"]').dataset.id=qid;document.body.classList.add('readingPoint');document.body.appendChild(box);box.onclick=function(e){if(e.target===box)closePoint()}
 }
 
@@ -80,7 +80,7 @@ function recallAnswer(q){
 function paperView(){
  var v=page.v,rows=getIds('v',v),mode=page.filter||'all',done=rows.filter(function(id){return progress.recall[id]==='yes'}).length;
  var revisit=rows.filter(function(id){return progress.recall[id]==='again'}).length;
- header((isMCU?volumeName(v):isOS?(v===4?'总复习':bank.volumes[v].slice(5,9)+bank.volumes[v].slice(-2)):'卷'+digits[v])+' · 背题',false,btn('recOutput',aiIcon('Download')+'导出打印','aiQuick'));
+ header((isDB?'卷'+digits[v]:isOS&&v===5?'计科期末复习·大二下':volumeName(v))+' · 背题',false,btn('recOutput',aiIcon('Download')+'导出打印','aiQuick'));
  bar.innerHTML='<div class="recFooter">'+btn('recMask',aiIcon(page.mask?'BookOpenText':'PanelTopOpen')+(page.mask?'显示答案':'遮住答案'),'secondary')+btn('recJump',ic('grid')+'题号','subtle')+btn('recTop',aiIcon('ArrowUp')+'顶部','subtle')+'</div>';
  var last='',list=rows.filter(function(id){return mode==='all'||(mode==='again'?progress.recall[id]==='again':progress.recall[id]!=='yes')});
  var t='<div class="recFilters">'+[['all','全部 '+rows.length],['unfinished','未掌握 '+(rows.length-done)],['again','待复习 '+revisit]].map(function(a){return btn('recFilter:'+a[0],a[1],a[0]===mode?'on':'')}).join('')+'</div>';
@@ -93,7 +93,7 @@ function paperView(){
   var ans=q.ans?(q.k===2?(q.ans==='√'?'正确':'错误'):q.ans):'';
   return (isMCU?'':g)+'<article class="recRow" id="rec-'+id+'"><div class="recLeft"><small>'+(isMCU?q.j:String(num).padStart(2,'0'))+'　'+types[q.k]+'</small><p>'+studiedText(q,true)+'</p><div class="recOpts">'+opts+'</div>'+(isMCU&&q.g?'<div class="material">'+bank.groups[q.g]+'</div>':'')+'</div>'+
    '<div class="recRight">'+(show?'<div class="recKey">'+(ans?'<b>'+esc(ans)+'</b>':'')+esc(q.title)+'</div><div class="recWhy">'+recallAnswer(q)+'</div>':btn('recShow:'+id,aiIcon('BookOpenText')+'看答案','recCover'))+'</div>'+
-   '<div class="recActions">'+btn('film:'+id,aiIcon('Video')+'视频')+(!isDB?btn('labOpen:'+id,aiIcon('FlaskConical')+'实验'):'')+btn('recFlag:'+id+':again',aiIcon('Bookmark')+'待复习',state==='again'?'again':'')+btn('recFlag:'+id+':yes',aiIcon('CheckCheck')+'已掌握',state==='yes'?'yes':'')+'</div></article>'
+   '<div class="recActions">'+btn('aiSolve:'+id,aiIcon('Sparkles')+'逐题解答','recSolve')+btn('film:'+id,aiIcon('Video')+'视频')+(!isDB?btn('labOpen:'+id,aiIcon('FlaskConical')+'实验'):'')+btn('recFlag:'+id+':again',aiIcon('Bookmark')+'待复习',state==='again'?'again':'')+btn('recFlag:'+id+':yes',aiIcon('CheckCheck')+'已掌握',state==='yes'?'yes':'')+'</div></article>'
  }).join('')||'<div class="empty">这组没有题目了。</div>')
 }
 function recDraw(id){
@@ -108,7 +108,7 @@ function recAction(a,b){
  if(op==='wordAsk'){
   var w=lookupTerms[+arg];closePoint();
   var from=page.name==='recall'?fromQuiz(B[b.dataset.id]||B[page.visible[0]],'',''):aiSource();
-  aiOpen(false,undefined,from);el('aiQuestion').value=aiState.chat.draft='请结合这道题，举例讲清楚“'+w.name+'”是什么意思。';fitDraft();return true
+  aiOpen(false,undefined,from);aiQuickAsk(['术语讲解','请结合这道题，举例讲清楚“'+w.name+'”是什么意思。']);return true
  }
  if(op.slice(0,3)!=='rec')return false;
  if(op==='recall')goto({name:'recall',v:+arg,filter:'all',mask:false,opened:{}});
