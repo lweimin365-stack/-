@@ -25,7 +25,7 @@ function nbRefresh(){
 }
 var nbReady=new Promise(function(done){
  function ready(rows,failed){
-  rows.forEach(function(n){nbEntries.set(n.id,n)});
+  rows.forEach(function(n){n.links=n.links||[];n.drawings=n.drawings||[];nbEntries.set(n.id,n)});
   nbLoaded=true;nbFailed=!!failed;done();nbRefresh()
  }
  if(matNative()){ready(iState[courseId].notebook||[]);return}
@@ -41,7 +41,7 @@ var nbReady=new Promise(function(done){
   }
  }catch(e){fail()}
 });
-function nbStore(n,remove){
+function nbStore(n,remove,changed){
  if(matNative()){
   iState[courseId].notebook=Array.from(nbEntries.values());iWrite();return Promise.resolve()
  }
@@ -49,10 +49,11 @@ function nbStore(n,remove){
   if(!nbDB||nbFailed)return no();
   var tx=nbDB.transaction('notes','readwrite'),store=tx.objectStore('notes');
   tx.oncomplete=ok;tx.onabort=no;
+  if(changed)changed.forEach(function(x){store.put(x)});
   if(remove)store.delete(n.id);else store.put(n)
  })
 }
-function nbHas(n){return !!(n.title.trim()||n.body.trim()||n.clips.length)}
+function nbHas(n){return !!(n.title.trim()||n.body.trim()||n.clips.length||n.drawings.length||n.links.length)}
 function nbStatus(msg,error){
  var badge=el('nbStatus');if(!badge)return;
  badge.textContent=msg;badge.classList.toggle('failed',!!error)
@@ -65,9 +66,9 @@ function nbCommit(){
  if(keep)nbEntries.set(n.id,n);else nbEntries.delete(n.id);
  e.writing=true;nbStatus('正在保存…');
  nbLayer.querySelector('[data-action="nbDelete"]').hidden=!keep;nbLayer.querySelector('[data-action="nbExportOne"]').disabled=!keep;
- e.pending=nbStore(n,!keep).then(function(){
+ e.pending=nbStore(n,!keep,e.changed).then(function(){
   if(rev!==e.rev)return;
-  nbUnsaved.delete(n.id);e.error=false;e.writing=false;
+  e.changed.clear();nbUnsaved.delete(n.id);e.error=false;e.writing=false;
   if(nbEdit===e)nbStatus(keep?'已保存到本机':'空白未保存')
  },function(){
   if(rev!==e.rev)return;
@@ -89,17 +90,18 @@ function nbSnippet(text){
 function nbView(){
  header('我的笔记',false,btn('nbExport',aiIcon('Download')+'导出','nbExport','导出筛选到的笔记'));nav('notebook');
  return '<section class="nbLibrary"><div class="nbBanner"><div><small>'+esc(subject)+'</small><h2 id="nbTotal"></h2></div>'+btn('nbNew',aiIcon('PencilLine')+'新建笔记','nbNew')+'</div>'+
- '<label class="nbSearch">'+aiIcon('Search')+'<input id="nbSearch" type="search" placeholder="搜索笔记、原题或 AI 摘录" aria-label="搜索笔记" value="'+esc(page.query||'')+'"></label>'+
+ nbScopeBar()+'<label class="nbSearch">'+aiIcon('Search')+'<input id="nbSearch" type="search" placeholder="搜索笔记、原题或 AI 摘录" aria-label="搜索笔记" value="'+esc(page.query||'')+'"></label>'+
  '<div class="nbFilters">'+['全部'].concat(nbTags).map(function(t,i){return btn('nbFilter:'+i,t,(page.tag||0)===i?'active':'')}).join('')+
  '<select id="nbChapter" aria-label="筛选章节"><option value="">全部章节</option>'+nbChapters(page.ch)+'<option value="0" '+(page.ch==='0'?'selected':'')+'>未分章</option></select></div>'+
  '<div id="nbRows"></div><p class="footText">笔记保存在本机，换设备前请导出留存。</p></section>'
 }
 function nbTitle(n){return n.title.trim()||n.hint||compactText(n.body,28)||(n.clips[0]&&n.clips[0].title)||'随手记'}
 function nbOrigin(n){
- return (n.ch?'第 '+n.ch+' 章 · ':'')+n.label
+ return (n.ch?'第 '+n.ch+' 章 · ':'')+(nbScope(n)==='paper'?volumeName(+n.id.slice(2))+' · ':nbScope(n)==='question'?'单题 · ':'')+n.label
 }
 function nbChip(t){return '<span class="nbTag nbTag'+nbTags.indexOf(t)+'">'+esc(t)+'</span>'}
 function nbSource(n){
+ if(n.id.startsWith('v-'))return '打开本卷';
  if(n.id.startsWith('q-')&&B[n.id.slice(2)])return '查看原题';
  if(n.id.startsWith('c-')&&chTitles[n.ch])return '打开章节';
  if(n.id.startsWith('p-')&&points[n.id.slice(2)])return '查看考点';
@@ -109,6 +111,7 @@ function nbSource(n){
 function nbList(){
  var query=(page.query||'').trim().toLowerCase();
  nbRows=Array.from(nbEntries.values()).filter(function(n){
+  if(page.scope&&page.scope!=='all'&&(page.scope==='linked'?!n.links.length:nbScope(n)!==page.scope))return false;
   if(page.tag&&n.tags.indexOf(nbTags[page.tag-1])<0)return false;
   if(page.ch&&String(n.ch)!==page.ch)return false;
   return !query||[nbTitle(n),n.body,nbOrigin(n),chTitles[n.ch],n.context,n.tags.join(' '),n.clips.map(function(x){return [x.title,x.q,x.a].join(' ')}).join(' ')].join(' ').toLowerCase().indexOf(query)!==-1
@@ -119,7 +122,7 @@ function nbList(){
   var go=nbSource(n),sample=n.body.trim()||(n.clips[0]&&n.clips[0].brief)||n.context;
   return '<article class="nbCard">'+btn('nbRead:'+i,'<span class="nbMeta"><span>'+esc(nbOrigin(n))+'</span><time>'+noteDate(n)+'</time></span><strong>'+esc(nbTitle(n))+'</strong>'+
    (sample?'<span class="nbSample">'+nbSnippet(sample)+'</span>':''),'nbCardBody')+
-   '<div class="nbCardBar">'+n.tags.map(nbChip).join('')+(n.clips.length?'<span class="nbClipCount">'+aiIcon('Quote')+n.clips.length+' 条摘录</span>':'')+
+   '<div class="nbCardBar">'+n.tags.map(nbChip).join('')+(n.drawings.length?'<span class="nbClipCount">'+n.drawings.length+' 份圈画</span>':'')+(n.links.length?'<span class="nbClipCount">'+n.links.length+' 篇关联</span>':'')+(n.clips.length?'<span class="nbClipCount">'+aiIcon('Quote')+n.clips.length+' 条摘录</span>':'')+
    (go?btn('nbSource:'+i,go+ic('right'),'nbJump'):btn('nbRead:'+i,'打开笔记'+ic('right'),'nbJump'))+'</div></article>'
  }).join('');
  el('nbRows').innerHTML=(nbFailed||nbUnsaved.size?'<p class="topnote">有笔记未能保存，请及时导出。</p>':'')+
@@ -131,6 +134,7 @@ function nbMaterial(id){
 }
 function nbJump(n){
  var id=n.id.slice(2),m;
+ if(n.id.startsWith('v-'))goto({name:'recall',v:+id,filter:'all',mask:false,opened:{}});
  if(n.id.startsWith('q-')&&B[id])openQuiz([id],0);
  if(n.id.startsWith('c-'))goto({name:'chapter',n:n.ch});
  if(n.id.startsWith('p-'))pointPanel(id);
@@ -140,10 +144,14 @@ function nbJump(n){
  }
 }
 function nbBlank(id,turn){
- var n={id:id,time:Date.now(),title:'',hint:'',ch:0,label:'随手记',context:'',body:'',tags:[],clips:[]},key=id.slice(2);
+ var n={id:id,time:Date.now(),title:'',hint:'',ch:0,label:'随手记',context:'',body:'',tags:[],clips:[],links:[],drawings:[]},key=id.slice(2);
  if(id.startsWith('q-')&&B[key]){
   var q=B[key];n.label=q.label;n.ch=q.c;n.hint=q.tags.map(function(k){return points[k].name}).join(' · ')||q.label;
   n.context=[q.stem].concat(q.choices.map(function(x,i){return (q.k===1?'ABCD':'√×')[i]+'　'+x})).join('\n')
+ }else if(id.startsWith('v-')){
+  n.label='整卷笔记';n.hint=volumeName(+key)+' · 整卷笔记';n.context=volumeName(+key)+' · '+getIds('v',+key).length+' 题'
+ }else if(id.startsWith('s-')){
+  n.label='整科笔记';n.hint=subject+' · 整科笔记'
  }else if(id.startsWith('c-')){
   n.ch=+key;n.label='章节笔记';n.hint=chTitles[n.ch]
  }else if(id.startsWith('p-')&&points[key]){
@@ -192,21 +200,21 @@ function nbOpen(id,turn,preview){
  var draft=id.startsWith('q-')&&progress.draft[id.slice(2)],last=document.activeElement;
  var behind=[el('layout'),el('studySheet'),aiLayer,labLayer].filter(function(x){return x&&!x.hidden&&!x.hasAttribute('inert')});
  behind.forEach(function(x){x.setAttribute('inert','')});
- nbEdit={note:n,isNew:!nbEntries.has(id),rev:0,error:nbUnsaved.has(id),trigger:last,behind:behind,scroll:window.scrollY,draft:draft,preview:false};
+ nbEdit={changed:new Set(),note:n,isNew:!nbEntries.has(id),rev:0,error:nbUnsaved.has(id),trigger:last,behind:behind,scroll:window.scrollY,draft:draft,preview:false};
  document.body.classList.add('nbActive');
  nbLayer.hidden=false;
  nbLayer.innerHTML='<section class="nbSheet" role="dialog" aria-modal="true" aria-label="编辑笔记"><div class="nbHead">'+
  btn('nbDone',aiIcon('ChevronLeft'),'nbClose','返回')+'<div><b>'+esc(subject)+'</b><small id="nbStatus" role="status">'+(nbHas(n)?'已保存到本机':'自动保存')+'</small></div>'+
  btn('nbPreview','预览','nbSwitch')+btn('nbDone','完成','nbDone')+'</div>'+
  '<div class="nbPaper">'+nbContext(n)+'<input id="nbTitle" class="nbTitle" aria-label="笔记标题" maxlength="100" type="text" placeholder="'+esc(n.hint||'笔记标题')+'" value="'+esc(n.title)+'">'+
- '<div id="nbTags"></div><div id="nbClips"></div>'+
+ '<div id="nbTags"></div><div id="nbClips"></div><div id="nbDrawings"></div>'+
  '<div id="nbWrite"><div class="nbFormat">'+btn('nbInsert:heading','标题')+btn('nbInsert:list','列表')+btn('nbInsert:bold','加粗')+btn('nbInsert:math',aiIcon('Sigma')+'公式')+
  (draft?btn('nbInsert:draft','插入草稿'):'')+'</div>'+
  '<textarea id="nbText" rows="7" aria-label="笔记正文" placeholder="写下你的理解、解题步骤，或还没想通的地方…">'+esc(n.body)+'</textarea></div>'+
  '<div id="nbPreview" class="aiAnswer" hidden></div>'+
  '<div class="nbTools"><span id="nbLength">'+n.body.length+' 字</span>'+btn('nbExportOne',aiIcon('Download')+'导出')+btn('nbDelete',aiIcon('Trash2')+'删除','nbDanger')+'</div>'+
- '</div></section>';
- nbTagsBar();nbClips();
+ '<div id="nbLinks"></div></div></section>';
+ nbTagsBar();nbClips();nbDrawings();nbConnections();
  nbLayer.querySelector('[data-action="nbDelete"]').hidden=!nbHas(n);nbLayer.querySelector('[data-action="nbExportOne"]').disabled=!nbHas(n);
  if(added||nbEdit.error)nbCommit();
  if(nbFailed)nbStatus('仅本次有效，请导出',true);
@@ -219,13 +227,14 @@ function nbToggle(){
  var e=nbEdit;e.preview=!e.preview;
  el('nbWrite').hidden=e.preview;el('nbPreview').hidden=!e.preview;
  el('nbTitle').readOnly=e.preview;
- el('nbPreview').innerHTML=e.preview?(aiFormat(e.note.body)||(!e.note.clips.length?'<p>还没有正文</p>':'')):'';
+ el('nbPreview').innerHTML=e.preview?(aiFormat(e.note.body)||(!e.note.clips.length&&!e.note.drawings.length?'<p>还没有正文</p>':'')):'';
  nbLayer.querySelector('.nbSwitch').textContent=e.preview?'编辑':'预览';
  if(!e.preview)el('nbText').focus({preventScroll:true})
 }
 function nbClose(){
  var e=nbEdit;
  if(e.isNew&&nbEntries.has(e.note.id)&&page.name==='notebook'){
+  if(page.scope&&page.scope!=='all'&&page.scope!==nbScope(e.note)){page.scope='all';document.querySelectorAll('.nbScopes button').forEach(function(x,i){x.classList.toggle('active',!i)})}
   page.query='';el('nbSearch').value='';
   if(page.ch&&+page.ch!==e.note.ch){page.ch='';el('nbChapter').value=''}
   if(page.tag&&!e.note.tags.includes(nbTags[page.tag-1])){
@@ -259,7 +268,7 @@ function nbInsert(kind){
 function nbExport(rows){
  if(!rows.length)return;
  var text=subject+' · 我的笔记\n\n'+rows.map(function(n){
-  return ['# '+nbTitle(n),nbOrigin(n)+'　'+n.tags.join(' · '),n.context,n.body].concat(n.clips.map(function(c){return '## AI 摘录 · '+c.title+'\n\n'+c.q+'\n\n'+c.a})).filter(Boolean).join('\n\n')
+  return ['# '+nbTitle(n),nbOrigin(n)+'　'+n.tags.join(' · '),n.context,n.body,nbExtraText(n)].concat(n.clips.map(function(c){return '## AI 摘录 · '+c.title+'\n\n'+c.q+'\n\n'+c.a})).filter(Boolean).join('\n\n')
  }).join('\n\n--------------------------------\n\n');
  if(window.StudyLab&&window.StudyLab.exportNotes){
   if(!window.StudyLab.exportNotes(text))toast('未能导出，请缩小筛选范围后重试。')
@@ -269,6 +278,7 @@ function nbExport(rows){
 function notebookAction(a,b){
  var op=a[0],arg=a[1],e=nbEdit,n=e&&e.note;
  if(!op.startsWith('nb'))return !!e;
+ if(nbRelationAction(op,arg,b))return true;
  if(op==='nbHome')goto({name:'notebook'});
  if(op==='nbNew'||op==='nbOpen'||op==='nbClip'||op==='nbRead'){
   var turn=op==='nbClip'?archive.find(function(t){return t.id===+arg}):null;
@@ -278,7 +288,7 @@ function notebookAction(a,b){
  }
  if(op==='nbSource')nbJump(nbRows[+arg]);
  if(op==='nbFilter'){page.tag=+arg;document.querySelectorAll('.nbFilters button').forEach(function(x){x.classList.toggle('active',x===b)});nbList()}
- if(op==='nbReset'){page.tag=0;page.ch='';page.query='';draw(0)}
+ if(op==='nbReset'){page.scope='all';page.tag=0;page.ch='';page.query='';draw(0)}
  if(op==='nbExport')nbExport(nbRows);
  if(!e)return true;
  if(op==='nbDone')nbBack();
@@ -292,10 +302,12 @@ function notebookAction(a,b){
  }
  if(op==='nbUnclip')aiConfirm(b,function(){n.clips.splice(+arg,1);nbClips();nbCommit()});
  if(op==='nbDelete')aiConfirm(b,function(){
+  var edits=new Set(e.changed),savedLinks=new Map();
+  n.links.forEach(function(id){var o=nbEntries.get(id);if(o){savedLinks.set(o,o.links);o.links=o.links.filter(function(k){return k!==n.id});edits.add(o)}});
   nbEntries.delete(n.id);e.rev++;b.disabled=true;
   nbLayer.querySelector('.nbSheet').setAttribute('inert','');
-  e.writing=true;e.pending=nbStore(n,true).then(function(){nbUnsaved.delete(n.id);nbClose();toast('笔记已删除')},function(){
-   nbEntries.set(n.id,n);b.disabled=false;e.writing=false;
+  e.writing=true;e.pending=nbStore(n,true,edits).then(function(){nbUnsaved.delete(n.id);nbClose();toast('笔记已删除')},function(){
+   savedLinks.forEach(function(links,o){o.links=links});nbEntries.set(n.id,n);b.disabled=false;e.writing=false;
    nbLayer.querySelector('.nbSheet').removeAttribute('inert');nbStatus('删除失败，请重试',true)
   })
  });

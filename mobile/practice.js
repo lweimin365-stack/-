@@ -61,7 +61,7 @@ function practiceEntry(){
 function practiceLabel(o){return o.types==='shuffle'?(o.random?'题型与题目乱序':'题型乱序'):o.types==='group'?(o.random?'组内乱序':'按题型'):(o.random?'乱序':'正序')}
 function practiceTools(){
  var o=page.settings;
- return '<div class="practiceTools">'+petLink(true)+btn('practiceSettings',aiIcon('Settings2')+'题型与顺序','practiceSet')+
+ return '<div class="practiceTools">'+btn('practiceSettings',aiIcon('Settings2')+'题型与顺序','practiceSet')+
  btn('practiceOrder',aiIcon(o.random?'Shuffle':'ListOrdered')+(o.random?'乱序':'正序'),'practiceToggle','切换正序和乱序')+
  btn('practiceNotes',aiIcon('NotebookTabs')+'<span>显示笔记</span>','practiceView')+'</div>'+
  (o.options||o.filter.length?'<div class="practiceHint">'+(o.options?(page.optionMap[question().id]?'选项已打乱':'本题保留原选项顺序'):'')+(o.filter.length?(o.options?' · ':'')+'已选 '+o.filter.length+' 种题型':'')+'</div>':'')
@@ -73,7 +73,7 @@ function practiceNotes(){
  b.setAttribute('aria-pressed',String(visible));
  b.querySelector('span').textContent=visible?'隐藏笔记':'显示笔记';
  box.hidden=!visible||!n;
- box.innerHTML=box.hidden?'':'<div class="line"><strong>'+esc(n.title||'本题笔记')+'</strong>'+nbLink(n.id)+'</div><div class="aiAnswer">'+aiFormat(n.body)+'</div>'+
+ box.innerHTML=box.hidden?'':'<div class="line"><strong>'+esc(n.title||'本题笔记')+'</strong>'+nbLink(n.id)+'</div><div class="aiAnswer">'+aiFormat(n.body)+'</div>'+nbImages(n,false)+
  n.clips.map(function(c){return '<details><summary>'+esc(c.title)+'</summary><div class="aiAnswer">'+aiFormat(c.a)+'</div></details>'}).join('')
 }
 function practiceSettings(){

@@ -6,9 +6,9 @@
 
 ## 下载和版本记录
 
-- [下载安卓 1.14 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.14/Final-Exam-Review-v1.14.apk)（安卓 7.0 及以上）
-- [查看 1.0 至 1.14 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
-- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.14 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.14/mobile)
+- [下载安卓 1.15 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.15/Final-Exam-Review-v1.15.apk)（安卓 7.0 及以上）
+- [查看 1.0 至 1.15 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
+- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.15 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.15/mobile)
 
 本项目在独立的 `final-exam-review` 分支中。下载本分支源码可用 [项目 ZIP](https://github.com/lweimin365-stack/-/archive/refs/heads/final-exam-review.zip)。如需保留版本历史，请使用下面的命令。
 
@@ -33,12 +33,20 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 
 四门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
 
+## 圈选原文追问
+
+在背题或刷题页打开本题 AI 讲解，点输入框上方的「圈选原文」。可以跨组勾选题干、选项、原题库答案、补充讲解以及当前一轮 AI 回答。点「滑动圈选」后，用手指或笔滑过多行即可连续选择。只想问半句话时，可在普通勾选模式长按选中一段文字，点「只选这段」。
+
+- 「直接问 AI」会发送所选原文和输入框内的问题。留空时会请 AI 逐句解释并举例。会使用已配置的接口，可能计费。
+- 「引用到追问」可先查看引用、移除个别句子或补充问题。成功发送后清除本次引用，失败时保留以便重试。
+- 「记笔记」将所选内容追加到本题笔记，无需调用 AI。已有手写批注会根据当前排版匹配附近的句子，发送前可核对。图片中的文字和手写字不做识别。
+
 ## 刷题设置与语音伴学
 
 - 点「试卷 → 刷题设置」可设定本科目的出题偏好。进入练习后点「题型与顺序」，可单独打乱题目、单选题选项、题型分组，也可以只练勾选的题型。选「题型乱序」会把同类题放在一起，随机安排各组顺序。调整题序或范围会从这组第 1 题开始，保留答题记录。继续练习会恢复题序、选项和位置。
 - 选项打乱后按选项内容判分。答案区会列出屏幕字母与原题字母的对照。判断题及含“以上”等位置提示的选项保持原序。刷题默认隐藏已有手写批注、手写草稿和本题笔记。点「显示笔记」可查看，单独点「手写」会显示本题已有批注。
 - 刷题页下方和背题本上方的「一键 AI 全解答」会立即向已配置的接口逐题发送当前组的题目与参考答案，可能按题计费。不会附带个人笔记、草稿或聊天历史。同一接口已有逐题解答的题会跳过。可随时停止，已发出的请求仍可能计费。仅查看请点「查看记录」，也可在首页「记忆归纳」里继续追问。
-- 首页点「语音伴学」，或在章节、练习和背题页点小芽头像。点麦克风后说出问题，系统识别结束后会自动发送文字。小芽逐句朗读回复并显示气泡，可暂停或重听。语音识别由设备或浏览器的语音服务提供，可能需要联网。没有可用的语音服务时仍可打字和阅读。
+- 点页面边缘的悬浮头像打开语音伴学。按住可拖动换边。首页「伴学设置」可更改昵称、大小、位置、语速、音调和自动朗读。点麦克风才会开始听。关闭自动发送后，可先修改识别的文字。语音识别由设备或浏览器的语音服务提供，可能需要联网。没有可用的语音服务时仍可打字和阅读。
 
 ## 背原题、批注与追问
 
@@ -57,6 +65,9 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 - AI 仅提供结构化数据。应用校验可达步骤、参数范围及有限的算术运算，并在本机绘图计算。模型设计的条件、公式、推演和答案仍须核对。接口失败、超时或格式错误时可调整后重试，不会自动再次计费。
 
 ## 学习笔记
+
+- 手写工具栏的「记笔记」会将当前题目可见区域的批注和附近文字存为独立快照。清除原题上的笔迹不会删除笔记里的快照。TXT 导出只包含文字和图片数量，保留手写图请在应用内查看或另外截图。
+- 背题本顶部可写整卷笔记，在笔记页也能选择试卷或创建整科笔记。打开笔记，在底部选择同一科目的另一篇笔记，点「添加关联」。可以一起查看和合并导出整组笔记。解除关联不会删除原文。
 
 - 底部点「笔记」可新建随手记，选择所属章节。章节、考点、练习题、背题本和导入的复习卡都有「记笔记」入口。同一道题在练习和背题时共用一篇笔记。点「已记」可以接着写。
 - 可插入草稿、标题、列表、加粗和公式。「预览」会排版数学公式。每条 AI 回答下方的「摘到笔记」会独立保存该轮问答，删除原对话后仍能查看。
@@ -131,6 +142,7 @@ node mobile/test-iphone.cjs
 node mobile/test-iphone-container.cjs
 node mobile/test-mcu.cjs
 node mobile/test-practice.cjs
+node mobile/test-selection.cjs
 node mobile/test-handwriting.cjs
 python -X utf8 publish_web.py --check
 ```

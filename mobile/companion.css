@@ -1,10 +1,7 @@
 .petLink{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:4px 9px;min-height:37px;font-size:.85rem;font-weight:650;color:#316954;background:#e6f3e8}
 .petLink .petFace{width:30px;height:30px;flex:none}
-.petLink.petSmall{width:38px;height:37px;justify-content:center;padding:2px;background:#e5f4ec}
-.petLink.petSmall .petFace{width:31px;height:31px}
 .paperAssist{display:flex;align-items:center;gap:6px;margin:10px 0}
 .paperAssist>.batchButtons{margin:0;flex:1;min-width:0}
-.paperAssist>.petLink{flex:none}
 #petStage{display:flex;align-items:center;gap:10px;margin:3px 0 12px;padding:9px;background:linear-gradient(120deg,#eaf8f1,#fff8eb);border:1px solid #d9ebe2;border-radius:16px}
 #petStage .petFace{width:60px;height:60px;flex:none}
 #petBubble{max-height:112px;overflow:auto;padding:8px 11px;border-radius:14px 14px 14px 4px;background:#fff;color:#31564b;border:1px solid #e3eee8;font-size:.9rem;line-height:1.7;flex:1;overscroll-behavior:contain}
@@ -19,11 +16,44 @@
 .petMic{color:#286d58!important;background:#e2f3eb;border-radius:50%;min-width:44px;height:44px}
 .petMic[aria-label="取消语音提问"]{background:#fff0e8;color:#a54328!important}
 #aiLayer .petMic .ico{width:20px;height:20px}
-@media(max-width:365px){#petStage{gap:6px;padding:7px}#petStage .petFace{width:48px;height:48px}#petBubble{font-size:.83rem;padding:6px 8px}.paperAssist>.petLink{width:38px;justify-content:center}.paperAssist>.petLink span{display:none}.paperAssist>.petLink .petFace{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.petMouth,.petEyes{animation:none!important}}
 
-.practiceTools .petSmall{flex:0 0 42px}
 .aiEntry .petLink{margin:0 8px 0 3px}
 @media(max-width:390px){.aiEntry{padding:3px 7px}.aiEntry .petLink{margin:0 3px;padding:3px 5px}.aiEntry button{font-size:.8rem;white-space:nowrap}.aiEntry .ico{width:16px}.aiEntry .apiLink{gap:3px}.aiEntry .aiStart{gap:4px}}
-@media(max-width:345px){.practiceTools .petSmall{flex-basis:34px}.practiceTools .practiceSet .ico{display:none}.aiEntry .apiLink .ico{display:none}}
 @media(max-height:500px){#petStage{padding:2px;margin:0 0 4px}#petStage .petFace{width:39px;height:39px}#petBubble{max-height:48px;font-size:12px;padding:3px 6px}}
+#petDock{position:fixed;z-index:18;display:flex;width:var(--size);height:var(--size);isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:none}
+#petDock .petAvatar{width:100%;height:100%;border:2px solid white;box-shadow:0 3px 14px #153b342a,0 0 0 1px #17604922;border-radius:50%;background:#e7faf0;touch-action:none;cursor:grab;-webkit-touch-callout:none}
+#petDock .petAvatar>*{pointer-events:none}
+.petAvatar .petFace{display:block;width:100%;height:100%}
+.petAvatar i{position:absolute;bottom:-2px;right:-2px;display:grid;place-items:center;color:white;background:#176851;border-radius:50%;width:21px;height:21px;border:2px solid white}
+.petAvatar svg.ico{width:12px;height:12px}
+#petDock .petMini,#petDock .petMenu{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);padding:5px 9px;border-radius:15px;border:1px solid #d6e8df;box-shadow:0 3px 16px #11423118;background:white;font-size:14px;line-height:1.55;color:#194e41}
+#petDock .petMini{display:none;width:min(245px,65vw);align-items:center}
+#petDock .petMini span{overflow:auto;max-height:90px}
+#petDock button:not(.petAvatar){min-width:36px;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;color:#155c4a}
+#petDock button:not(.petAvatar) svg{width:17px}
+#petDock.petLeft>div{left:calc(100% + 8px);right:auto}
+#petDock.speaking .petMini{display:flex}
+#petDock.speaking .petMouth{opacity:1;animation:petTalk .24s ease-in-out infinite alternate}
+#petDock.speaking .petSmile{opacity:.25}
+body.labActive #petDock{z-index:53}
+body.petOverLab #aiLayer{z-index:54}
+body.withTutor #petDock{z-index:38}
+body.petTutor #petDock,body.editingPet #petDock,body.picking #petDock{display:none}
+body.editingPet,body.picking{overflow:hidden}
+#petPrefsLayer,#pickLayer{position:fixed;z-index:83;inset:0;top:var(--vtop,0px);height:var(--vheight,100%);display:flex;align-items:center;justify-content:center;padding:calc(10px + var(--top,0px)) 10px calc(10px + var(--bt,0px));background:#12362f62}
+.prefsCard{border-radius:22px;background:#fff;width:min(100%,415px);max-height:100%;overflow:auto;padding:16px 20px;color:#20473d;overscroll-behavior:contain}
+.prefsHead,.prefsCard label{display:flex;align-items:center;gap:12px}
+.prefsHead h2{font-size:1.14rem;flex:1}
+.prefsHead svg.petFace{width:48px}
+.prefsCard label{justify-content:space-between;min-height:53px;font-size:.94rem;border-bottom:1px solid #edf2ed;font-weight:550}
+.prefsCard input,.prefsCard select{accent-color:#15634d;min-width:0;max-width:61%;margin-left:auto}
+.prefsCard input[type=text],.prefsCard select{padding:7px 10px;background:#eef6f2;border:none;border-radius:9px;text-align:right}
+.prefsCard input[type=checkbox]{width:20px;height:20px}
+.prefsCard input[type=range]{flex:1}
+.prefsCard output{min-width:40px;font-size:.85rem;color:#337366}
+.prefsCard p{color:#567369;font-size:.84rem;margin:13px 0}
+.nbPaperBtn{display:flex;align-items:center;justify-content:center;gap:3px;border-radius:12px;color:#235948;background:white;border:1px solid #d2e5dc;padding:0 8px;font-size:.85rem;font-weight:620;white-space:nowrap}
+.nbPaperBtn .ico{width:16px}
+@media(max-width:440px){.nbPaperBtn{font-size:.76rem;padding:0 6px}.nbPaperBtn .ico{display:none}#petStage{gap:5px}#petStage .petFace{width:44px;height:44px}#petStage>.aiTool{min-width:34px;width:34px}}
+@media print{#petDock,#petPrefsLayer,#pickLayer{display:none!important}}

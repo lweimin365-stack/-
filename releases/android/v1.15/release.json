@@ -1,0 +1,10 @@
+{
+  "version": "1.15",
+  "versionCode": 16,
+  "package": "cn.studydeck.database",
+  "title": "圈选原文追问、关联笔记与悬浮伴学",
+  "notes": "可勾选题干、选项、原答案和解析句子直接追问，手写圈画存入笔记，单题、整卷和整科笔记支持关联及合并导出，伴学头像和语音可设置。",
+  "apk": "Final-Exam-Review-v1.15.apk",
+  "sha256": "0c1f64a7ff83c3e771294889da94e5b935d757c224ed495488d2426b2607cd74",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

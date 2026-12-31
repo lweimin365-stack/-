@@ -11,15 +11,14 @@ function petFace(){
  '<path d="M18 46h6m32 0h6" stroke="#f08e74" stroke-width="4"/><path class="petSmile" d="M36 47Q40 52 44 47" fill="none"/>'+
  '<ellipse class="petMouth" cx="40" cy="49" rx="4" ry="3.5" fill="#d76453"/></g></svg>'
 }
-function petLink(small){
- return btn('petOpen',petFace()+(small?'':'<span>语音伴学</span>'),'petLink'+(small?' petSmall':''),'小芽 · 语音伴学')
-}
+function petMicLabel(){return petPref.autoSend?'说话提问，识别后自动发送':'说话输入，检查后发送'}
 function petStage(){
- return '<div id="petStage">'+petFace()+'<div id="petBubble" role="status">我是小芽。点麦克风说话，说完自动提问。也可以打字问我。</div>'+
- aiTool('petReplay','AudioOn','朗读上一条回答')+'</div>'
+ return '<div id="petStage">'+petFace()+'<div id="petBubble" role="status">我是'+esc(petPref.name)+'。点麦克风说话，'+(petPref.autoSend?'说完自动提问。':'检查文字后发送。')+'</div>'+
+ aiTool('petSettings','Settings2','伴学设置')+aiTool('petReplay','AudioOn','朗读上一条回答')+'</div>'
 }
 function petSay(s){
  var n=el('petBubble');if(n){n.textContent=s;n.scrollTop=0}
+ el('petCaption').textContent=s
 }
 function petBusy(pending){
  if(!el('petStage'))return;
@@ -27,9 +26,10 @@ function petBusy(pending){
  aiLayer.querySelectorAll('.petMic,[data-action=petReplay]').forEach(function(n){n.disabled=pending})
 }
 function petPlaying(on){
+ petDock.classList.toggle('speaking',on);
  var stage=el('petStage');if(!stage)return;
  stage.classList.toggle('speaking',on);
- var control=stage.querySelector('button');
+ var control=stage.querySelector('[data-action=petReplay]');
  control.innerHTML=aiIcon(on?'Square':'AudioOn');
  control.title=on?'停止朗读':'朗读上一条回答';control.setAttribute('aria-label',control.title)
 }
@@ -43,7 +43,7 @@ function petStop(){
   if(el('aiQuestion')){el('aiQuestion').readOnly=false;el('aiQuestion').value=prev.draft;fitDraft()}
   if(el('petStage')){
    el('petStage').classList.remove('listening');
-   var n=aiLayer.querySelector('.petMic');n.innerHTML=aiIcon('Mic');n.setAttribute('aria-label','说话提问，识别后自动发送');
+   var n=aiLayer.querySelector('.petMic');n.innerHTML=aiIcon('Mic');n.setAttribute('aria-label',petMicLabel());
    aiLayer.querySelector('.aiSend').disabled=false
   }
  }
@@ -63,7 +63,7 @@ function petListen(){
  var l=petListener={id:++petSession,draft:el('aiQuestion').value,st:aiState};
  var mic=aiLayer.querySelector('.petMic');mic.innerHTML=aiIcon('Square');mic.setAttribute('aria-label','取消语音提问');
  aiLayer.querySelector('.aiSend').disabled=true;el('aiQuestion').readOnly=true;
- el('petStage').classList.add('listening');petSay('正在听… 说完后会自动发送，点方块取消。');aiNote('');
+ el('petStage').classList.add('listening');petSay(petPref.autoSend?'正在听… 说完自动发送，点方块取消。':'正在听… 说完后可以修改，点方块取消。');aiNote('');
  l.timer=setTimeout(function(){window.petVoiceResult(l.id,false,'等待超时，请重新说一次。')},60000);
  try{
   if(native){window.StudyVoice.listen(l.id);return}
@@ -87,20 +87,26 @@ window.petVoiceResult=function(id,ok,text){
  if(!l||l.id!==id||aiState!==l.st||!el('petStage'))return;
  petStop();
  if(!ok||!text.trim()){petSay(text||'已取消语音提问。');return}
+ if(!petPref.autoSend){
+  var field=el('aiQuestion'),draft=l.draft+(l.draft?'\n':'')+text.trim();
+  if(draft.length>2400){petSay('输入框已满，请缩短草稿后再说。');return}
+  field.value=draft;field.dispatchEvent(new Event('input',{bubbles:true}));petSay('已转成文字，检查后点发送。');return
+ }
  aiQuickAsk(['语音提问',text.trim().slice(0,2400)])
 };
-function petReply(text){
+function petReply(text,manual){
  petStop();
  var temp=document.createElement('div');temp.innerHTML=aiFormat(text);
  temp.querySelectorAll('.katex-mathml').forEach(function(n){n.remove()});
  temp.querySelectorAll('pre').forEach(function(n){n.textContent='代码请看上方示例。'});
  temp.querySelectorAll('p,li,td,th,h2,h3,h4,br').forEach(function(n){n.appendChild(document.createTextNode(' '))});
  var plain=temp.textContent.replace(/\s+/g,' ').trim()||text;
+ if(!manual&&!petPref.autoSpeak){petSay(plain);return}
  var parts=plain.match(/[^。！？；\n]{1,75}[。！？；]?|[。！？；]/gu)||[plain];
  var s=petSpeech={parts:parts,index:0,native:false};
  function fail(){
   if(s!==petSpeech)return;
-  petStop();petSay(plain);aiNote('系统朗读不可用，请检查中文语音或点喇叭重试。',true)
+  petStop();petSay(plain);if(!el('petStage'))return toast('朗读中断，打开伴学可查看完整回答');aiNote('系统朗读不可用，请检查中文语音或点喇叭重试。',true)
  }
  function next(){
   if(s!==petSpeech)return;
@@ -111,10 +117,10 @@ function petReply(text){
   s.timer=setTimeout(fail,40000);
   try{
    if(window.StudyVoice&&window.StudyVoice.speak&&window.StudyVoice.status()===1){
-    s.native=true;window.StudyVoice.speak(id,part);return
+    s.native=true;window.StudyVoice.speak(id,part,petPref.rate,petPref.pitch);return
    }
    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fail();
-   var u=s.utterance=new SpeechSynthesisUtterance(part);u.lang='zh-CN';u.rate=1;
+   var u=s.utterance=new SpeechSynthesisUtterance(part);u.lang='zh-CN';u.rate=petPref.rate;u.pitch=petPref.pitch;
    var voices=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];
    var zh=voices.filter(function(v){return /^zh/i.test(v.lang)});
    if(zh.length)u.voice=zh.find(function(v){return v.localService})||zh[0];
@@ -128,20 +134,30 @@ window.petSpoken=function(id,ok){if(petSpeech&&petSpeech.native&&petSpeech.id===
 function petAction(op){
  if(op==='petOpen'){
   if(aiJob){toast('请先完成或停止当前解答');return true}
-  var src=aiSource();
-  if(page.name==='recall'){
-   var row=Array.from(content.querySelectorAll('.recRow')).find(function(n){return n.getBoundingClientRect().bottom>115});
+  if(aiState&&!aiState.inline){if(!aiState.settings&&!aiState.pet){aiState.pet=true;petStop();aiChat()}return true}
+  petStop();
+  var src=aiState&&aiState.inline?aiState.source:aiSource();
+  if(page.name==='recall'&&!aiState){
+   var start=content.querySelector('.recCols').getBoundingClientRect().bottom;
+   var row=Array.from(content.querySelectorAll('.recRow')).find(function(n){return n.getBoundingClientRect().bottom>start+12});
    if(row)src=fromQuiz(B[row.id.slice(4)],'','')
   }
+  var citations=aiState&&aiState.inline&&aiState.source.id===src.id?aiState.picked:null;
   if(aiState&&aiState.inline)closeInline(false);
-  ink.close();aiOpen(false,undefined,src,0,false,true);return true
+  if(labPage&&!labLayer.hidden){
+   if(labPage.qid&&B[labPage.qid])src=fromQuiz(B[labPage.qid],'','');
+   labLayer.setAttribute('inert','');document.body.classList.add('petOverLab')
+  }
+  ink.close();aiOpen(false,undefined,src,0,false,true);
+  if(citations&&citations.length&&aiState.source.id===src.id){aiState.picked=citations;pickRefresh()}
+  return true
  }
  if(!aiState||!aiState.pet||!el('petStage')||aiJob)return false;
  if(op==='petMic'){petListen();return true}
  if(op==='petReplay'){
   if(petSpeech){petStop();petSay('已停止朗读。');return true}
   var pairs=aiState.chat.pairs;
-  if(pairs.length)petReply(pairs[pairs.length-1].a);else petSay('等我答完第一道题，就能点这里重听。');
+  if(pairs.length)petReply(pairs[pairs.length-1].a,true);else petSay('等我答完第一道题，就能点这里重听。');
   return true
  }
  return false

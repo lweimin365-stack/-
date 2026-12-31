@@ -1,0 +1,70 @@
+.pickRow,.pickRow button,.pickTags,.pickTags button,.pickHead,.pickTabs,.pickControls,.pickControls button,.pickFoot,.pickGroup>div,.nbCreate,.nbCreate button,.nbScopes,.nbPair,.nbRelHead,.nbRelHead b,.nbRelHead button{display:flex;align-items:center;gap:6px}
+.pickBar{min-width:0;margin:0 0 7px}
+.pickRow{gap:9px}
+.pickRow button,.pickControls button,.pickGroup>div button,.pickTabs button,.nbCreate button,.nbScopes button,.nbPair button,.nbRelHead button{font-size:.84rem;line-height:1.4;color:#126451;font-weight:620;white-space:nowrap;min-height:36px;border-radius:11px;padding:4px 9px;justify-content:center}
+.pickRow .pickOpen,.pickControls button[aria-pressed=true],.nbScopes .active{background:#dcf1e7;color:#095742}
+.pickRow .pickOpen b{font-size:12px;padding:1px 6px;background:#126652;border-radius:8px;color:white}
+.pickRow .pickSave{background:#fff5dc;color:#825618}
+.pickRow .pickClear{margin-left:auto;color:#60766e}
+.pickRow small{font-size:.77rem;color:#537368;line-height:1.4}
+.pickBar svg.ico,.pickControls svg.ico,.nbCreate svg.ico,.nbRelHead svg.ico{width:16px;height:16px}
+.pickTags,.pickTabs{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.pickTags{padding:6px 0 2px}
+.pickTags button{padding:5px 9px;flex:none;max-width:86%;background:#fff;color:#2d5649;border:1px solid #d5e6dd;border-radius:10px;font-size:.82rem;min-height:34px}
+.pickTags button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pickLayer{padding:0;align-items:flex-end}
+.pickSheet{margin:0;width:min(100%,670px);display:flex;flex-direction:column;max-height:94%;border-radius:24px 24px 0 0;overflow:hidden;background:#fcfdfb;box-shadow:0 10px 48px #13372c20}
+.pickHead{padding:15px 16px 10px 20px;justify-content:space-between}
+.pickHead small{display:block;font-size:.79rem;color:#52746a}
+.pickHead h2{font-size:1.22rem;letter-spacing:.02em;line-height:1.5}
+.pickHead .aiTool{border-radius:50%;background:#edf3ef}
+.pickTabs{padding:0 15px 12px;border-bottom:1px solid #dfece4}
+.pickTabs button{background:#eaf4ee;flex:none;padding:6px 12px}
+.pickBody{overflow:auto;overscroll-behavior:contain;padding:0 15px 14px;min-height:0;background:#f3f7f4}
+.pickGroup>div{justify-content:space-between;margin:6px 0 2px;padding-left:5px;font-size:.91rem;color:#28584a}
+.pickGroup>div button{font-size:.81rem}
+.pickItem{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;background:white;border:1px solid #dfe9e3;border-radius:13px;margin-bottom:6px;cursor:pointer;line-height:1.7;overflow-wrap:anywhere;font-size:.95rem}
+.pickItem input{width:19px;height:19px;accent-color:#096b51;flex:none;margin:4px 0 0}
+.pickItem span{white-space:pre-wrap;min-width:0;-webkit-user-select:text;user-select:text}
+.pickItem b{font-size:.8rem;color:#416b5d;padding-right:9px}
+.pickItem:has(input:checked){border-color:#6cb59c;background:#e8f7ed}
+.pickItem input:checked+span{color:#0b5946}
+.pickBody.painting .pickItem,.pickBody.painting .pickItem *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.pickBody.painting .pickItem input{pointer-events:none}
+.pickControls{padding:8px 14px 5px;border-top:1px solid #e3eee7}
+.pickControls span{margin-right:auto;font-size:.86rem;color:#1e5948;font-weight:600}
+.pickControls button{background:#f1f6f3}
+#pickPhrase{text-align:center;color:#75541f;background:#fff1d0;padding:7px;font-size:.87rem;overflow-wrap:anywhere}
+.pickFoot{padding:5px 14px calc(14px + var(--bt,0px));gap:10px}
+.pickFoot button{flex:1;font-size:.94rem;min-height:46px;white-space:nowrap;padding:8px 5px}
+.pickFoot button:last-child{flex:1.4}
+.pickFoot svg.ico{width:18px;height:18px}
+.nbCreate,.nbPair{padding:7px 8px;border:1px solid #dfeae3;border-radius:15px;background:#fff;margin:12px 0}
+.nbCreate button,.nbPair button{background:#e6f3ed}
+.nbCreate select,.nbPair select{min-width:0;flex:1;font-size:.86rem;border:0;background:#fff;text-overflow:ellipsis;color:#254f41}
+.nbScopes{gap:3px;flex-wrap:wrap}
+.nbScopes button{padding:3px 9px;font-size:.82rem}
+.nbLibrary .nbSearch{margin-top:10px}
+.nbRelHead{justify-content:space-between;font-size:.95rem;margin:14px 0 6px}
+.nbGroup section{background:white;padding:12px 14px;margin:0 4px 5px;border:1px solid #e3ede6;border-radius:12px}
+.nbGroup small{display:block;margin-bottom:7px}
+.nbSketch figure{margin:0;padding:4px 10px}
+.nbSketch img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e8eae0}
+.nbSketch figcaption{font-size:.76rem;margin:4px;color:#556c62}
+.nbSketch .nbDanger{padding:0 14px;font-size:.86rem}
+.nbPaper .nbSketch{margin:0 0 12px}
+#inkDock .inkPalette button[data-action="ink:note"]{background:#fff2d8;color:#734811;flex:1.5;min-width:44px}
+@media(min-width:700px){#pickLayer{align-items:center;padding:16px}.pickSheet{border-radius:22px;max-height:min(94%,850px)}.pickBody{padding-inline:20px}}
+@media(max-width:370px){.nbCreate button,.nbScopes button,.pickRow button,.pickControls button{font-size:12px;padding:4px 6px}.nbCreate button svg{display:none}.pickRow small{font-size:11px}#inkDock .inkPalette button{min-width:24px}.pickFoot button{font-size:14px}}
+@media(max-height:550px){.pickSheet{max-height:100%}.pickHead{padding:4px 14px}.pickHead small,.pickRow small{display:none}.pickTabs{padding-bottom:4px}.pickFoot,.pickControls{padding-block:3px}.pickBar{margin-bottom:2px}.pickTags{padding:0}.aiComposer{max-height:65%;overflow:auto}}
+
+
+.pickSheet>.pickHead,.pickSheet>.pickTabs,.pickSheet>.pickFoot,.pickSheet>.pickControls,.pickSheet>#pickPhrase{flex-shrink:0}
+.pickSheet .pickHead,.pickSheet .pickFoot,.pickSheet .pickControls{background:#fff}
+.pickGroup .pickFormula{display:block;max-width:100%;white-space:normal;overflow-x:auto}
+.pickGroup .pickFormula .mathBlock{margin:4px 0}
+.pickFoot{gap:7px}
+.pickFoot button{font-size:.88rem}
+.nbSketch img{width:auto;max-width:100%;margin:auto}
+.nbSketch figure{padding-bottom:10px}
+@media(max-width:380px){.pickFoot button{font-size:13px}.pickFoot svg.ico{display:none}.pickFoot{padding-inline:9px}}

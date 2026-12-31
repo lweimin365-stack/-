@@ -78,7 +78,7 @@ var ink=(function(){
    tool('undo','撤销',null,'↶')+tool('redo','重做',null,'↷')+tool('done','完成',null)+'</div>'+
    '<div class="inkTools inkPalette">'+colors.map(function(c,i){return tool('c'+i,names[i]+'色',i===color&&mode==='pen','<i style="background:'+c+'"></i>')}).join('')+
    tool('weight','笔迹粗细',null,['细','中','粗'][weight])+tool('input','仅用触控笔书写',penOnly,penOnly?'仅笔':'指笔')+
-   tool('pad','草稿纸',null,'草稿')+tool('clear','清空本题批注',null,aiIcon('Trash2'))+'</div></div>';
+   tool('pad','草稿纸',null,'草稿')+tool('note','圈画一键记笔记',null,'记笔记')+tool('clear','清空本题批注',null,aiIcon('Trash2'))+'</div></div>';
   dock.style.setProperty('--ink-color',mode==='high'?'#ffcf33':mode==='erase'?'#e5eded':mode==='move'?'#9be7d0':colors[color]);
   dock.classList.toggle('inkCollapsed',collapsed);
   document.body.classList.toggle('inkCollapsed',collapsed);document.body.classList.toggle('inkMoving',mode==='move');
@@ -303,6 +303,12 @@ var ink=(function(){
   if(!active)return true;
   finish();
   if(arg==='done')return close();
+  if(arg==='note'){
+   var capture=inkCapture(views.get(active),book.get(active)||[],pathFor);
+   if(!capture.parts.length)toast('先在本题圈画，或打开有批注的区域');
+   else nbCollect(active,capture.rows.length?'【手写圈画】\n'+pickText(capture.rows):'',capture.parts);
+   return true
+  }
   if(arg==='fold'){collapsed=!collapsed;toolbar();return true}
   var h=historyFor(active);
   if(arg==='undo'&&h.undo.length){h.redo.push(book.get(active)||[]);change(h.undo.pop(),true);return true}
@@ -325,5 +331,9 @@ var ink=(function(){
   toolbar();return true
  }
  window.addEventListener('pagehide',function(){finish()});
- return {repaint:repaint,beforeDraw:beforeDraw,bind:bind,link:link,allLink:allLink,act:act,close:close}
+ function marked(id){
+  if(!views.has(id)||!book.has(id))return [];
+  return inkCapture(views.get(id),book.get(id),null).rows
+ }
+ return {marked:marked,repaint:repaint,beforeDraw:beforeDraw,bind:bind,link:link,allLink:allLink,act:act,close:close}
 })();

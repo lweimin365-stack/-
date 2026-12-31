@@ -73,7 +73,7 @@ public final class VoiceBridge {
                 intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
                 intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE,"zh-CN");
                 intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,1);
-                intent.putExtra(RecognizerIntent.EXTRA_PROMPT,"请说出你的问题，说完后自动提问");
+                intent.putExtra(RecognizerIntent.EXTRA_PROMPT,"请说出你的问题");
                 host.startActivityForResult(intent,SPEECH);
             }catch(Exception e){
                 listening=0;
@@ -92,13 +92,14 @@ public final class VoiceBridge {
         String safe=JSONObject.quote(text).replace("\u2028","\\u2028").replace("\u2029","\\u2029");
         notifyPage("petVoiceResult",id+","+(!text.isEmpty())+","+safe);
     }
-    @JavascriptInterface public void speak(final int id,final String text){
+    @JavascriptInterface public void speak(final int id,final String text,final double speed,final double pitch){
         main.post(new Runnable(){public void run(){
             if(closed||id<=0)return;
             try{
                 if(ready==1&&text!=null&&text.length()<=1000&&file==null){
                     speaking=id;
-                    speaker.setSpeechRate(1f);
+                    speaker.setSpeechRate((float)Math.max(.7,Math.min(1.5,speed)));
+                    speaker.setPitch((float)Math.max(.7,Math.min(1.3,pitch)));
                     if(speaker.speak(text,TextToSpeech.QUEUE_FLUSH,new Bundle(),"pet-"+id)==TextToSpeech.SUCCESS)return;
                 }
             }catch(Exception ignored){}
@@ -119,6 +120,7 @@ public final class VoiceBridge {
             try{
                 stopCurrent();
                 ticket=id;
+                speaker.setPitch(1f);
                 file=File.createTempFile("lesson-",".wav",host.getCacheDir());
                 speaker.setSpeechRate((float)Math.max(.86,Math.min(1.75,rate)));
                 if(speaker.synthesizeToFile(text,new Bundle(),file,Integer.toString(id))!=TextToSpeech.SUCCESS)complete(Integer.toString(id),false);

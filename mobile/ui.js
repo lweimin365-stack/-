@@ -61,6 +61,8 @@ function toast(t){clearTimeout(lastToast);el('toast').textContent=t;el('toast').
 function goto(p,keep){if(!keep){page.scroll=window.scrollY;stack.push(page)}page=p;draw(0)}
 function root(n){stack=[];page={name:n};draw(0)}
 window.goBack=function(){
+ if(closePicker()||petPrefsClose())return true;
+ if(aiState&&aiState.pet&&!nbEdit&&!el('studySheet'))return tutorBack();
  if(batchBack())return true;
  if(nbBack())return true;
  if(materialsBack())return true;
@@ -96,7 +98,7 @@ function paper(){
  return t+practiceEntry()+rowset(r)+line('按题型练习')+rowset(types.map(function(s,i){return !i?'':row('start:k:'+i,s,statLabel(getIds('k',i)),ic('paper'))}).join(''))
 }
 function chapter(){
- var c=page.n;header('第 '+c+' 章',false,nbLink('c-'+c)+petLink(true)+tutorShortcut()+btn('start:c:'+c,'练题','linkBtn'));nav('home');
+ var c=page.n;header('第 '+c+' 章',false,nbLink('c-'+c)+tutorShortcut()+btn('start:c:'+c,'练题','linkBtn'));nav('home');
  return '<div class="lxTools">'+liveLab.link('chapter'+c)+filmLink('chapter'+c)+'</div>'+ '<div class="box article">'+bank.chapters[c].content+'</div>'+btn('start:c:'+c,'练习本章 '+getIds('c',c).length+' 题 '+ic('arrow'),'primary full')+(c<chTitles.length-1?btn('chapter:'+(c+1),'下一章 · '+chTitles[c+1],'secondary full'):'')
 }
 function extra(){
@@ -225,7 +227,7 @@ function draw(y){
   else closeInline(false)
  }
  if(!persist&&page.name==='home')content.insertAdjacentHTML('afterbegin','<div class="topnote">本机存储暂不可用，本次学习记录无法长期保留。</div>');
- window.scrollTo(0,y||0)
+ window.scrollTo(0,y||0);petPlace()
 }
 document.addEventListener('input',function(e){if(e.target.id==='scratch'){progress.draft[question().id]=e.target.value;save()}else if(e.target.id==='find')refresh();else if(e.target.id==='lookup')glossary()});
 document.addEventListener('change',function(e){if(e.target.id==='vol'||e.target.id==='kind')refresh()});
@@ -234,6 +236,7 @@ document.addEventListener('click',function(e){
  var b=e.target.closest('[data-action]');if(!b||b.disabled)return;
  var a=b.getAttribute('data-action').split(':'),op=a[0],arg=a[1],q;
  if(op==='course'){if(arg!==courseId&&Object.prototype.hasOwnProperty.call(courses,arg)){try{localStorage.setItem('study.subject',arg);location.reload()}catch(e){toast('无法保存科目，请检查本机存储')}}return}
+ if(pickAction(op,arg,b)||petDockAction(op))return;
  if(matBusy&&op!=='matStop')return;
  if(practiceAction(op,arg)||batchAction(op,arg)||petAction(op)||ink.act(a,b)||notebookAction(a,b)||materialsAction(a,b)||liveLab.act(a)||networkAction(a)||osAction(a,b)||sqlAction(a,b)||dirAction(a)||studioAction(a,b)||simAction(a,b)||recAction(a,b)||filmAction(a,b)||labAction(a,b)||studyAction(a,b)||tutorAction(op,arg,b))return;
  if(op==='tab'){root(arg);return}

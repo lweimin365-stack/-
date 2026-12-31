@@ -84,7 +84,7 @@ function paperView(){
  bar.innerHTML='<div class="recFooter">'+btn('recMask',aiIcon(page.mask?'BookOpenText':'PanelTopOpen')+(page.mask?'显示答案':'遮住答案'),'secondary')+btn('recJump',ic('grid')+'题号','subtle')+btn('recTop',aiIcon('ArrowUp')+'顶部','subtle')+'</div>';
  var last='',list=rows.filter(function(id){return mode==='all'||(mode==='again'?progress.recall[id]==='again':progress.recall[id]!=='yes')});
  var t='<div class="recFilters">'+[['all','全部 '+rows.length],['unfinished','未掌握 '+(rows.length-done)],['again','待复习 '+revisit]].map(function(a){return btn('recFilter:'+a[0],a[1],a[0]===mode?'on':'')}).join('')+'</div>';
- if(list.length)t+='<div class="paperAssist">'+petLink()+batchLink(list.length)+'</div>';
+ if(list.length)t+='<div class="paperAssist">'+btn('nbOpen:v-'+v,aiIcon('NotebookTabs')+'整卷笔记','nbPaperBtn')+batchLink(list.length)+'</div>';
  t+='<div class="recCols"><div class="recInkTitle"><b>题目与选项</b>'+ink.allLink()+'</div><div class="sourceSwitch">'+btn('recOriginal',page.original?'显示补充讲解':'只背原答案','recOriginal')+'</div></div>';
  page.visible=list;
  return t+(list.map(function(id){
