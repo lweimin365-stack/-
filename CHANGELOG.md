@@ -4,6 +4,7 @@
 
 | 版本 | 更新内容 | 安装包 | 网页源码 |
 | --- | --- | --- | --- |
+| v1.12 · AI 模拟实验与计网实验卡 | 归档已上线的四科 AI 模拟实验和计算机网络离线实验卡。 | [APK](releases/android/v1.12/Final-Exam-Review-v1.12.apk) | [HTML](releases/android/v1.12/index.html) |
 | v1.11 · 学习笔记与 AI 摘录 | 四科独立保存随手记、章节、题目、考点及复习卡笔记。支持摘录 AI 回答、插入草稿、预览公式、按标签或章节筛选和导出 TXT。 | [APK](releases/android/v1.11/Final-Exam-Review-v1.11.apk) | [HTML](releases/android/v1.11/index.html) |
 | v1.10 · 一键答疑与公式排版 | 练习和背题页可一键逐题解答，保留追问草稿。优化对话、表格与速记，支持离线排版新旧回答中的数学公式。更正操作系统学习通前四题调度表和四科背题本导出。 | [APK](releases/android/v1.10/Final-Exam-Review-v1.10.apk) | [HTML](releases/android/v1.10/index.html) |
 | v1.9 · 四科复习与计科大二下题库 | 新增计算机网络 80 题与实验，操作系统补入计科期末复习·大二下 58 题，支持四科切换、25 份分卷背题 PDF、网络参数实验和 iPhone 四科离线适配。 | [APK](releases/android/v1.9/Final-Exam-Review-v1.9.apk) | [HTML](releases/android/v1.9/index.html) |

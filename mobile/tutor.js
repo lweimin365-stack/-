@@ -293,6 +293,7 @@ function aiRun(op,quick){
 }
 window.tutorDone=function(id,ok,text){
  if(materialsReply(id,ok,text))return;
+ if(liveLab.reply(id,ok,text))return;
  if(filmReply(id,ok,text))return;
  if(!aiState||!aiJob||aiJob.id!==id)return;
  var job=aiJob;clearTimeout(job.timer);aiJob=null;

@@ -122,7 +122,7 @@ function iHome(){
 }
 function iHow(){
  if(iNative){
-  iLayer('iPhone 离线版','<div class="phoneInfo"><strong>四门课 · 709 题</strong><p>题库、实验、课件和背题 PDF 已放进手机。做题记录会自动保存在本机。用完请正常关闭窗口。</p></div><p>AI 需要网络。在首页的 API 设置中填入自己的服务商地址和模型。只有测试或提问时才会调用接口。</p><p>旁白使用系统中文朗读。保存 PDF 后在“文件”中打开，点共享可打印。</p>');return
+  iLayer('iPhone 离线版','<div class="phoneInfo"><strong>四门课 · 709 题</strong><p>题库、实验、课件和背题 PDF 已放进手机。做题记录会自动保存在本机。用完请正常关闭窗口。</p></div><p>AI 需要网络。在首页的 API 设置中填入自己的服务商地址和模型。测试、提问或生成 AI 内容时会调用接口。</p><p>旁白使用系统中文朗读。保存 PDF 后在“文件”中打开，点共享可打印。</p>');return
  }
  var lan='<div class="phoneInfo"><strong>不带电脑也能用</strong><ol><li>在 iPhone 安装 Scriptable，点下方下载。</li><li>到“文件”解压，打开“期末刷题.scriptable”导入，点运行。</li><li>首次选取同目录里的“四科题库.json”，之后直接打开脚本。</li></ol><a class="primary full" download="期末刷题-iPhone离线包.zip" href="./iphone.zip">下载 iPhone 离线包</a></div><p>局域网预览需要电脑在线，关闭后无法重新加载。此页不接收密钥。离线包的记录和 API 设置独立保存。</p>';
  var web='<div class="phoneInfo"><strong>在手机或电脑上使用</strong><ol><li>iPhone 用 Safari 打开本页，点共享。</li><li>选择“添加到主屏幕”，如有“作为网页 App 打开”请开启。</li><li>从主屏幕首次打开时保持联网，等首页显示“离线题库已就绪”。</li></ol><p>安卓手机在浏览器菜单中选择“安装应用”或“添加到主屏幕”。电脑可直接收藏网址。</p></div><p>学习进度保存在当前浏览环境。系统清理网站数据后需要重新下载离线资源。AI 提问需要网络。</p>';

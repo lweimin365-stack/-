@@ -1,0 +1,10 @@
+{
+  "version": "1.12",
+  "versionCode": 13,
+  "package": "cn.studydeck.database",
+  "title": "AI 模拟实验与计网实验卡",
+  "notes": "归档已上线的四科 AI 模拟实验和计算机网络离线实验卡。",
+  "apk": "Final-Exam-Review-v1.12.apk",
+  "sha256": "59db73565778e228b8d33782c7f0f7e872cffdbeb2beabab2a878feb8208301b",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

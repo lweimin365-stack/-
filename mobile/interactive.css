@@ -1,0 +1,103 @@
+.courses{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:525px){.courses button{flex-direction:column;gap:3px;font-size:.82rem;white-space:normal;line-height:1.25;min-height:52px}.courses svg.ico{display:block;width:18px;height:18px}}
+@media(max-width:360px){.courses{grid-template-columns:repeat(2,minmax(0,1fr))}.courses button{min-height:41px;flex-direction:row}}
+html:not(.mcuCourse) .heroArt svg.ico{width:120px;height:120px;stroke-width:.6;transform:rotate(-20deg)}
+/* Interactive experiments use the same lab sheet and course-specific history. */
+.lxEntry,.lxLink,.lxLogo,.lxMeta,.lxMeta>span,.lxIntro>small,.lxExample,.lxEyebrow,.lxProvider,.lxTools{display:flex;align-items:center;gap:8px}
+.lxEntry{width:100%;padding:13px 14px;margin:11px 0;border:1px solid #c8e2d7;border-radius:16px;background:linear-gradient(105deg,#edfaf1,#e1f4ec);gap:12px;color:#0c594b}
+.lxEntry b,.lxEntry small,.lxExample b,.lxExample small{display:block}
+.lxEntry small{font-size:.8rem;margin-top:3px;color:#497267}
+.lxLogo{width:41px;height:41px;border-radius:13px;justify-content:center;background:#086654;color:#fff3ce;flex:none}
+.lxEntry>svg,.lxExample>svg{margin-left:auto;width:17px}
+.lxTools{margin:10px 0 12px}
+.lxTools .filmLink,.lxLink{flex:1;min-width:0;min-height:46px;margin:0;justify-content:center;padding:8px 5px;font-size:.92rem;line-height:1.35}
+.lxLink{color:#096253;background:#dff2e9;font-weight:680;border-radius:11px;width:100%}
+.lxLink .ico,.lxMeta .ico,.lxEyebrow .ico,.lxIntro .ico{width:18px;height:18px}
+.lxTools .filmLink small,.lxTools .filmLink svg:last-child{display:none}
+.lxWrap{width:100%;max-width:580px;margin:0 auto;padding-bottom:18px}
+.lxIntro{background:linear-gradient(119deg,#113f39,#076350);color:white;border-radius:18px;padding:17px}
+.lxIntro h2,.lxTitle{font-size:1.22rem;line-height:1.45}
+.lxIntro>small{color:#ffdc9c;font-weight:620;margin-bottom:9px}
+.lxIntro details{border:0;background:transparent;margin:8px 0 0}
+.lxIntro summary{color:#c4eddc;padding:4px 0 0;font-size:.82rem}
+.lxSource{padding:10px 14px 14px;max-height:300px;overflow:auto;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.lxIntro .lxSource{padding:10px 0 0}
+.lxPick,.lxSub{display:block;font-size:1rem;font-weight:680;margin:16px 0 7px}
+.lxPick select{display:block;margin-top:7px;text-overflow:ellipsis;min-height:46px}
+.lxPick small,.lxSub small{margin-left:8px;font-weight:400}
+.lxMode,.lxChoices,.lxSend,.lxEdges{display:flex;align-items:stretch;gap:7px}
+.lxMode{padding:4px;background:#e3ece6;border-radius:13px;gap:2px}
+.lxMode button{flex:1;text-align:center;font-size:.9rem;font-weight:620;color:#45675c}
+.lxMode .on{background:white;color:#00634e;box-shadow:0 2px 6px #21352912;border-radius:10px}
+.lxHint,.lxProvider,.lxMeta,.lxGoal{color:#536e65;font-size:.83rem;line-height:1.65;margin:7px 0}
+.lxProvider,.lxMeta{justify-content:space-between}
+.lxProvider{margin-bottom:-8px}
+.lxError{margin:8px 0;border-radius:12px;background:#fff0e1;color:#924120;padding:11px 12px;font-size:.9rem}
+#lxFocus{display:block;resize:vertical}
+.lxShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lxExample{padding:12px 13px;border:1px solid #dde8df;border-radius:14px;width:100%;background:white;line-height:1.5}
+.lxExample b{font-size:.92rem}
+.lxExample small{font-size:.79rem;margin-top:5px;color:#47766a}
+.lxMeta{margin:-6px 0 3px;min-height:40px}
+.lxMeta>span{font-size:.8rem;font-weight:580;color:#437066}
+.lxMeta button{min-height:44px}
+.lxGoal{font-size:.94rem;margin:7px 0 14px;line-height:1.62;color:#3e5b51}
+.lxCard,#lxQuiz{border-radius:18px;overflow:hidden;background:white;border:1px solid #dce8df}
+.lxStage{padding:12px 13px 14px;color:#ebfff5;background-color:#103f39;background-image:radial-gradient(#a1dec827 1px,transparent 1px),linear-gradient(150deg,#103e39,#0c5046);background-size:16px 16px,100% 100%}
+.lxDiagram{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+.lxStats{display:flex;align-items:stretch;justify-content:space-between;border-radius:11px;background:#062e2b80;border:1px solid #83d3ba33;padding:9px 2px}
+.lxStats>div{flex:1;text-align:center;padding:0 4px;min-width:0}
+.lxStats>div+div{border-left:1px solid #87bcaa44}
+.lxStats small,.lxStage small{display:block;color:#bbdcd1;font-size:.76rem}
+.lxStats b{color:#fff0c6;display:block;font-size:.93rem;font-variant-numeric:tabular-nums}
+.lxExplain{padding:13px 15px 9px}
+.lxExplain b{display:block;color:#0b5f50;font-size:1.02rem}
+.lxExplain p,#lxQuiz p,.lxFormulas{font-size:.9rem;line-height:1.65;margin:4px 0 0}
+#lxControls{padding:2px 14px 14px;display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+#lxControls button{font-size:.92rem;padding:8px 7px;min-height:44px}
+.lxChoices button,.lxSend label,.lxSend button{flex:1;min-width:0}
+.lxSend label{display:flex;align-items:center;gap:5px;font-size:.85rem}
+.lxSend select{font-size:1rem;min-width:0;flex:1;background:#f1f6f3;border:1px solid #bdd5ca;border-radius:9px;min-height:44px;padding:0 4px}
+.lxEdges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#lxControls .lxEdges button{padding:6px 0;font-size:.8rem;background:#f1f6f4}
+.lxBand,.lxBits{display:flex;align-items:stretch;gap:4px;margin:13px 0 19px}
+.lxBits b,.lxBand b{background:#17423f;border:1px dashed #6ba796;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:64px}
+.lxBits b{flex:1;min-height:42px}
+.lxBand .lxFilled,.lxBits .lxFilled,.lxSegments b{background:#89e6bd;border-color:#82dcbf;color:#0b4536}
+.lxBand .lxFilled small{color:#155244}
+.lxSegments b:nth-child(even){background:#ffd98f;border-color:#ffd98f}
+.lxSegments{gap:2px}
+.lxSegments b{min-height:42px;min-width:3px;border:0}
+.lxTable{min-width:0;table-layout:fixed;font-size:.82rem;font-variant-numeric:tabular-nums}
+.lxTable th,.lxTable td{text-align:center;white-space:nowrap;padding:8px 0}
+.lxTable th:first-child,.lxTable th:nth-child(4){width:13%}
+.lxSlider{display:block}
+.lxSlider>span{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.91rem}
+.lxSlider strong{color:#05624d;font-size:.96rem;font-variant-numeric:tabular-nums}
+.lxSlider input[type=range]{display:block;accent-color:#08705a;width:100%;height:32px;margin:0}
+.lxSlider .lxNumber{width:6.2em;max-width:29vw;min-height:34px;padding:3px 5px;text-align:right;font:inherit;font-variant-numeric:tabular-nums;background:#f3f8f6;border:1px solid #cfdfd9;border-radius:8px}
+.lxSlider strong{flex:none}
+.lxSlider .lxNumber:invalid{color:#a0431a;border-color:#b85930}
+.lxSlider:focus-within{outline:2px solid #aacfbf;outline-offset:3px;border-radius:6px}
+.lxPlotTitle{font-size:.83rem;color:#d3f6df;padding:3px 3px 0}
+.lxFormulas{padding:11px 14px;background:#edf5f0;margin:0;color:#214e41}
+.lxFormulas p+p{margin-top:5px}
+.lxNodes>div{display:grid;grid-template-columns:23px 2fr 3fr;gap:7px;align-items:center;border:1px solid #a6f5d622;padding:8px 10px;margin-top:4px;border-radius:10px;background:#062e2b80;font-size:.87rem}
+.lxNodes .lxNow{border-color:#ffda91;color:#ffe19f;background:#48614980}
+.lxNodes strong{font-weight:560;text-align:right}
+.lxNodes span{opacity:.82}
+.lxCard+.lxMeta{margin:4px 2px 7px}
+#lxQuiz{padding:15px 14px 16px}
+.lxEyebrow{font-size:.83rem;font-weight:680;color:#966022;margin-bottom:7px}
+.lxOption{border:1px solid #dce8df;border-radius:11px;padding:8px 11px;display:flex;width:100%;align-items:center;gap:10px;font-size:.91rem;margin-top:8px}
+.lxOption span{background:#eef5ef;min-width:26px;color:#0b644e;font-weight:700;padding:3px 4px;border-radius:7px;text-align:center}
+.lxOption.ok{background:#e6f6eb;border-color:#20916c}
+.lxOption.bad{background:#fff3e9;border-color:#d18d59}
+#lxQuiz p{margin-top:11px;font-weight:500}
+.lxSignal{stroke-dasharray:7 5;animation:lxFlow .85s linear 3}
+.lxSignal.lxReverse{animation-direction:reverse}
+@keyframes lxFlow{to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){.lxSignal{animation:none}}
+@media(max-width:410px){.lxShelf{grid-template-columns:1fr}.lxExample>span{flex:1}.lxSend label{flex-direction:column;align-items:stretch}.lxSend button{align-self:end}.lxSend select{width:100%}.recActions.lxRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.recActions.lxRow button{font-size:.82rem;padding:0 2px}.lxMeta>span{font-size:.76rem}}
+@media(max-width:359px){.lxTools .ico{display:none}.lxTools button,.lxMode button{font-size:.82rem}.lxStats b{font-size:.82rem}.lxEntry{gap:8px;padding:10px}.lxEntry small{font-size:.75rem}.lxStage{padding:10px 8px}.lxTable{font-size:.75rem}.lxPick small,.lxSub small{display:block;margin:2px 0 0}}
+@media print{.lxLink,.lxEntry{display:none!important}}

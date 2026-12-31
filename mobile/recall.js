@@ -93,7 +93,7 @@ function paperView(){
   var ans=q.ans?(q.k===2?(q.ans==='√'?'正确':'错误'):q.ans):'';
   return (isMCU?'':g)+'<article class="recRow" id="rec-'+id+'"><div class="recLeft"><div class="nbRec"><small>'+(isMCU?q.j:String(num).padStart(2,'0'))+'　'+types[q.k]+'</small>'+nbLink('q-'+q.id)+'</div><p>'+studiedText(q,true)+'</p><div class="recOpts">'+opts+'</div>'+(isMCU&&q.g?'<div class="material">'+bank.groups[q.g]+'</div>':'')+'</div>'+
    '<div class="recRight">'+(show?'<div class="recKey">'+(ans?'<b>'+esc(ans)+'</b>':'')+esc(q.title)+'</div><div class="recWhy">'+recallAnswer(q)+'</div>':btn('recShow:'+id,aiIcon('BookOpenText')+'看答案','recCover'))+'</div>'+
-   '<div class="recActions">'+btn('aiSolve:'+id,aiIcon('Sparkles')+'逐题解答','recSolve')+btn('film:'+id,aiIcon('Video')+'视频')+(!isDB?btn('labOpen:'+id,aiIcon('FlaskConical')+'实验'):'')+btn('recFlag:'+id+':again',aiIcon('Bookmark')+'待复习',state==='again'?'again':'')+btn('recFlag:'+id+':yes',aiIcon('CheckCheck')+'已掌握',state==='yes'?'yes':'')+'</div></article>'
+   '<div class="recActions lxRow">'+btn('lxOpen:'+id,aiIcon('Beaker')+'AI 实验')+btn('aiSolve:'+id,aiIcon('Sparkles')+'逐题解答','recSolve')+btn('film:'+id,aiIcon('Video')+'视频')+(!isDB?btn('labOpen:'+id,aiIcon('FlaskConical')+'实验'):'')+btn('recFlag:'+id+':again',aiIcon('Bookmark')+'待复习',state==='again'?'again':'')+btn('recFlag:'+id+':yes',aiIcon('CheckCheck')+'已掌握',state==='yes'?'yes':'')+'</div></article>'
  }).join('')||'<div class="empty">这组没有题目了。</div>')
 }
 function recDraw(id){

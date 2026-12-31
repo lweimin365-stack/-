@@ -28,6 +28,7 @@ function labStore(store,method,value,id){
  })
 }
 function labCount(){
+ if(liveLab)liveLab.refresh();
  if(el('filmRecent'))filmRecent();
  if(labPage&&labPage.view==='films')filmRecords();
  var count=labRows.filter(function(r){return !r.film}).length;
@@ -46,6 +47,7 @@ function labClosePlayer(){
 }
 function labBack(){
  if(!labPage||filmReturn)return false;
+ if(liveLab.cancel())return true;
  if(filmJob){filmCancel();filmSetup(labPage);filmError('已停止等待，发出的请求仍可能计费。');return true}
  sqlClose(labPage);labClosePlayer();
  labPage=labStack.pop()||null;
@@ -71,11 +73,12 @@ function labStart(qid,key,index,replace){
 function labDraw(){
  var p=labPage,q=B[p.qid],list=p.view==='list';
  var film=p.view==='studio'||p.view==='deck'||p.view==='film'||p.view==='films'||p.film||p.r&&p.r.film;
- var head='<div class="labHead">'+aiTool('labBack','ChevronLeft','返回')+'<h2>'+(p.view==='sql'?'SQL 编辑器':p.view==='os'?(isMCU?'单片机实验':'操作系统实验'):p.view==='sim'?'仿真实验台':film?(p.view==='films'?'动画与课件记录':p.view==='play'?'动画回放':p.view==='deck'?'PPT 课件':'AI 动画与课件'):list?labTitle:p.view==='setup'?'实验准备':'实验回放')+'</h2>'+
+ var head='<div class="labHead">'+aiTool('labBack','ChevronLeft','返回')+'<h2>'+(p.view==='lxSetup'?'AI 模拟实验':p.view==='lxRun'?'模拟实验卡':p.view==='network'?'网络实验台':p.view==='sql'?'SQL 编辑器':p.view==='os'?(isMCU?'单片机实验':'操作系统实验'):p.view==='sim'?'仿真实验台':film?(p.view==='films'?'动画与课件记录':p.view==='play'?'动画回放':p.view==='deck'?'PPT 课件':'AI 动画与课件'):list?labTitle:p.view==='setup'?'实验准备':'实验回放')+'</h2>'+
  (film?(p.view==='films'||p.view==='wait'||filmJob?'':aiTool('filmRecords','History','全部讲解记录')):list||p.view==='sql'?'':btn('labHistory:'+(p.qid||''),aiIcon('History')+(q?'本题记录':'记录'),'labLink'))+'</div>';
  labLayer.innerHTML=head+'<div id="labBody"></div>';
  var body=el('labBody');
- if(p.view==='os')osLabDraw(p);
+ if(p.view==='lxSetup'||p.view==='lxRun')liveLab.draw(p);
+ else if(p.view==='os')osLabDraw(p);
  else if(p.view==='network')networkLabDraw(p);
  else if(p.view==='sql')sqlBody(p);
  else if(p.view==='studio')studioPicker();
@@ -85,6 +88,7 @@ function labDraw(){
  else if(p.view==='films')filmRecords();
  else if(list){
   body.innerHTML='<div class="labTabs">'+btn('labMode:topics',aiIcon('FlaskConical')+'按知识点',p.mode==='topics'?'on':'')+btn('labMode:exam',aiIcon('FileText')+'原卷实战',p.mode==='exam'?'on':'')+btn('labMode:history',aiIcon('History')+'实验记录',p.mode==='history'?'on':'')+'</div>'+
+  (p.mode==='topics'?liveLab.home():'')+
   (q?'<div class="labFilter">'+esc(q.label)+btn('labAll','全部记录'+aiIcon('ChevronRight'),'labLink')+'</div>':'')+
   '<input type="search" class="field" id="labFind" value="'+esc(p.find||'')+'" aria-label="搜索实验" placeholder="查知识点、题目或实验条件"><div id="labList"></div>';
   el('labFind').oninput=function(){p.find=this.value;labList()};labList()
@@ -104,10 +108,10 @@ function labList(){
  var items=history?labRows.filter(function(r){return !r.film}):exam?Q.filter(function(q){return q.k===4||q.k===5}):pointKeys;
  items.forEach(function(item){
   var q=history?B[item.qid]:exam?item:null,k=history?item.k:exam?q.tags[0]:item,point=points[k],l=experiments[exam?q.id:k];
-  if(!point||!l||p.qid&&(!q||p.qid!==q.id))return;
+  if(!point||(!l&&!item.live)||p.qid&&(!q||p.qid!==q.id))return;
   var title=history?item.title:exam?q.stem.split('〔')[0]:l.title;
   var sub=history?labDate(item.time)+' · '+item.label:exam?point.name:point.name+' · '+(l.variants[0].token?'SQL':'情境模拟');
-  var search=[title,sub,point.name,q?q.label+' '+q.stem:'',l.scene,l.variants.map(function(v){return v.label}).join(' ')].join(' ').toLowerCase();
+  var search=[title,sub,point.name,q?q.label+' '+q.stem:'',l&&l.scene,l&&l.variants.map(function(v){return v.label}).join(' ')].join(' ').toLowerCase();
   if(search.indexOf(term)<0)return;
   var group=history?labDate(item.time).slice(0,10):exam?q.v:point.ch;
   if(prev!==group){out+='<h3 class="labGroup">'+(history?group:exam?'试卷'+digits[group]:'第 '+group+' 章　'+chTitles[group])+'</h3>';prev=group}
