@@ -7,5 +7,7 @@ def build_network():
     assert len(bank['points']) == 29
     assert [sum(i in q.get('vols', [q.get('v')]) for q in bank['questions']) for i in range(1, 5)] == [80, 40, 20, 20]
     assert all(q.get('tags') for q in bank['questions'])
+    from source_answers import mark_network
+    mark_network(bank)
     return bank
 

@@ -1,0 +1,21 @@
+.recRow.recExpanded{border:1px solid #88b8aa;border-radius:14px;box-shadow:0 6px 19px #102e2810}
+.recExpanded .recActions{background:#f2f8f5}
+.recExpanded .recSolve{background:#d7eee5;color:#0f5b4f}
+.recSolve{scroll-margin-top:calc(122px + var(--top,0px))}
+#aiLayer.inPaper{--gutter:12px;position:relative;inset:auto;grid-column:1/-1;margin:0;border-top:1px solid #cae2db;min-width:0;width:100%;height:auto;max-width:100%;max-height:max(345px,calc(100vh - 228px));max-height:max(345px,calc(100dvh - 228px - var(--bt,0px) - var(--top,0px)));z-index:1;padding:0;box-shadow:none;background:#f4f8f7;overflow:hidden;font-size:1rem}
+#aiLayer.inPaper .aiTop{min-height:49px;padding:2px 6px 2px 14px;border-bottom:1px solid #e1ebe7;background:#fff}
+#aiLayer.inPaper .inlineTitle{flex:1;color:#165d4e;display:flex;align-items:center;gap:7px;font-size:.95rem;white-space:nowrap}
+#aiLayer.inPaper .inlineTitle svg{width:19px}
+#aiLayer.inPaper .aiTool{min-width:37px;min-height:39px;padding:0 6px}
+#aiLayer.inPaper .aiTop .ico{width:18px;height:18px}
+#aiLayer.inPaper .aiFlow{flex:0 1 auto;max-height:66vh;max-height:66dvh;overflow-y:auto;overscroll-behavior:auto;padding:8px var(--gutter) 13px;scrollbar-width:thin}
+#aiLayer.inPaper .aiComposer{padding:6px var(--gutter) 12px}
+#aiLayer.inPaper .aiTop h2{font-size:1rem}
+#aiLayer.inPaper .aiReply{padding:12px 13px}
+#aiLayer.inPaper .aiContext{margin:1px 0 5px}
+#aiLayer.inPaper .aiFine{margin-top:8px}
+#aiLayer.inPaper .aiSamples{margin:9px 0}
+#aiLayer.inPaper .turnNav{padding:3px 7px}
+#aiLayer.inPaper .aiMine{max-width:94%;font-size:.9rem}
+#aiLayer.inPaper .aiInput{margin:0}
+@media(max-width:370px){#aiLayer.inPaper{--gutter:7px}#aiLayer.inPaper .inlineTitle{font-size:.84rem;gap:3px}#aiLayer.inPaper .aiTop .aiTool{min-width:32px;padding:0 4px}}

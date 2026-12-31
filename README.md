@@ -6,9 +6,9 @@
 
 ## 下载和版本记录
 
-- [下载安卓 1.11 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.11/Final-Exam-Review-v1.11.apk)（安卓 7.0 及以上）
-- [查看 1.0 至 1.11 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
-- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.11 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.11/mobile)
+- [下载安卓 1.13 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.13/Final-Exam-Review-v1.13.apk)（安卓 7.0 及以上）
+- [查看 1.0 至 1.13 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
+- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.13 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.13/mobile)
 
 本项目在独立的 `final-exam-review` 分支中。下载本分支源码可用 [项目 ZIP](https://github.com/lweimin365-stack/-/archive/refs/heads/final-exam-review.zip)。如需保留版本历史，请使用下面的命令。
 
@@ -33,7 +33,14 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 
 四门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
 
-## AI 模拟实验（本机 1.12）
+## 背原题、批注与追问
+
+- 四科 709 道题按五份原始资料核对。简答题、计算题和程序题保留题库原答案，解题提示和其他写法另列。题库里的疑点保留原文，复习时可对照讲解和老师的要求。背题时点「只背原答案」可临时隐藏补充讲解。
+- 在背题本点某一道题的「逐题解答」，这道题会直接向下展开，自动提交题目和参考答案。可在下方继续追问，点「收起问答」后能继续背题。点「继续问答」可查看已有对话。
+- 在背题本或刷题页点「手写」，就能在题目和答案上圈画。支持荧光笔、橡皮、撤销、重做和手写草稿。点「滑动」可翻页，点「指笔」切换到「仅笔」后可用笔写字、手指滚动。
+- 同一道题在两个页面共用批注。批注保存在当前设备的应用或浏览器中，按科目区分，网页版也按账号区分。手写内容不会发给 AI，也不会写入预制的 PDF。改变字号或屏幕宽度后，文字换行可能使标记位置略有偏移。
+
+## AI 模拟实验
 
 四科均可使用首页、章节、原题、背题本或导入复习卡的「AI 模拟实验」。在原题里打开时已经选好题目，不用复制题干。保留「自动选择」并点「生成实验」，也可指定「流程推演」或「调节参数」。初次使用可沿用「AI 答疑」的接口设置。
 
@@ -81,6 +88,14 @@ python -X utf8 mobile/merge-print.py
 python -X utf8 mobile/iphone_build.py
 python -m pip install --target mobile/build/iphone-deps segno==1.6.6
 python -X utf8 mobile/iphone-dist.py
+```
+
+如需核对原始资料，先安装校验工具。下列文件名是示例，请依次传入数据库、计算机网络、操作系统原题、操作系统大二下补充题和单片机原件。默认只校验，在第一条校验命令末尾加 `--refresh` 可重新提取原答案，随后需重新生成网页和打印材料。最后一条命令可独立核对生成的题库和 PDF。
+
+```powershell
+python -m pip install python-docx pdfplumber pypdfium2
+python -X utf8 mobile/check_sources.py 数据库.pdf 计算机网络.pdf 操作系统52题.docx 操作系统58题.docx 单片机.docx
+python -X utf8 mobile/verify_answers.py
 ```
 
 网页和 25 份打印材料生成在 `mobile/assets/`。iPhone 输出在 `output/iPhone/`。HTTPS 网站包和 Scriptable 离线包是两种独立的方式。局域网预览可使用生成的启动脚本，普通 HTTP 页面不接收 API 密钥。

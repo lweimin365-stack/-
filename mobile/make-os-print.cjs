@@ -34,27 +34,25 @@ const digits='〇一二三四五六七八九十';
        if(pres[0].textContent.split('\n').length>28 || pres.length>1){
          const extra=$('div','wide program');
          for(const pre of pres){
-           pre.textContent=pre.textContent.replace(/ +\/\*/g,' /*');
            extra.append(pre.previousElementSibling,pre)
          }
          block.append(extra)
        }
      }
+     if(q.id==='os3q1'){
+       const code=block.querySelector('.sourceAnswer pre'),wide=$('div','wide');
+       wide.append(code.previousElementSibling,code);block.append(wide)
+     }
+     if(q.id==='mcu166')block.classList.add('longProgram');
      const results=block.querySelector('.osResults');
      if(results){results.classList.add('wide');block.append(results)}
      if(block.querySelector('.osCharts')){
        block.classList.add('jobs');
        const why=block.querySelector('.why'),wide=$('div','wide'),charts=why.querySelector('.osCharts');
-       let next=why.querySelector('h4');
+       let next=why.querySelector('.jobData');
        while(next){const tmp=next.nextElementSibling;wide.append(next);next=tmp}
-       const rows=[...wide.querySelector('table').rows].slice(1).map(tr=>[...tr.cells].map(c=>c.textContent));
-       const minutes=s=>s.includes(':')?(+s.split(':')[0]-10)*60+(+s.split(':')[1]):+s;
-       const fmt=m=>q.j===1?Math.floor(m/60+10)+':'+pad(m%60):m;
-       charts.innerHTML=['FCFS','SJF',q.j===1?'HRRN':'优先级'].map((alg,n)=>{
-        let jobs=rows.map(r=>({name:r[0],end:minutes(r[q.j+2+2*n]),len:+r[2]})).sort((a,b)=>a.end-b.end);
-        return '<div class="times"><b>'+alg+'</b><div class="pieces">'+jobs.map(j=>'<span style="flex:'+j.len+'">'+j.name+'<small>'+fmt(j.end-j.len)+'–'+fmt(j.end)+'</small></span>').join('')+'</div></div>'
-       }).join('');
-       wide.insertBefore($('h4','','按表中到达时间重绘 · 条内为开始和完成时刻'),charts);
+       wide.insertBefore($('h4','','原讲义甘特图'),charts);
+       charts.classList.add('originalCharts');
        block.append(wide)
      }
      const lead=block.querySelector('.lead');
@@ -106,6 +104,6 @@ const digits='〇一二三四五六七八九十';
   fs.mkdirSync('../output/pdf',{recursive:true});
   if(mcu)fs.copyFileSync('assets/print/v21.pdf','../output/pdf/单片机原理与应用-174题背题本.pdf');
   else if(net)fs.copyFileSync('assets/print/v22.pdf','../output/pdf/计算机网络-80题背题本.pdf');
-  else fs.copyFileSync('assets/print/v15.pdf','../output/pdf/操作系统-计科期末复习大二下-58题背题本.pdf')
+  else {fs.copyFileSync('assets/print/v14.pdf','../output/pdf/操作系统-52题背题本.pdf');fs.copyFileSync('assets/print/v15.pdf','../output/pdf/操作系统-计科期末复习大二下-58题背题本.pdf')}
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

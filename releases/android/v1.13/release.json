@@ -1,0 +1,10 @@
+{
+  "version": "1.13",
+  "versionCode": 14,
+  "package": "cn.studydeck.database",
+  "title": "原题库答案、手写批注和题下追问",
+  "notes": "逐科核对 709 题与 25 份打印文件。原答案和补充讲解分开显示，背题、刷题支持手写，逐题解答在本题下直接展开。",
+  "apk": "Final-Exam-Review-v1.13.apk",
+  "sha256": "01a603ee9a1f7512d363b946b9302bde24fe892eff852b1d7d40ffc2262fa93f",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

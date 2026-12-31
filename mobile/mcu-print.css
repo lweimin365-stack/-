@@ -8,3 +8,5 @@
 .why .note{font-size:13px}
 .why .result{color:#26574c}
 .pair .target{gap:9px}
+
+.longProgram .wide.program pre{line-height:1.23;font-size:11.75px;tab-size:2}

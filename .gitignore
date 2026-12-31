@@ -8,6 +8,7 @@
 !/mobile/inputs/os-course.json
 !/mobile/inputs/mcu-course.json
 !/mobile/inputs/network-course.json
+!/mobile/inputs/originals.json
 !/mobile/inputs/os-supplement.json
 **/__pycache__/
 *.py[cod]

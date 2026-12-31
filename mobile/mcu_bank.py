@@ -118,6 +118,8 @@ cnt 为 3 时，1 左移 3 位得 8，减 1 是 7。取低八位反码 F8H，正
 def paragraph(text,cls=''):
     return f'<p class="{cls}">'+escape(text)+'</p>'
 
+from source_answers import display,paragraph as source_para
+
 def build_mcu():
     data=json.loads(Path('inputs/mcu-course.json').read_text('utf8'))
     assert [r['n'] for r in data]==list(range(1,175)) and len(GUIDES)==54
@@ -171,22 +173,25 @@ def build_mcu():
             ans=a[0]; lead=ans+'　'+r['options']['ABCD'.index(ans)]
             reason=re.sub(r'^(?:。依据：|（)','',a[1:]).removesuffix('）') if a[1:].startswith('（') else a[1:].removeprefix('。依据：')
             guide=reason.rstrip('。')+'。'
-            body=paragraph(lead,'lead')+paragraph(guide,'osGuide')+paragraph(pt['body'])+paragraph('举例　'+pt['example'],'result')
+            original=source_para(a)
+            lead=a
+            body=paragraph(pt['body'])+paragraph('举例　'+pt['example'],'result')
         else:
-            guide=GUIDES[n-121]; lead=a if k<4 else (a or pt['tip'])
-            body=paragraph(guide,'osGuide')
-            if a:
-                body+='<h4>题库参考答案</h4>'+''.join(paragraph(t) for t in re.split(r'(?=（[1-9]）)|\n',a) if t)
+            guide=GUIDES[n-121]
+            lead=a
+            original=source_para(a) if a else ''
             if k==3 and code:
                 groups[uid]='<h3>第 '+str(n)+' 题 · C51 程序</h3><pre>'+escape(code)+'</pre>'
             if k==4:
                 assert code
-                body+='<h4>原题参考程序</h4><pre>'+escape(code)+'</pre>'
-            body+=paragraph(pt['tip'],'result')
+                original+='<h4>原题参考程序</h4><pre>'+escape(code)+'</pre>'
+                lead=(a+'\n' if a else '')+code
+            body=paragraph(guide,'osGuide')+paragraph(pt['tip'],'result')
         if warn:
             body=paragraph('核对提醒　'+warn,'note')+body
         if n in FIX:
             body+='<h4>补充写法</h4><pre>'+escape(FIX[n])+'</pre>'
+        body=display(original,body,'原题 '+str(n))
         questions.append(dict(id=uid,k=k,j=n,c=pt['ch'],v=v,vols=[v,6],label=f'{kinds[k]}　{n:03d}',title=pt['name'],source=f'2026–2027 第一学期 · 原题 {n}',stem=r['stem'],choices=r['options'],ans=ans,g=uid if uid in groups else '',tags=tags[n],guide=guide,warn=bool(warn),ex=body,answerText=lead,correction=warn))
     assert len(groups)==11 and all(len(q['choices'])==4 and q['ans'] in 'ABCD' for q in questions[:120])
     return dict(titles=titles,types=kinds,volumes=volumes,points=points,aliases=aliases,questions=questions,groups=groups,chapters=chapters,extras=extras)

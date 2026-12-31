@@ -72,7 +72,8 @@ meta='<meta name="theme-color" content="#f4f6f3"><meta name="apple-mobile-web-ap
 doc=doc.replace('<title>期末刷题',meta+links+'<title>期末刷题')
 for s in re.findall(r'<script>(.*?)</script>',doc,re.S):assert "'sha256-"+digest(s)+"'" in doc[:1600]
 assert 'window.studyNext' in doc and 'iStorage.getItem' in doc and 'window.StudyTutor=' in doc
-put(site/'index.html',doc)
+from study_account import integrate as integrate_account
+put(site/'index.html',integrate_account(doc))
 icon=Image.new('RGB',(1024,1024),'#0c5449')
 draw=ImageDraw.Draw(icon)
 for y in range(1024): draw.line([(0,y),(1024,y)],fill=(11,65+y*42//1024,63+y*26//1024))

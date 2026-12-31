@@ -1,0 +1,22 @@
+.sourceAnswer,.studyNotes{min-width:0;overflow-wrap:anywhere}
+.sourceAnswer{margin:14px 0 0;padding:14px 15px;border-radius:14px;background:#eef7f3;border:1px solid #cfe5db;color:#163e36}
+.sourceHeading,.studyHeading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;line-height:1.5;font-size:14px;color:#176354}
+.sourceHeading small{margin-left:auto;color:#456860;font-size:12px;font-weight:500}
+.studyHeading{font-weight:700;margin-bottom:9px;color:#355576}
+.studyHeading:after{content:"";flex:1;border-top:1px solid #dae4eb}
+.studyNotes{margin-top:18px}
+.sourceAnswer .verbatim{white-space:pre-line;line-height:1.85;color:inherit;margin:9px 0 0}
+.sourceAnswer .sourceAlgebra{font:19px/1.8 Georgia,"Times New Roman",serif}
+.sourceAlgebra sub{font-size:.72em}
+.sourceAnswer .tablewrap{max-width:100%;overflow-x:auto;margin-top:10px}
+.sourceAnswer pre,.recWhy .sourceAnswer pre{overflow:auto;white-space:pre;max-width:100%;tab-size:2}
+.sourceFigure{margin:11px 0 0;max-width:100%;overflow:auto}
+.sourceFigure img{display:block;width:100%;height:auto;background:#fff}
+.sourceFigure figcaption{text-align:center;font-size:12px;color:#46675f;margin-top:6px}
+.recWhy .sourceAnswer{margin-top:8px;padding:11px 12px}
+@media(max-width:380px){.sourceAnswer,.recWhy .sourceAnswer{padding:10px}.sourceHeading{font-size:13px}.sourceHeading small{font-size:11px}}
+
+.sourceSwitch{display:flex;align-items:center;justify-content:flex-end;border-left:1px solid #ffffff47;padding:4px 9px}
+.recCols .recOriginal{font-size:.81rem;font-weight:650;min-height:34px;padding:4px 12px;color:#164e46;background:#f2fbf8;border-radius:9px}
+.recOriginal:before{content:"";display:inline-block;width:7px;height:7px;border:1.5px solid #267769;border-radius:50%;margin-right:7px}
+.onlyOriginal .studyNotes{display:none}

@@ -38,12 +38,15 @@ assert {key for keys in links.values() for key in keys}==set(bank['points'])
 for q in bank['questions']:
     q['tags']=links[q['id']]
     assert q['tags'] and len(q['tags'])==len(set(q['tags']))
-data=json.dumps(bank,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 from experiments import build_labs
 labs,sql=build_labs(bank)
+# SQLite demonstrations use the runnable examples, not the paper's SQL dialect.
+from source_answers import mark_db
+mark_db(bank)
+data=json.dumps(bank,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 Path('assets').mkdir(exist_ok=True)
 Path('assets/lab-sql.json').write_text(json.dumps(sql,ensure_ascii=False),encoding='utf8')
-logic=txt('ui.js').replace('/*TUTOR*/','\n'.join(txt(f) for f in ['math-chat.js','tutor.js','study.js','lab.js','recall.js','film.js','studio.js','sim.js','director.js','screening.js','showcase.js','sound.js','editor.js','os-lab.js','mcu-lab.js','network-lab.js','network-models.js','network-cards.js','interactive-model.js','interactive.js','materials-read.js','materials.js','notebook.js'])).replace('/*ICONS*/',txt('lucide.json')).replace('/*LABS*/',json.dumps(labs,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+logic=txt('ui.js').replace('/*TUTOR*/','\n'.join(txt(f) for f in ['math-chat.js','tutor.js','study.js','lab.js','recall.js','film.js','studio.js','sim.js','director.js','screening.js','showcase.js','sound.js','editor.js','os-lab.js','mcu-lab.js','network-lab.js','network-models.js','network-cards.js','interactive-model.js','interactive.js','materials-read.js','materials.js','notebook.js','handwriting.js'])).replace('/*ICONS*/',txt('lucide.json')).replace('/*LABS*/',json.dumps(labs,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 from os_bank import build_os
 os_data=json.dumps(build_os(),ensure_ascii=False,separators=(',',':'))
 Path('build').mkdir(exist_ok=True)
@@ -63,7 +66,7 @@ logic=logic.replace('/*VOICE_CLIPS*/',json.dumps(clips))
 engine={'wasm':base64.b64encode(Path('sql-wasm.wasm').read_bytes()).decode(),'worker':base64.b64encode((txt('sql-wasm.js')+'\n'+txt('sql-worker.js')).encode()).decode()}
 logic=logic.replace('/*SQL_ASSETS*/',json.dumps(engine)).replace('/*SQL_EXAMPLES*/',json.dumps(sql,ensure_ascii=False).replace('</','<\\/'))
 notices='\n'.join(txt(f) for f in ['pptxgen-LICENSE.txt','jszip-LICENSE.txt','sql-LICENSE.txt','vendor/pdfjs-LICENSE.txt','vendor/cfb-LICENSE.txt','vendor/katex/LICENSE'])
-doc=txt('ui.html').replace('</body>','<!--'+notices.replace('--','—')+'-->\n</body>').replace('/*STYLE*/','\n'.join(txt(f) for f in ['ui.css','tutor.css','study.css','lab.css','recall.css','film.css','studio.css','director.css','editor.css','os.css','mcu.css','materials.css','chat.css','notebook.css','interactive.css'])).replace('/*DATA*/',data).replace('/*LOGIC*/',logic)
+doc=txt('ui.html').replace('</body>','<!--'+notices.replace('--','—')+'-->\n</body>').replace('/*STYLE*/','\n'.join(txt(f) for f in ['ui.css','tutor.css','study.css','lab.css','recall.css','film.css','studio.css','director.css','editor.css','os.css','mcu.css','materials.css','chat.css','notebook.css','source_answers.css','handwriting.css','inline-tutor.css','interactive.css'])).replace('/*DATA*/',data).replace('/*LOGIC*/',logic)
 # Bundle KaTeX and only the WOFF2 font sources for offline WebView and Safari.
 def font_source(match):
     data=base64.b64encode(Path('vendor/katex',match[1]).read_bytes()).decode()

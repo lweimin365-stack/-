@@ -31,13 +31,20 @@ const digits='〇一二三四五六七八九十';
      const opt=q.choices.map((s,j)=>'<span><b>'+('ABCD'[j])+'</b>'+esc(s)+'</span>').join('');
      let mark=q.ans?'<strong class="answer">'+(q.k===2?(q.ans==='√'?'正确':'错误'):q.ans)+'</strong>':'';
      let block=$('article','pair','<div class="left"><div class="kind"><b>'+pad(i+1)+'</b>'+kinds[q.k]+'　'+q.label.split('　')[1]+'</div><div class="stem">'+esc(q.stem)+'</div>'+(q.k===1?'<div class="choices">'+opt+'</div>':'')+'</div><div class="right"><div class="target">'+mark+esc(q.title)+'</div><div class="why">'+q.ex+'</div></div>');
+     const originalFigure=block.querySelector('.sourceFigure');
+     if(originalFigure){
+       block.querySelector('.graph')?.remove();
+       block.querySelector('.caption')?.remove();
+       originalFigure.classList.add('wide');
+       block.append(originalFigure);
+     }
      const lead=block.querySelector('.lead');
      if(lead&&q.ans&&lead.firstChild.nodeType===3)lead.firstChild.nodeValue=lead.firstChild.nodeValue.replace(/^[ABCD√×][　\s]+/,'');
      let graph=block.querySelector('.graph');
      if(graph){block.append(graph);let caption=block.querySelector('.caption');if(caption)block.append(caption)}
      units.push(block)
     }
-    holder.append(...units);await document.fonts.ready;
+    holder.append(...units);await document.fonts.ready;await Promise.all([...holder.querySelectorAll('img')].map(im=>im.decode()));
     const heights=units.map(n=>n.getBoundingClientRect().height);
     const n=units.length,limit=953;
     // Minimize uneven page endings. Keep the first question with its common material.

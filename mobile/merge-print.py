@@ -15,7 +15,7 @@ with zipfile.ZipFile(dest/'数据库原理-背题本分卷.zip','w',compression=
     for v in range(1,11):
         file=Path('assets/print')/f'v{v}.pdf'
         reader=PdfReader(file)
-        assert len(reader.pages) in (9,10)
+        assert len(reader.pages) >= 9
         pages=[norm(p.extract_text(extraction_mode='plain')) for p in reader.pages]
         for i,p in enumerate(pages):
             assert f'{i+1:02}/{len(pages):02}' in p and '参考答案与详解' in p,(v,i,p[:60],p[-50:])

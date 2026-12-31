@@ -4,6 +4,7 @@
 
 | 版本 | 更新内容 | 安装包 | 网页源码 |
 | --- | --- | --- | --- |
+| v1.13 · 原题库答案、手写批注和题下追问 | 逐科核对 709 题与 25 份打印文件。原答案和补充讲解分开显示，背题、刷题支持手写，逐题解答在本题下直接展开。 | [APK](releases/android/v1.13/Final-Exam-Review-v1.13.apk) | [HTML](releases/android/v1.13/index.html) |
 | v1.12 · AI 模拟实验与计网实验卡 | 归档已上线的四科 AI 模拟实验和计算机网络离线实验卡。 | [APK](releases/android/v1.12/Final-Exam-Review-v1.12.apk) | [HTML](releases/android/v1.12/index.html) |
 | v1.11 · 学习笔记与 AI 摘录 | 四科独立保存随手记、章节、题目、考点及复习卡笔记。支持摘录 AI 回答、插入草稿、预览公式、按标签或章节筛选和导出 TXT。 | [APK](releases/android/v1.11/Final-Exam-Review-v1.11.apk) | [HTML](releases/android/v1.11/index.html) |
 | v1.10 · 一键答疑与公式排版 | 练习和背题页可一键逐题解答，保留追问草稿。优化对话、表格与速记，支持离线排版新旧回答中的数学公式。更正操作系统学习通前四题调度表和四科背题本导出。 | [APK](releases/android/v1.10/Final-Exam-Review-v1.10.apk) | [HTML](releases/android/v1.10/index.html) |

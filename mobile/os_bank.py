@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape as e
 import json,re
+from source_answers import display,paragraph
 
 def build_os():
     content=json.loads(Path('inputs/os-course.json').read_text(encoding='utf8'))
@@ -33,8 +34,8 @@ def build_os():
         35:'讲义按应用主动请求内核服务的含义判对。若按题干字面把中断、异常也算在内，“唯一途径”不成立。',
         36:'题库按主动申请内核服务判对。若把所有服务理解为含用户空间完成的功能，则“所有”过于绝对。',
         38:'讲义以绝对路径为前提判对。相对路径可以从当前目录出发，题干少了这个限定，注意与单选第 31 题对照。',
-        44:'原图把加工写在 P3，文字解答把加工放在 P2。八个空只管 B1、B2。若 P2、P3 是独立进程，还要像下方代码一样增加交接同步。',
-        45:'原例列出 full 并执行 V(full)，但没有相应的 P(full)。用 odd 和 even 分别计数即可，下面的可核对版本已去掉冗余 full。',
+        44:'原图把加工写在 P3，文字解答把加工放在 P2。八个空只管 B1、B2。若 P2、P3 是独立进程，还要像原稿代码一样增加交接同步。',
+        45:'原例列出 full 并执行 V(full)，但没有相应的 P(full)。用 odd 和 even 分别计数即可，这里保留原稿的 full 写法。',
         47:'原题干说全部在 0 到达，原表和答案却用了 0、1、2、3、4。原图的副标题也与图中顺序不一致。以表中数据为准，另列同时到达的解法。表内周转汇总按执行顺序读。',
         49:'原文扫描序列 2、1、0、3 表示表中页的编号。找出被淘汰页之后，仍需读对应的物理块号。',
         51:'题目没有给出最外磁道。讲义按最后一个请求处折返来算，即 LOOK。严格 SCAN 还需知道磁盘边界。',
@@ -51,7 +52,7 @@ def build_os():
         title=a[start-1].split('．',1)[1] if k>=3 else pt['name']
         qid=f'os{k}q{j}'
         label=kinds[k]+f'　{j:02}'
-        choices=[];ans='';material='';extras='';code='';solution=''
+        choices=[];ans='';material='';extras='';code='';solution='';additional=''
         if k==1:
             choices=[a[start+n][2:] for n in range(2,6)]
             ans=a[start+6][4:]
@@ -67,15 +68,13 @@ def build_os():
             solution=a[start+2][4:]
             if j==1:
                 material='<h3>输入与计算的填空位置</h3><pre>输入进程　读入 → ① → 写缓冲区 → ②\n计算进程　③ → 取记录 → ④ → 计算</pre>'
-                code='semaphore empty = 1, full = 0;\nInput() {\n  while (1) {\n    读入记录; P(empty);\n    写入缓冲区; V(full);\n  }\n}\nCalculate() {\n  while (1) {\n    P(full); 取出记录;\n    V(empty); 计算记录;\n  }\n}'
+                code='\n'.join(a[303:314])
             elif j==2:
                 material='<h3>原图的八个空</h3>'+para('P1 写 B1，P2 取 B1，P3 加工后写 B2，P4 取 B2。每次在存取前后各填一个操作。')+pic(1,'①② 写入 B1，③④ 从 B1 取出')+pic(2,'⑤⑥ 写入 B2，⑦⑧ 从 B2 取出')
-                code='\n'.join(a[322:332])
+                code='\n'.join(a[319:332])
             else:
-                lead='empty=N、mutex=1、odd=0、even=0。按奇偶通知对应消费者，取走后释放一个空位。'
-                code='\n'.join(a[337:353]).replace('full = 0, ','').replace('V(mutex); V(full);','V(mutex);')
-                extras=para('每个进程循环执行对应的一轮。只有取走了数据才释放空位。')+para('原讲义另写了 full = 0 和 V(full)，但消费者并未等待 full。')
-            extras='<pre>'+e(code)+'</pre>'+extras
+                code='\n'.join(a[337:353])
+            extras='<h4>原稿伪代码</h4><pre>'+e(code)+'</pre>'
         else:
             if j<=2:
                 t=tables[j-1];cols=j+2
@@ -83,9 +82,9 @@ def build_os():
                 if j==2:material+=para('题干和表格的到达时刻不同，练习时可以分别按两种条件推演。','note')
                 lead=a[start+2][4:]
                 headings=['FCFS','SJF','HRRN' if j==1 else '非抢占优先级']
-                extras='<h4>按原表核对完成与周转</h4>'+grid(t)
+                extras='<h4 class="jobData">按原表核对完成与周转</h4>'+grid(t)
                 if j==2:
-                    extras+='<h4>若全部在 0 时刻到达</h4>'+grid([['规则','执行顺序','平均周转'],['FCFS','1、2、3、4、5','15'],['SJF','4、3、2、5、1','8.4'],['优先级','2、5、1、3、4','14']])+para('同时到达时，周转就等于完成时刻。SJF 依次完成于 1、3、6、11、21，平均 42 ÷ 5 = 8.4。优先级相同按原顺序。')
+                    additional+='<h4>若全部在 0 时刻到达</h4>'+grid([['规则','执行顺序','平均周转'],['FCFS','1、2、3、4、5','15'],['SJF','4、3、2、5、1','8.4'],['优先级','2、5、1、3、4','14']])+para('同时到达时，周转就等于完成时刻。SJF 依次完成于 1、3、6、11、21，平均 42 ÷ 5 = 8.4。优先级相同按原顺序。')
                 extras+='<div class="osCharts">'+''.join(pic(3+(j-1)*3+i,'原图 · '+h+' 调度') for i,h in enumerate(headings))+'</div>'
             else:
                 if j<=5:
@@ -94,12 +93,17 @@ def build_os():
                 n=376 if j==3 else start+2
                 lead=a[n+1][4:];solution=a[n][4:]
         if material:bank['groups'][qid]=material
-        if idx==9:solution='前一块的处理和后一块的输入并行，故总时间为 80 + 40 + max(30, 80) + 40 + 30 = 270 微秒。'
         warn=notes_warn.get(idx,'')
-        body=para(lead,'lead')+(para(warn,'note') if warn else '')+para(entry['guide'],'osGuide')
-        if solution:body+='<h4>讲义解析</h4>'+para(solution)
-        body+=extras+para(pt['tip'],'result')
-        q=dict(id=qid,k=k,j=j,v=vols[0],vols=vols,source='、'.join(refs),label=label,stem=stem,title=title,g=qid if material else '',ans=ans,choices=choices,c=pt['ch'],tags=entry['tags'],guide=entry['guide'],warn=bool(warn),ex=body,answerText=lead)
+        original=paragraph(lead)
+        if solution:
+            original+='<h4>原讲义解析</h4>'+paragraph(solution)
+        commentary=(para(warn,'note') if warn else '')+para(entry['guide'],'osGuide')+additional+para(pt['tip'],'result')
+        body=display(original+extras,commentary)
+        answer_text=ans if k==1 else lead
+        if code:answer_text+='\n'+code
+        if k==4 and j<=2:
+            answer_text+='\n'+'\n'.join(' | '.join(row) for row in tables[j-1])
+        q=dict(id=qid,k=k,j=j,v=vols[0],vols=vols,source='、'.join(refs),label=label,stem=stem,title=title,g=qid if material else '',ans=ans,choices=choices,c=pt['ch'],tags=entry['tags'],guide=entry['guide'],warn=bool(warn),ex=body,answerText=answer_text)
         bank['questions'].append(q)
     extras=bank['extras']
     supplement=json.loads(Path('inputs/os-supplement.json').read_text(encoding='utf8'))
@@ -131,22 +135,25 @@ def build_os():
         if item.get('sourceOriginalQuestion'):
             source+=f"｜原资料题号 {item['sourceOriginalQuestion']}"
         guide=pt['tip']
-        body=para('参考答案','lead')+para(answer)
-        body+='<h4>做题思路</h4>'+para(item['explanation'])
+        body=paragraph(answer)
+        answer_text=answer
         if item.get('answerTable'):
             table=item['answerTable']
             assert all(len(row)==len(table[0]) for row in table)
             body+='<div class="osResults"><h4>原资料结果表</h4>'
-            if item['number']<=2:
-                body+=para('完、周、带依次表示完成时间、周转时间、带权周转时间。')
             body+=grid(table,'osSchedule')+'</div>'
-        if item.get('pitfall'):body+=para('容易漏掉　'+item['pitfall'],'note')
-        body+=para('对应知识点　'+pt['name'],'result')+para('通俗记法　'+pt['body'])
+            answer_text+='\n'+'\n'.join(' | '.join(row) for row in table)
+        body+='<h4>原资料详解</h4>'+paragraph(item['explanation'])
+        commentary=para('容易漏掉　'+item['pitfall'],'note') if item.get('pitfall') else ''
+        if item.get('answerTable') and item['number']<=2:
+            commentary+=para('完、周、带依次表示完成时间、周转时间、带权周转时间。')
+        commentary+=para('对应知识点　'+pt['name'],'result')+para('通俗记法　'+pt['body'])
+        body=display(body,commentary,sourceName+' '+str(item['number']))
         q=dict(id=item['id'],k=k,j=item['number'],v=5,vols=[5],source=source,
             label=f"{sourceName}　{item['number']:02}　{item['sourceType'] or '综合题'}",
             stem=stem,title=item['concept'] or pt['name'],g='',ans=ans,choices=choices,
             c=pt['ch'],tags=[tag],guide=guide,warn=bool(item.get('pitfall')),
-            ex=body,answerText=answer)
+            ex=body,answerText=answer_text)
         bank['questions'].append(q)
     outline='<h2>计科期末复习·大二下提纲</h2><p>这份补充提纲按原资料的八章结构整理。原有 52 题与本资料的 58 题分卷保留，便于按老师的课件和学习通题号复习。</p>'
     for ch in supplement['chapters']:
