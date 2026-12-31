@@ -6,10 +6,11 @@ button{appearance:none;-webkit-appearance:none}
 input:not([type=range]),textarea,select{font-size:max(16px,1rem)!important;min-width:0;max-width:100%}
 input[type=search],input[type=text],input[type=password],textarea{-webkit-appearance:none}
 #sqlInput,#osCode{font-family:ui-monospace,Menlo,monospace}
+#nbLayer .nbTitle{font-size:1.23rem!important}
 #top{padding-top:calc(6px + var(--top));height:calc(60px + var(--top))}
 #bottom{padding-bottom:calc(9px + var(--bt));left:var(--xl);right:var(--xr);width:auto}
 #toast{bottom:calc(90px + var(--bt));white-space:normal;width:max-content;z-index:85}
-#aiLayer,#labLayer,#studySheet,#panel,.appleBackdrop{left:var(--xl);right:var(--xr);top:var(--vtop);height:var(--vheight);bottom:auto;padding-top:var(--top);padding-bottom:var(--bt)}
+#aiLayer,#labLayer,#studySheet,#panel,#nbLayer,.appleBackdrop{left:var(--xl);right:var(--xr);top:var(--vtop);height:var(--vheight);bottom:auto;padding-top:var(--top);padding-bottom:var(--bt)}
 #studySheet>section,#panel>div{max-height:94%}
 #aiLayer .aiFlow,#labBody,.sheetScroll,.tablewrap,.recWhy,.labTable{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #aiLayer .aiFlow,#labBody,.sheetScroll{min-height:0}

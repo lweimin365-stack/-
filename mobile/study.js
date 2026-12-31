@@ -139,7 +139,7 @@ function pointPanel(k){
  var items=other.map(function(id){var q=B[id];return btn('pointQ:'+k+':'+id,'<small>'+esc(q.label)+'</small><span>'+esc(q.stem)+'</span>','pointQ')}).join('');
  var layer=document.createElement('div');layer.id='studySheet';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');
  layer.innerHTML='<section><div class="sheetHead"><span>'+aiIcon('BookOpenText')+'第 '+p.ch+' 章 · '+chTitles[p.ch]+'</span>'+aiTool('dismissPoint','X','关闭知识点')+'</div>'+
- '<div class="sheetScroll"><h2>'+esc(p.name)+'</h2><p>'+esc(p.body)+'</p><h3>'+aiIcon('Lightbulb')+'举个例子</h3><p>'+esc(p.example)+'</p><h3 class="trap">'+aiIcon('CircleAlert')+'容易出错的地方</h3><p>'+esc(p.tip)+'</p>'+
+ '<div class="sheetScroll"><div class="nbPoint"><h2>'+esc(p.name)+'</h2>'+nbLink('p-'+k)+'</div><p>'+esc(p.body)+'</p><h3>'+aiIcon('Lightbulb')+'举个例子</h3><p>'+esc(p.example)+'</p><h3 class="trap">'+aiIcon('CircleAlert')+'容易出错的地方</h3><p>'+esc(p.tip)+'</p>'+
  (items?'<h3>'+aiIcon('ListChecks')+(onQuiz?'其他同类题':'相关题目')+' · '+other.length+'</h3>'+items:'')+'</div><div class="sheetActions">'+
  (onQuiz?btn('askPoint:'+k,aiIcon('Sparkles')+'发给 AI 讲解','subtle'):'')+
  (other.length?btn('pointQ:'+k+':'+other[0],'练习 '+other.length+' 题'+aiIcon('ArrowRight'),'primary'):btn('dismissPoint','返回本题','primary'))+'</div></section>';
@@ -161,7 +161,7 @@ function readMemory(n){
 }
 function readSaved(){
  var n=page.note;header('问答原文',false);nav('home');
- return '<div class="memDetail"><small>'+esc(n.topic)+' · '+noteDate(n)+'</small><h2>'+esc(n.title)+'</h2><div class="aiMine">'+aiFormat(n.q,true)+'</div><div class="aiAnswer">'+aiFormat(n.a)+'</div></div>'
+ return '<div class="memDetail"><small>'+esc(n.topic)+' · '+noteDate(n)+'</small><h2>'+esc(n.title)+'</h2><div class="aiMine">'+aiFormat(n.q,true)+'</div><div class="aiAnswer">'+aiFormat(n.a)+'</div>'+nbClipLink(n)+'</div>'
 }
 function studyAction(a,b){
  var op=a[0],arg=a[1],n;

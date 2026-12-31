@@ -26,13 +26,20 @@ const api={FileManager:{local:()=>fm},Keychain:{contains:k=>key.has(k),get:k=>ke
   await tap('sqlRun');await p.waitForFunction(()=>document.querySelector('#sqlOutput').textContent.includes('王明'));await back();await back();
   await tap('course:os');await p.waitForSelector('.osCourse .hero');await tap('tab:paper');await tap('start:v:4');await tap('answer:D');await back();await tap('recall:4');await tap('recOutput');await tap('recPdf');await p.waitForTimeout(250);
   assert.equal(saves[0].data.subarray(0,4).toString(),'%PDF');assert.equal(saves[0].name,'操作系统-全题库复习（原有52题）-背题本.pdf');await back();await tap('tab:home');
-  await tap('api');await p.selectOption('#aiProvider','custom');await p.fill('#aiAddress','https://example.invalid/v1');await p.fill('#aiModel','simulated');await p.fill('#aiKey','testonly');await tap('aiSave');await tap('tutor');await p.fill('#aiQuestion','什么是虚拟内存？');await tap('aiSend');await p.waitForSelector('.aiAnswer');assert.match(await p.innerText('#aiLayer'),/虚拟内存例题/);await back();
+  await tap('api');await p.selectOption('#aiProvider','custom');await p.fill('#aiAddress','https://example.invalid/v1');await p.fill('#aiModel','simulated');await p.fill('#aiKey','testonly');await tap('aiSave');await tap('tutor');await p.fill('#aiQuestion','什么是虚拟内存？');await tap('aiSend');await p.waitForSelector('.aiAnswer');assert.match(await p.innerText('#aiLayer'),/虚拟内存例题/);
+  await tap('nbClip:'+await p.locator('.chatTurn').first().getAttribute('id').then(s=>s.slice(5)));
+  await p.fill('#nbText','离线容器中的课堂笔记');await p.locator('.nbDone').click();await back();
   await tap('labHome');await tap('labTopic:page');await tap('osRun');await tap('osSave');await p.waitForSelector('#labToggle');await back();await back();await back();
   await tap('studio');await tap('film:chapter1');await tap('studioMode:deck');await tap('filmLocal');await tap('studioExport');
   for(let i=0;i<30&&saves.length<2;i++)await p.waitForTimeout(150);
   assert.equal(saves[1].data.subarray(0,2).toString(),'PK');console.log('simulated iPhone exports',saves.map(v=>v.data.length));
   stop();await run;assert.equal(errors.length,0);await p.goto('about:blank');
   run=launch();await p.waitForSelector('.osCourse .hero');assert.match(await p.innerText('.hero'),/1 \/ 110/);assert.match(await p.innerText('#homeNotes'),/虚拟内存/);
+  await tap('tab:notebook');assert.equal(await p.locator('.nbCard').count(),1);
+  await tap('nbRead:0');assert.match(await p.innerText('#nbPreview'),/离线容器中的课堂笔记/);
+  await p.locator('.nbExcerpt summary').click();assert.match(await p.innerText('.nbQuote'),/虚拟内存例题/);await back();
+  await tap('nbExport');for(let i=0;i<25&&saves.length<3;i++)await p.waitForTimeout(120);
+  assert.match(saves[2].data.toString(),/离线容器中的课堂笔记/);await tap('tab:home');
   await tap('labHistory');await p.waitForSelector('.labRow');assert.equal(await p.locator('.labRow').count(),1);
   stop();await run;assert.equal(errors.length,0);
   console.log('simulated native container PASS including full first import, switching, reload, storage, mock model, PDF, PPTX, SQL')

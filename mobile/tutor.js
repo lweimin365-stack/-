@@ -208,7 +208,7 @@ function aiThread(){
  el('aiThread').innerHTML=st.chat.pairs.map(function(pair,i){
   return '<article class="chatTurn" id="turn-'+pair.id+'"><div class="aiMine">'+aiFormat(pair.q,true)+'</div>'+
    '<div class="aiReply"><div class="aiBy"><span>'+aiIcon('Sparkles')+'</span><strong>AI 讲解</strong><small>'+noteDate(pair)+'</small></div>'+
-   '<div class="aiAnswer">'+aiFormat(pair.a)+'</div><div class="turnSummary"><b>'+aiIcon('BookMarked')+'速记 · '+esc(pair.title)+'</b><p>'+aiFormat(pair.brief,true)+'</p></div></div></article>'
+   '<div class="aiAnswer">'+aiFormat(pair.a)+'</div><div class="turnSummary"><b>'+aiIcon('BookMarked')+'速记 · '+esc(pair.title)+'</b><p>'+aiFormat(pair.brief,true)+'</p>'+nbClipLink(pair)+'</div></div></article>'
  }).join('')+(aiJob?'<div class="aiMine">'+esc(aiJob.ask)+'</div><div class="aiBy pending"><span>'+aiIcon('Sparkles')+'</span>正在解答…</div>':'')
 }
 function aiScroll(){

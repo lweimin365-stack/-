@@ -6,9 +6,9 @@
 
 ## 下载和版本记录
 
-- [下载安卓 1.10 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.10/Final-Exam-Review-v1.10.apk)（安卓 7.0 及以上）
-- [查看 1.0 至 1.10 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
-- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.10 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.10/mobile)
+- [下载安卓 1.11 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.11/Final-Exam-Review-v1.11.apk)（安卓 7.0 及以上）
+- [查看 1.0 至 1.11 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
+- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.11 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.11/mobile)
 
 本项目在独立的 `final-exam-review` 分支中。下载本分支源码可用 [项目 ZIP](https://github.com/lweimin365-stack/-/archive/refs/heads/final-exam-review.zip)。如需保留版本历史，请使用下面的命令。
 
@@ -32,6 +32,13 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 在练习题或背题本中点「逐题解答」，AI 会直接收到当前题目。首次使用请先配置接口，点「保存并提问」。想自己写问题时点「问 AI」。快捷提问不会发送输入框里的草稿。重新打开旧对话时，公式会自动排版。
 
 四门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
+
+## 学习笔记
+
+- 底部点「笔记」可新建随手记，选择所属章节。章节、考点、练习题、背题本和导入的复习卡都有「记笔记」入口。同一道题在练习和背题时共用一篇笔记。点「已记」可以接着写。
+- 可插入草稿、标题、列表、加粗和公式。「预览」会排版数学公式。每条 AI 回答下方的「摘到笔记」会独立保存该轮问答，删除原对话后仍能查看。
+- 搜索笔记、题干或摘录，按章节及「重点」「易错」「待问」筛选。点「查看原题」可跳回题目。
+- 笔记按科目自动保存在本机，不随提问发送给 AI，也不跨浏览器或设备同步。可在编辑页导出单篇，或在列表导出当前筛选结果。换机、清理数据或卸载前请先导出 TXT 留存。
 
 ## 使用网页和导入资料
 
@@ -87,6 +94,7 @@ node mobile/test-editor.cjs
 node mobile/test-os.cjs
 npx playwright install webkit
 node mobile/test-chat.cjs
+node mobile/test-notebook.cjs
 node mobile/test-iphone.cjs
 node mobile/test-iphone-container.cjs
 node mobile/test-mcu.cjs

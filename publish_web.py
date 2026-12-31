@@ -36,7 +36,7 @@ def check():
         else:out[name]=data
     assert sig.hexdigest()[:14].encode() in out['sw.js']
     doc=out['index.html']
-    assert all(x.encode() in doc for x in ('计算机网络','osppt-1','osstudy-12','netq80','mcu174','v10k','导入复习资料','window.StudyTutor=','aiSolve','KaTeX_Main','逐题解答'))
+    assert all(x.encode() in doc for x in ('计算机网络','osppt-1','osstudy-12','netq80','mcu174','v10k','导入复习资料','window.StudyTutor=','aiSolve','KaTeX_Main','逐题解答','notebookAction','我的笔记'))
     assert not re.search(rb'(?i)wxid_|[a-z]:[\\/]+Users[\\/]|OneDrive[\\/]|(?:gh[pousr]_|github_pat_|sk-(?:proj-)?)[a-zA-Z0-9_-]{24,}|-----BEGIN [^-]*PRIVATE KEY-----',doc)
     print('Verified website snapshot',hashlib.sha256(doc).hexdigest())
     return out

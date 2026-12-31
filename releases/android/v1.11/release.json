@@ -1,0 +1,10 @@
+{
+  "version": "1.11",
+  "versionCode": 12,
+  "package": "cn.studydeck.database",
+  "title": "学习笔记与 AI 摘录",
+  "notes": "四科独立保存随手记、章节、题目、考点及复习卡笔记。支持摘录 AI 回答、插入草稿、预览公式、按标签或章节筛选和导出 TXT。",
+  "apk": "Final-Exam-Review-v1.11.apk",
+  "sha256": "196b96ed0fbeada0371e6e6010de2c9ae2c0aea934d6ece10a0af94cb4bf3f24",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

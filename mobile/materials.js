@@ -66,7 +66,7 @@ function matCardHTML(c,i,p){
  '<p>'+esc(c.body)+'</p>'+links+
  '<div class="matQ"><small>'+(p.ai?'AI 自测题':c.kind||'回忆练习')+'</small><b>'+esc(c.q)+'</b><details><summary>看答案与思路</summary><p>'+esc(c.a)+'</p>'+(c.tip?'<p class="matWarn">易错点　'+esc(c.tip)+'</p>':'')+'</details></div>'+
  '<details><summary>对照原文</summary><p>'+esc(p.sources[c.source].text)+'</p></details>'+
- '<div class="matTools">'+btn('matStar:'+i,c.star?'取消重点':'标重点')+btn('matAsk:'+i,'问 AI')+btn('matKnow:'+i,c.known?'已掌握 ✓':'标为掌握',c.known?'known':'')+'</div></article>'
+ '<div class="matTools">'+nbLink('m-'+p.id+'-'+i)+btn('matStar:'+i,c.star?'取消重点':'标重点')+btn('matAsk:'+i,'问 AI')+btn('matKnow:'+i,c.known?'已掌握 ✓':'标为掌握',c.known?'known':'')+'</div></article>'
 }
 function matPackView(p){
  var d=matDraft,done=p.cards.filter(c=>c.known).length;
