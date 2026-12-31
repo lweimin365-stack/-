@@ -6,9 +6,9 @@
 
 ## 下载和版本记录
 
-- [下载安卓 1.13 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.13/Final-Exam-Review-v1.13.apk)（安卓 7.0 及以上）
-- [查看 1.0 至 1.13 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
-- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.13 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.13/mobile)
+- [下载安卓 1.14 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.14/Final-Exam-Review-v1.14.apk)（安卓 7.0 及以上）
+- [查看 1.0 至 1.14 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
+- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.14 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.14/mobile)
 
 本项目在独立的 `final-exam-review` 分支中。下载本分支源码可用 [项目 ZIP](https://github.com/lweimin365-stack/-/archive/refs/heads/final-exam-review.zip)。如需保留版本历史，请使用下面的命令。
 
@@ -33,11 +33,18 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 
 四门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
 
+## 刷题设置与语音伴学
+
+- 点「试卷 → 刷题设置」可设定本科目的出题偏好。进入练习后点「题型与顺序」，可单独打乱题目、单选题选项、题型分组，也可以只练勾选的题型。选「题型乱序」会把同类题放在一起，随机安排各组顺序。调整题序或范围会从这组第 1 题开始，保留答题记录。继续练习会恢复题序、选项和位置。
+- 选项打乱后按选项内容判分。答案区会列出屏幕字母与原题字母的对照。判断题及含“以上”等位置提示的选项保持原序。刷题默认隐藏已有手写批注、手写草稿和本题笔记。点「显示笔记」可查看，单独点「手写」会显示本题已有批注。
+- 刷题页下方和背题本上方的「一键 AI 全解答」会立即向已配置的接口逐题发送当前组的题目与参考答案，可能按题计费。不会附带个人笔记、草稿或聊天历史。同一接口已有逐题解答的题会跳过。可随时停止，已发出的请求仍可能计费。仅查看请点「查看记录」，也可在首页「记忆归纳」里继续追问。
+- 首页点「语音伴学」，或在章节、练习和背题页点小芽头像。点麦克风后说出问题，系统识别结束后会自动发送文字。小芽逐句朗读回复并显示气泡，可暂停或重听。语音识别由设备或浏览器的语音服务提供，可能需要联网。没有可用的语音服务时仍可打字和阅读。
+
 ## 背原题、批注与追问
 
 - 四科 709 道题按五份原始资料核对。简答题、计算题和程序题保留题库原答案，解题提示和其他写法另列。题库里的疑点保留原文，复习时可对照讲解和老师的要求。背题时点「只背原答案」可临时隐藏补充讲解。
 - 在背题本点某一道题的「逐题解答」，这道题会直接向下展开，自动提交题目和参考答案。可在下方继续追问，点「收起问答」后能继续背题。点「继续问答」可查看已有对话。
-- 在背题本或刷题页点「手写」，就能在题目和答案上圈画。支持荧光笔、橡皮、撤销、重做和手写草稿。点「滑动」可翻页，点「指笔」切换到「仅笔」后可用笔写字、手指滚动。
+- 在背题本或刷题页点「手写」，就能在题目和答案上圈画，背题时左右栏的留白也能写。点「全部手写」可连续跨题书写，点工具栏顶部可收起或展开，按住拖动可换位置。支持荧光笔、橡皮、撤销、重做和手写草稿。点「滑动」可翻页，点「指笔」切换到「仅笔」后可用笔写字、手指滚动。
 - 同一道题在两个页面共用批注。批注保存在当前设备的应用或浏览器中，按科目区分，网页版也按账号区分。手写内容不会发给 AI，也不会写入预制的 PDF。改变字号或屏幕宽度后，文字换行可能使标记位置略有偏移。
 
 ## AI 模拟实验
@@ -123,6 +130,8 @@ node mobile/test-interactive.cjs
 node mobile/test-iphone.cjs
 node mobile/test-iphone-container.cjs
 node mobile/test-mcu.cjs
+node mobile/test-practice.cjs
+node mobile/test-handwriting.cjs
 python -X utf8 publish_web.py --check
 ```
 

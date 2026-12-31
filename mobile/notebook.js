@@ -14,6 +14,7 @@ function nbClipLink(turn){
  return btn('nbClip:'+turn.id,aiIcon('PencilLine')+'摘到笔记','nbClip')
 }
 function nbRefresh(){
+ practiceNotes();
  if(el('nbCount'))el('nbCount').textContent=nbEntries.size||'';
  document.querySelectorAll('.nbLink').forEach(function(b){
   var saved=nbEntries.has(b.getAttribute('data-action').slice(7));

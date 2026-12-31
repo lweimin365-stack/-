@@ -1,8 +1,8 @@
 // Pen strokes stay outside course HTML, progress, typed drafts and AI material.
 var ink=(function(){
- var ns='http://www.w3.org/2000/svg',book=new Map(),db=null,loaded=false,failed=false,active='',mode='pen',color=0,weight=1,penOnly=false;
+ var ns='http://www.w3.org/2000/svg',book=new Map(),db=null,loaded=false,failed=false,active='',mode='pen',color=0,weight=1,penOnly=false,wholeOn=false,collapsed=false,dockPoint=null,drag=null,histories=new Map();
  var colors=['#dd3848','#1d64c6','#1a815f','#252d38'],names=['红','蓝','绿','黑'];
- var undo=[],redo=[],gesture=null,latest=0,views=new Map();
+ var scope=null,gesture=null,latest=0,views=new Map();
  var dock=document.createElement('aside');dock.id='inkDock';dock.hidden=true;dock.setAttribute('aria-label','手写批注工具');document.body.append(dock);
  function ready(rows,problem){
   rows.forEach(function(rec){if(B[rec.id]&&Array.isArray(rec.lines))book.set(rec.id,rec.lines)});
@@ -40,21 +40,98 @@ var ink=(function(){
  function link(id){
   return btn('ink:'+id,aiIcon('PencilLine')+'<span>手写</span>','inkLink','手写批注')
  }
+ function allLink(){
+  return btn('ink:page',aiIcon('Layers3')+'<span>全部手写</span>','pageInk','全部手写')
+ }
+ function syncPageButton(){
+  var b=content.querySelector('.pageInk');if(!b)return;
+  b.disabled=!views.size;
+  b.setAttribute('aria-pressed',String(wholeOn));
+  b.querySelector('span').textContent=wholeOn?'退出全部':'全部手写';
+  b.setAttribute('aria-label',wholeOn?'退出全部手写':'全部手写')
+ }
+ function historyFor(id){
+  if(!histories.has(id))histories.set(id,{undo:[],redo:[]});
+  return histories.get(id)
+ }
+ function syncTools(){
+  var h=historyFor(active),lines=book.get(active)||[];
+  var pos=page.name==='quiz'?page.pos+1:views.get(active).number;
+  el('inkFocus').textContent=(wholeOn?'全部手写':'单题手写')+' · 第 '+pos+' 题';
+  el('inkStatus').textContent=failed?'仅本次':lines.length?'已保存':'';
+  dock.querySelector('[data-action="ink:undo"]').disabled=!h.undo.length;
+  dock.querySelector('[data-action="ink:redo"]').disabled=!h.redo.length;
+  var clear=dock.querySelector('[data-action="ink:clear"]');
+  clear.disabled=!lines.length;
+  if(clear.dataset.confirm){delete clear.dataset.confirm;clear.innerHTML=aiIcon('Trash2')}
+ }
  function toolbar(){
   var tool=function(action,label,selected,html){
    return '<button type="button" data-action="ink:'+action+'" aria-label="'+label+'" title="'+label+'"'+(selected===null?'':' aria-pressed="'+!!selected+'"')+'>'+(html||label)+'</button>'
   };
-  dock.innerHTML='<div class="inkTools">'+tool('pen','画笔',mode==='pen',aiIcon('PencilLine')+'画笔')+
+  var grip='<button type="button" class="inkDrag" data-action="ink:fold" aria-expanded="'+!collapsed+'" aria-label="'+(collapsed?'展开画笔工具':'收起画笔工具')+'，按住拖动">'+
+   '<span class="inkBubble">'+aiIcon(mode==='move'?'ChevronsUpDown':'PencilLine')+'<i></i></span>'+
+   '<span class="inkGrip" aria-hidden="true"></span><span id="inkFocus"></span><small id="inkStatus" role="status"></small>'+
+   '<span class="inkFoldLabel">收起'+aiIcon('ChevronDown')+'</span></button>';
+  dock.innerHTML=grip+'<div class="inkBody"><div class="inkTools">'+tool('pen','画笔',mode==='pen',aiIcon('PencilLine')+'画笔')+
    tool('high','荧光笔',mode==='high')+tool('erase','橡皮',mode==='erase')+tool('move','滑动',mode==='move')+
    tool('undo','撤销',null,'↶')+tool('redo','重做',null,'↷')+tool('done','完成',null)+'</div>'+
-   '<div class="inkTools inkPalette">'+colors.map(function(c,i){return tool('c'+i,names[i]+'色',i===color&&mode!=='high','<i style="background:'+c+'"></i>')}).join('')+
+   '<div class="inkTools inkPalette">'+colors.map(function(c,i){return tool('c'+i,names[i]+'色',i===color&&mode==='pen','<i style="background:'+c+'"></i>')}).join('')+
    tool('weight','笔迹粗细',null,['细','中','粗'][weight])+tool('input','仅用触控笔书写',penOnly,penOnly?'仅笔':'指笔')+
-   tool('pad','草稿纸',null,'草稿')+tool('clear','清空本题批注',null,aiIcon('Trash2'))+
-   '<small id="inkStatus" role="status">'+(failed?'仅本次':(book.get(active)||[]).length?'已保存':'手写中')+'</small></div>';
-  dock.querySelector('[data-action="ink:undo"]').disabled=!undo.length;
-  dock.querySelector('[data-action="ink:redo"]').disabled=!redo.length;
-  dock.querySelector('[data-action="ink:clear"]').disabled=!(book.get(active)||[]).length;
-  dock.hidden=false
+   tool('pad','草稿纸',null,'草稿')+tool('clear','清空本题批注',null,aiIcon('Trash2'))+'</div></div>';
+  dock.style.setProperty('--ink-color',mode==='high'?'#ffcf33':mode==='erase'?'#e5eded':mode==='move'?'#9be7d0':colors[color]);
+  dock.classList.toggle('inkCollapsed',collapsed);
+  document.body.classList.toggle('inkCollapsed',collapsed);document.body.classList.toggle('inkMoving',mode==='move');
+  dock.hidden=false;syncTools();syncPageButton();placeDock()
+ }
+ // A movable tool stays inside the usable viewport, including after a size or orientation change.
+ function placeDock(x,y){
+  if(dock.hidden)return;
+  var vp=window.visualViewport,ox=vp?vp.offsetLeft:0,oy=vp?vp.offsetTop:0;
+  var w=vp?vp.width:document.documentElement.clientWidth,h=vp?vp.height:innerHeight;
+  var footer=bar.getBoundingClientRect(),top=topEl.getBoundingClientRect().bottom;
+  var left=ox+8,right=ox+w-8;
+  var upper=Math.max(oy+8,top+6),lower=Math.min(oy+h-8,footer.top-8);
+  if(lower-upper<165){upper=oy+8;lower=oy+h-8}
+  dock.style.maxWidth=Math.max(48,right-left)+'px';dock.style.maxHeight=Math.max(48,lower-upper)+'px';
+  var dw=dock.offsetWidth,dh=dock.offsetHeight;
+  if(x===undefined){
+   x=dockPoint?dockPoint.x-dw/2:collapsed?Math.min(right,footer.right-12)-dw:(left+right-dw)/2;
+   y=dockPoint?dockPoint.y-dh/2:lower-dh
+  }
+  x=Math.max(left,Math.min(right-dw,x));y=Math.max(upper,Math.min(lower-dh,y));
+  dock.style.left=Math.round(x)+'px';dock.style.top=Math.round(y)+'px';
+  if(drag&&drag.moved)dockPoint={x:x+dw/2,y:y+dh/2}
+ }
+ var suppressClick=false;
+ dock.addEventListener('pointerdown',function(e){
+  suppressClick=false;
+  var handle=e.target.closest('.inkDrag');
+  if(!handle||e.button!==0||drag)return;
+  var r=dock.getBoundingClientRect();
+  drag={x:e.clientX,y:e.clientY,left:r.left,top:r.top,key:e.pointerId,moved:false};
+  handle.setPointerCapture(e.pointerId)
+ });
+ dock.addEventListener('pointermove',function(e){
+  if(!drag||drag.key!==e.pointerId)return;
+  var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+  drag.moved=true;placeDock(drag.left+dx,drag.top+dy);e.preventDefault()
+ });
+ function stopDrag(e){
+  if(!drag||drag.key!==e.pointerId)return;
+  suppressClick=drag.moved;drag=null
+ }
+ dock.addEventListener('pointerup',stopDrag);dock.addEventListener('pointercancel',stopDrag);dock.addEventListener('lostpointercapture',stopDrag);
+ dock.addEventListener('click',function(e){
+  if(suppressClick&&e.detail!==0){e.preventDefault();e.stopPropagation()}
+  suppressClick=false
+ },true);
+ function adjustDock(){if(!dock.hidden&&!drag)placeDock()}
+ window.addEventListener('resize',adjustDock);
+ if(window.visualViewport){
+  visualViewport.addEventListener('resize',adjustDock);
+  visualViewport.addEventListener('scroll',adjustDock)
  }
  function pathFor(line){
   var p=document.createElementNS(ns,'path');
@@ -84,13 +161,13 @@ var ink=(function(){
  }
  function repaint(id){
   var view=views.get(id);if(!view)return;
-  var lines=book.get(id)||[];
-  view.root.querySelectorAll('.inkLink').forEach(function(b){b.classList.toggle('hasInk',!!lines.length);b.classList.toggle('inking',id===active)});
-  view.root.classList.toggle('inkActive',id===active&&mode!=='move');
+  var lines=book.get(id)||[],hidden=page.name==='quiz'&&!page.showNotes&&page.inkShown!==id&&!wholeOn&&id!==active;
+  view.root.querySelectorAll('.inkLink').forEach(function(b){b.classList.toggle('hasInk',!!lines.length);b.classList.toggle('inking',!wholeOn&&id===active);b.setAttribute('aria-pressed',String(!wholeOn&&id===active))});
+  view.root.classList.toggle('inkActive',wholeOn||id===active);
   view.zones.forEach(function(n,zone){
-   var here=lines.filter(function(l){return l.z===zone}),svg=n.querySelector(':scope > .inkGlass');
+   var here=hidden?[]:lines.filter(function(l){return l.z===zone}),svg=n.querySelector(':scope > .inkGlass');
    if(zone==='pad')n.parentElement.hidden=!(here.length||view.pad);
-   if(!here.length&&id!==active){if(svg)svg.remove();n.classList.remove('inkHost');return}
+   if(!here.length&&!wholeOn&&id!==active){if(svg)svg.remove();n.classList.remove('inkHost');return}
    if(!svg)svg=overlay(n,zone,id);
    // Reuse previous paths. Adding a single stroke should not recreate a page of ink.
    var pending=new Set(here),old=Array.from(svg.children);
@@ -100,16 +177,18 @@ var ink=(function(){
  }
  function bind(){
   if(!loaded||!content)return;
-  if(active)close();
+  if(active&&!wholeOn)close();
   views.clear();
   var quiz=page.name==='quiz';
   if(!quiz&&page.name!=='recall')return;
+  var ids=quiz?page.list:getIds('v',page.v);
   (quiz?[content]:Array.from(content.querySelectorAll('article.recRow'))).forEach(function(root){
    var id=quiz?question().id:root.id.slice(4),zones=new Map();
    function add(k,selector){var n=root.querySelector(selector);if(n)zones.set(k,n)}
    add('stem',quiz?'.problem':'.recLeft > p');
+   if(!quiz){add('left','.recLeft');add('right','.recRight')}
    add('answer','.sourceAnswer');add('notes','.studyNotes');add('material','.material');
-   root.querySelectorAll(quiz?'.option':'.recOpts>div').forEach(function(n,i){zones.set('choice'+i,n)});
+   root.querySelectorAll(quiz?'.option':'.recOpts>div').forEach(function(n,i){zones.set('choice'+(quiz&&page.optionMap[id]?page.optionMap[id][i]:i),n)});
    var paper=root.querySelector('.inkPaperBox');
    if(!paper){
     paper=document.createElement('div');paper.className='inkPaperBox';paper.hidden=true;
@@ -117,15 +196,22 @@ var ink=(function(){
     root.insertBefore(paper,root.querySelector(quiz?'#status':'.recActions'))
    }
    zones.set('pad',paper.lastChild);
-   views.set(id,{root:root,zones:zones,pad:false});
-   if(book.has(id))repaint(id)
-  })
+   views.set(id,{root:root,zones:zones,pad:false,number:isMCU?B[id].j:ids.indexOf(id)+1});
+   if(wholeOn||book.has(id))repaint(id)
+  });
+  if(wholeOn&&views.size){
+   if(quiz){page.inkShown=question().id;practiceNotes()}
+   if(!views.has(active))active=views.keys().next().value;
+   toolbar()
+  }else if(wholeOn)close();
+  syncPageButton()
  }
  function position(e,r){return [Math.round(10000*(e.clientX-r.left)/r.width),Math.round(10000*(e.clientY-r.top)/r.height)]}
  function down(e,svg,z,id){
-  if(id!==active||mode==='move'||gesture||e.button>0&&e.button!==5)return;
+  if((!wholeOn&&id!==active)||mode==='move'||gesture||e.button>0&&e.button!==5)return;
   e.preventDefault();e.stopPropagation();svg.setPointerCapture(e.pointerId);
   if(penOnly&&e.pointerType==='touch'){gesture={pan:true,y:e.clientY,key:e.pointerId};return}
+  if(wholeOn)select(id);
   var r=svg.getBoundingClientRect(),p=position(e,r),erase=mode==='erase'||e.button===5;
   var line={z:z,c:color,w:(mode==='high'?[10,17,25]:[1.7,3,5])[weight],high:mode==='high',p:p};
   gesture={key:e.pointerId,id:id,line:line,svg:svg,box:r,erase:erase,before:book.get(id)||[],cut:new Set(),last:p.slice()};
@@ -166,32 +252,67 @@ var ink=(function(){
   change(g.erase?g.before.filter(function(l){return !g.cut.has(l)}):g.before.concat([g.line]))
  }
  function change(list,history){
-  if(!history){undo.push(book.get(active)||[]);if(undo.length>60)undo.shift();redo=[]}
-  book.set(active,list);repaint(active);toolbar();save(active)
+  var h=historyFor(active);
+  if(!history){h.undo.push(book.get(active)||[]);if(h.undo.length>60)h.undo.shift();h.redo=[]}
+  book.set(active,list);repaint(active);syncTools();save(active)
+ }
+ function select(id){
+  if(active===id)return;
+  active=id;syncTools()
  }
  function close(){
   if(!active)return false;
-  finish();var id=active;active='';undo=[];redo=[];dock.hidden=true;
-  document.body.classList.remove('writing');
-  var view=views.get(id);if(view)view.pad=false;
-  repaint(id);return true
+  finish();
+  var previous=active,wasAll=wholeOn;
+  wholeOn=false;active='';scope=null;histories.clear();dock.hidden=true;collapsed=false;drag=null;
+  document.body.classList.remove('writing','inkCollapsed','inkMoving');
+  views.forEach(function(v,k){if(wasAll||k===previous){v.pad=false;repaint(k)}});
+  syncPageButton();return true
+ }
+ function beforeDraw(){
+  if(wholeOn&&scope===page)finish();else close();
+  if(page.name==='quiz'&&page.inkShown!==question().id)page.inkShown='';
+  content.classList.remove('inkActive')
+ }
+ function start(id,all){
+  finish();
+  var wasAll=wholeOn,old=active;
+  wholeOn=all;scope=page;active=id;
+  if(page.name==='quiz'&&!page.showNotes){page.inkShown=id;practiceNotes()}
+  if(!old||mode==='move')mode='pen';
+  document.body.classList.add('writing');
+  if(wasAll||all)views.forEach(function(v,k){repaint(k)});
+  else {if(old&&old!==active)repaint(old);repaint(active)}
+  toolbar();
+  toast(penOnly?'触控笔写字，手指滑动':'点「滑动」可翻页，按住工具栏顶部可移动')
  }
  function act(a,b){
   if(a[0]!=='ink')return false;
   var arg=a[1];
   if(!loaded){toast('正在读取本机批注，请稍后再试');return true}
+  if(arg==='page'){
+   if(wholeOn)return close();
+   var first=Array.from(views.keys()).find(function(id){return views.get(id).root.getBoundingClientRect().bottom>110});
+   if(views.size)start(first||views.keys().next().value,true);
+   return true
+  }
   if(views.has(arg)){
-   if(arg===active)return close();
-   close();active=arg;mode='pen';document.body.classList.add('writing');repaint(active);toolbar();
-   toast(penOnly?'触控笔写字，手指滑动':'在题干或答案上画，点「滑动」可翻页');return true
+   if(!wholeOn&&arg===active)return close();
+   start(arg,false);return true
   }
   if(!active)return true;
+  finish();
   if(arg==='done')return close();
-  if(arg==='undo'&&undo.length){redo.push(book.get(active)||[]);change(undo.pop(),true);return true}
-  else if(arg==='redo'&&redo.length){undo.push(book.get(active)||[]);change(redo.pop(),true);return true}
+  if(arg==='fold'){collapsed=!collapsed;toolbar();return true}
+  var h=historyFor(active);
+  if(arg==='undo'&&h.undo.length){h.redo.push(book.get(active)||[]);change(h.undo.pop(),true);return true}
+  else if(arg==='redo'&&h.redo.length){h.undo.push(book.get(active)||[]);change(h.redo.pop(),true);return true}
   else if(arg==='clear'){
-   if(b.dataset.confirm==='yes')change([]);
-   else{b.dataset.confirm='yes';b.textContent='确认';toast('再次点击确认，只清空本题批注');setTimeout(function(){if(b.isConnected)toolbar()},3500)}
+   if(b.dataset.confirm===active)change([]);
+   else{
+    b.dataset.confirm=active;b.textContent='确认';toast('再次点击确认，只清空本题批注');
+    setTimeout(function(){if(active&&b.isConnected&&b.dataset.confirm)syncTools()},3500)
+   }
    return true
   }else if(arg==='pad'){
    var view=views.get(active);view.pad=true;mode='pen';repaint(active);
@@ -201,8 +322,8 @@ var ink=(function(){
   else if(/^c[0-3]$/.test(arg)){color=+arg[1];mode='pen'}
   else if(['pen','high','erase','move'].includes(arg))mode=arg;
   else return true;
-  repaint(active);toolbar();return true
+  toolbar();return true
  }
  window.addEventListener('pagehide',function(){finish()});
- return {bind:bind,link:link,act:act,close:close}
+ return {repaint:repaint,beforeDraw:beforeDraw,bind:bind,link:link,allLink:allLink,act:act,close:close}
 })();

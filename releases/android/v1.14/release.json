@@ -1,0 +1,10 @@
+{
+  "version": "1.14",
+  "versionCode": 15,
+  "package": "cn.studydeck.database",
+  "title": "语音伴学与灵活练习",
+  "notes": "选项、题目和题型乱序；题型筛选、笔记显隐、一键 AI 全解答、小芽语音问答；修复背题页留白处手写",
+  "apk": "Final-Exam-Review-v1.14.apk",
+  "sha256": "eb30f9091bcc86273be7ff848782a3c5d77a30046ee3d6278109935a33f63729",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

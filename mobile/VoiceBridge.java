@@ -1,6 +1,9 @@
 package cn.studydeck.database;
 
+import android.content.Intent;
+import android.speech.RecognizerIntent;
 import android.os.Bundle;
+import org.json.JSONObject;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
@@ -17,6 +20,9 @@ import java.util.Set;
 public final class VoiceBridge {
     private final StudyActivity host;
     private final Handler main=new Handler(Looper.getMainLooper());
+    static final int SPEECH=3702;
+    private int listening;
+    private volatile int speaking;
     private TextToSpeech speaker;
     private volatile boolean closed;
     private volatile int ready;
@@ -53,6 +59,58 @@ public final class VoiceBridge {
     private int score(Voice v){
         return ("CN".equals(v.getLocale().getCountry())?10000:0)+v.getQuality();
     }
+    private void notifyPage(String method,String args){
+        if(!closed&&host.web!=null&&StudyActivity.HOME.equals(host.web.getUrl()))
+            host.web.evaluateJavascript("window."+method+"&&window."+method+"("+args+")",null);
+    }
+    // Use Android's speech input activity. The app only receives the resulting text.
+    @JavascriptInterface public void listen(final int id){
+        main.post(new Runnable(){public void run(){
+            if(closed||id<=0||listening!=0)return;
+            listening=id;
+            try{
+                Intent intent=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE,"zh-CN");
+                intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,1);
+                intent.putExtra(RecognizerIntent.EXTRA_PROMPT,"请说出你的问题，说完后自动提问");
+                host.startActivityForResult(intent,SPEECH);
+            }catch(Exception e){
+                listening=0;
+                notifyPage("petVoiceResult",id+",false,'系统未提供语音识别，可使用键盘听写。'");
+            }
+        }});
+    }
+    void result(int result,Intent intent){
+        int id=listening;listening=0;
+        if(id<=0||closed)return;
+        String text="";
+        if(result==android.app.Activity.RESULT_OK&&intent!=null){
+            java.util.ArrayList<String> words=intent.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            if(words!=null&&!words.isEmpty()&&words.get(0)!=null)text=words.get(0).trim();
+        }
+        String safe=JSONObject.quote(text).replace("\u2028","\\u2028").replace("\u2029","\\u2029");
+        notifyPage("petVoiceResult",id+","+(!text.isEmpty())+","+safe);
+    }
+    @JavascriptInterface public void speak(final int id,final String text){
+        main.post(new Runnable(){public void run(){
+            if(closed||id<=0)return;
+            try{
+                if(ready==1&&text!=null&&text.length()<=1000&&file==null){
+                    speaking=id;
+                    speaker.setSpeechRate(1f);
+                    if(speaker.speak(text,TextToSpeech.QUEUE_FLUSH,new Bundle(),"pet-"+id)==TextToSpeech.SUCCESS)return;
+                }
+            }catch(Exception ignored){}
+            speaking=0;
+            notifyPage("petSpoken",id+",false");
+        }});
+    }
+    @JavascriptInterface public void quiet(){
+        main.post(new Runnable(){public void run(){
+            if(!closed&&speaking>0){speaking=0;speaker.stop();}
+        }});
+    }
     @JavascriptInterface public int status(){return ready;}
     @JavascriptInterface public void synthesize(final int id,final String text,final double rate){
         main.post(new Runnable(){public void run(){
@@ -68,6 +126,15 @@ public final class VoiceBridge {
         }});
     }
     private void complete(String token,boolean ok){
+        final int utterance=speaking;
+        if(utterance>0&&("pet-"+utterance).equals(token)){
+            main.post(new Runnable(){public void run(){
+                if(speaking!=utterance)return;
+                speaking=0;
+                notifyPage("petSpoken",utterance+","+ok);
+            }});
+            return;
+        }
         int id=ticket;
         if(closed||id<=0||!Integer.toString(id).equals(token))return;
         File f=file;

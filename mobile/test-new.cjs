@@ -68,7 +68,7 @@ const url='https://appassets.androidplatform.net/assets/index.html';
  assert.ok(await p.evaluate(()=>window.cancelled));await p.evaluate(()=>window.mode='bad');
  await tap('filmGenerate');await p.waitForSelector('#filmNotice details');assert.equal(await p.locator('#filmNotice img').count(),0);
  await tap('filmLocal');await video();await shot('chapter');await tap('labStep:8');await p.waitForFunction(()=>Math.abs(document.querySelector('video').currentTime-56)<.1);
- const file=p.waitForEvent('download');await tap('labSave');await (await file).saveAs('build/lesson.webm');
+ const file=p.waitForEvent('download',{timeout:30000});await tap('labSave');await (await file).saveAs('build/lesson.webm');
  await p.reload();await tap('filmRecords');await p.waitForFunction(()=>document.querySelectorAll('.labRow').length===2);await shot('records');
  await p.locator('.labRow').last().tap();await video();await back();await back();
  await tap('size');await p.setViewportSize({width:320,height:610});

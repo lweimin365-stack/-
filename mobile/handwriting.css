@@ -13,20 +13,50 @@
 .inkPaperBox{grid-column:1/-1;margin:12px 6px;padding:6px 8px 10px;border-radius:13px;background:#fbfaf5;border:1px solid #e2dfcd;color:#715f3f;font-size:13px}
 .inkPaperBox>div:first-child{display:flex;align-items:center;justify-content:space-between;padding-bottom:6px}
 .inkPaper{width:100%;aspect-ratio:1.5;background:radial-gradient(circle at center,#adbfbd 1px,transparent 1.15px) 0 0/18px 18px;min-height:180px}
-#inkDock{position:fixed;margin:auto;bottom:0;left:0;right:0;z-index:19;max-width:595px;background:white;border:1px solid #d6e5df;border-radius:18px 18px 0 0;padding:6px 7px calc(7px + var(--bt,0px));box-shadow:0 -6px 35px #123a3221;touch-action:manipulation}
-.inkTools{display:flex;align-items:center;justify-content:space-between;gap:2px}
-.inkTools button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:33px;min-height:40px;border-radius:9px;flex:1;color:#294d47;font-size:14px;font-weight:630;white-space:nowrap}
+.recInkTitle,.inkChoices,.pageInk,.tops .pageInk{display:flex;align-items:center;gap:5px}
+.recInkTitle{padding:4px 7px;justify-content:space-between}
+.recCols .recInkTitle b{padding:0 2px}
+.pageInk,.tops .pageInk{justify-content:center;white-space:nowrap;border-radius:9px;font-size:.8rem;font-weight:660;padding:5px 10px;min-height:34px;background:#e3f3ec;color:#145a49}
+.pageInk svg.ico{width:16px;height:16px}
+.pageInk[aria-pressed=true]{background:#ffe3a3;color:#724800}
+.tops.quizInk{flex-wrap:wrap;gap:4px 7px;justify-content:flex-start}
+.quizInk .inkChoices{margin-left:auto;flex-shrink:0}
+.quizInk .inkLink,.quizInk .pageInk{font-size:13px;min-height:36px;padding-inline:8px}
+.quizInk .inkLink{background:white;border:1px solid #cfe3d9}
+.quizInk .inkLink.inking{background:#165b4b;color:white}
+.recLeft.inkHost>.inkGlass,.recRight.inkHost>.inkGlass{z-index:1}
+.inkActive .nbRec,.inkActive .recCover{position:relative;z-index:3}
+.inkActive .recLeft.inkHost,.inkActive .recRight.inkHost{outline:none}
+.inkActive .inkHost:not(.inkPaper){outline:none}
+body:not(.inkMoving) .inkActive .recLeft,body:not(.inkMoving) .inkActive .recRight{box-shadow:inset 0 0 0 1px #43897738}
+.inkMoving .inkActive .inkHost>.inkGlass{pointer-events:none;touch-action:auto}
+.inkMoving .inkActive .inkHost{outline:none}
+#inkDock{position:fixed;z-index:19;width:384px;padding:5px 8px 7px;box-shadow:0 6px 28px #0c3b3033,0 1px 4px #0c3b3017;border:1px solid #cddfd7;border-radius:20px;overflow:auto;background:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#inkDock .inkDrag{display:flex;align-items:center;gap:8px;min-height:34px;width:100%;padding:0 8px;background:#f1f7f4;color:#24594d;font-size:13px;font-weight:680;border-radius:14px 14px 7px 7px;cursor:grab;touch-action:none;-webkit-touch-callout:none}
+#inkDock .inkDrag:active{cursor:grabbing;opacity:1}
+.inkGrip{width:14px;height:12px;background:radial-gradient(circle,#6f968a 1.2px,transparent 1.45px) 0 0/5px 6px}
+.inkFoldLabel{margin-left:auto;display:inline-flex;align-items:center;gap:2px;font-size:12px}
+.inkFoldLabel svg.ico{width:16px;height:16px}
+.inkBubble{display:none}
+#inkDock.inkCollapsed{width:52px;height:52px;border:2px solid #fff;background:#115c4b;box-shadow:0 5px 17px #082e2850;border-radius:50%;padding:0;overflow:hidden}
+#inkDock.inkCollapsed .inkDrag{width:100%;height:100%;padding:0;justify-content:center;color:white;background:transparent}
+#inkDock.inkCollapsed .inkDrag>:not(.inkBubble),#inkDock.inkCollapsed .inkBody{display:none}
+.inkCollapsed .inkBubble{display:grid;place-items:center}
+.inkBubble i{position:absolute;bottom:5px;right:5px;width:12px;height:12px;border-radius:50%;border:2px solid white;background:var(--ink-color)}
+.inkTools{display:flex;align-items:center;justify-content:space-between;gap:2px;padding-top:4px}
+.inkTools button{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:32px;min-height:39px;border-radius:9px;flex:1;color:#294d47;font-size:14px;font-weight:630;white-space:nowrap}
 .inkTools button[aria-pressed=true]{background:#dcf2e9;color:#075a45}
 .inkTools button[data-action="ink:done"]{background:#135f4e;color:#fff}
-.inkTools button[data-action="ink:undo"],.inkTools button[data-action="ink:redo"]{font-size:24px;flex:.7}
+.inkTools button[data-action="ink:undo"],.inkTools button[data-action="ink:redo"]{font-size:23px;flex:.7}
 .inkTools svg.ico{width:17px;height:17px}
-.inkPalette{border-top:1px solid #e6efeb;padding-top:3px;margin-top:5px}
+.inkPalette{border-top:1px solid #e6efeb;margin-top:4px}
 .inkPalette button{font-size:13px;min-width:29px}
 .inkPalette i{display:block;width:18px;height:18px;border-radius:50%}
 .inkPalette button[aria-pressed=true] i{outline:1.5px solid #377965;outline-offset:3px}
-#inkStatus{color:#436b5e;font-size:11px;white-space:nowrap;padding:0 3px}
-body.writing #bottom{visibility:hidden}
-body.writing #content{padding-bottom:88px}
-body.writing #toast{bottom:calc(126px + var(--bt,0px));pointer-events:none;white-space:normal;width:max-content}
-@media(max-width:375px){.inkTools button{font-size:12px}.inkTools button[data-action="ink:pen"] svg{display:none}.inkTools button[data-action="ink:high"]{flex:1.16}.nbRec .inkLink svg.ico{display:none}}
-@media print{#inkDock,.inkLink{display:none!important}}
+#inkStatus{color:#436b5e;font-size:11px;white-space:nowrap}
+body.writing #content{padding-bottom:156px}
+body.writing.inkCollapsed #content{padding-bottom:64px}
+body.writing #toast{bottom:calc(232px + var(--bt,0px));pointer-events:none;white-space:normal;width:max-content}
+@media(max-width:560px){.recCols .recInkTitle b{display:none}.recInkTitle button{width:100%}}
+@media(max-width:375px){.inkTools button{font-size:12px}.inkTools button[data-action="ink:pen"] svg,.nbRec .inkLink svg.ico{display:none}.inkTools button[data-action="ink:high"]{flex:1.16}.recCols .recOriginal{font-size:12px;padding-inline:6px}.quizInk .inkLink,.quizInk .pageInk{padding-inline:6px}}
+@media print{#inkDock,.inkLink,.pageInk{display:none!important}}

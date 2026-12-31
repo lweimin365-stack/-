@@ -1,0 +1,48 @@
+.practiceTools,.practiceEntry,.batchLink,.practiceTools button,.batchHead,.practiceDialog label,.batchList summary{display:flex;align-items:center}
+.practiceEntry,.batchLink{width:100%;padding:9px 13px;border-radius:13px;font-size:.92rem;font-weight:650;gap:7px;margin:9px 0 12px;color:#175e50;background:#e1eee8}
+.practiceEntry span,.batchLink small{margin-left:auto;font-weight:500;font-size:.81rem;color:inherit}
+.practiceEntry svg.ico,.batchLink svg.ico{width:18px;height:18px}
+.practiceTools{gap:4px;padding:3px;margin:6px 0 12px;background:#fff;border:1px solid #dfe9e3;border-radius:13px}
+.practiceTools button{flex:1;justify-content:center;gap:4px;font-size:.84rem;min-height:39px;font-weight:620;white-space:nowrap;color:#32584f;border-radius:10px}
+.practiceTools .practiceSet,.practiceTools .practiceView{flex:1.35}
+.practiceTools button[aria-pressed=true],.practiceTools .practiceToggle{color:#0b6751;background:#e8f4ee}
+.practiceTools svg.ico{width:16px;height:16px}
+.practiceHint{color:#536b64;font-size:.8rem;margin:-6px 0 8px}
+.practiceKey,#practiceNotes{border-radius:13px;padding:10px 14px;background:#fff6e3;color:#704b1c;font-size:.86rem;margin:10px 0;line-height:1.85}
+#practiceNotes .line{margin:0 0 6px}
+#practiceNotes .aiAnswer{font-size:.96rem}
+#panel .practiceDialog,#panel .batchSheet{max-height:88vh;overscroll-behavior:contain;padding-bottom:calc(20px + var(--bt,0px))}
+.practiceDialog fieldset{margin:0 0 10px;padding:2px 0 11px;border:0;border-bottom:1px solid #e4ede8;min-width:0}
+.practiceDialog legend{font-weight:690;font-size:.97rem}
+.practiceDialog label{display:inline-flex;font-size:.89rem;min-height:41px;margin-right:14px;gap:6px;color:#274f46}
+.practiceDialog input{accent-color:#08634f;width:17px;height:17px;margin:0}
+.practiceDialog small,.batchSheet small{display:block;line-height:1.55}
+.practiceKinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.practiceKinds label{font-size:.83rem;margin-right:5px}
+.practiceKinds input{flex:none}
+.practiceDialog .linkBtn{min-width:65px;font-size:.86rem}
+#practiceError{color:#993e24}
+.batchLink{background:#e8eef9;color:#28567e}
+.batchHead{justify-content:space-between;font-size:.97rem}
+.batchSheet progress{width:100%;display:block;height:10px;accent-color:#0a715a;margin:9px 0}
+#batchNote{font-size:.9rem;color:#095b4a;font-weight:600;overflow-wrap:anywhere;margin:9px 0}
+#batchCost{overflow-wrap:anywhere}
+#batchRun{margin:12px 0 8px}
+.batchStop{background:#ffeadf;border-radius:13px;text-align:center;color:#953c24;font-weight:650}
+.batchList{margin-top:16px}
+.batchList details{margin:6px 0;border-radius:12px}
+.batchList summary{gap:10px;font-size:.86rem;line-height:1.6;justify-content:space-between;overflow-wrap:anywhere}
+.batchList small{white-space:nowrap;flex:none}
+.batchList .ready small{color:#08634f}
+.batchList .aiAnswer,.batchList .linkBtn{padding:0 14px 12px;font-size:.94rem;overflow-wrap:anywhere}
+.batchList details:not(.ready) summary{color:#64776f;font-weight:500}
+@media(max-width:365px){.practiceTools button{font-size:12px}.practiceTools svg.ico{width:14px}.practiceDialog label{margin-right:9px}.practiceKinds{grid-template-columns:1fr}}
+@media print{.practiceTools,.batchLink,.practiceEntry{display:none!important}}
+
+.batchButtons{display:flex;align-items:center;margin:10px 0;background:#e8eef9;border-radius:13px;color:#28567e}
+.batchButtons .batchLink{flex:1;margin:0;min-width:0;line-height:1.55;padding:7px 10px}
+.batchLink small{display:block;font-size:.73rem;font-weight:450}
+.batchPreview{font-size:.8rem;white-space:nowrap;padding:0 10px;border-left:1px solid #ccdcef;min-height:36px;font-weight:600}
+@media(max-width:490px){.paperAssist .petLink{flex-direction:column;gap:0;min-width:48px;padding:4px;font-size:.73rem}.batchLink small{font-size:.69rem}.batchButtons .batchLink{font-size:.84rem;gap:4px;padding-inline:7px}.batchPreview{padding:0 7px;font-size:.76rem}}
+@media(max-width:390px){.paperAssist .batchLink .ico{display:none}}
+@media print{.batchButtons,.paperAssist{display:none!important}}

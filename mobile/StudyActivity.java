@@ -98,6 +98,7 @@ public final class StudyActivity extends Activity {
     }
     @Override protected void onActivityResult(int code,int result,android.content.Intent intent){
         super.onActivityResult(code,result,intent);
+        if(code==VoiceBridge.SPEECH && voice!=null){voice.result(result,intent);return;}
         if(code==PICK_STUDY){
             java.util.ArrayList<android.net.Uri> files=new java.util.ArrayList<>();
             if(result==RESULT_OK && intent!=null){

@@ -78,13 +78,14 @@ function recallAnswer(q){
  return q.ex.replace(/^(<p class="lead">)(?:[ABCD√×][\s　]+|正确[。．]?|错误[。．]?)/,'$1').replace('<p class="lead"></p>','')
 }
 function paperView(){
- var v=page.v,rows=getIds('v',v),mode=page.filter||'all',done=rows.filter(function(id){return progress.recall[id]==='yes'}).length;
+ var cfg=aiConfig(),v=page.v,rows=getIds('v',v),mode=page.filter||'all',done=rows.filter(function(id){return progress.recall[id]==='yes'}).length;
  var revisit=rows.filter(function(id){return progress.recall[id]==='again'}).length;
  header((isDB?'卷'+digits[v]:isOS&&v===5?'计科期末复习·大二下':volumeName(v))+' · 背题',false,btn('recOutput',aiIcon('Download')+'导出打印','aiQuick'));
  bar.innerHTML='<div class="recFooter">'+btn('recMask',aiIcon(page.mask?'BookOpenText':'PanelTopOpen')+(page.mask?'显示答案':'遮住答案'),'secondary')+btn('recJump',ic('grid')+'题号','subtle')+btn('recTop',aiIcon('ArrowUp')+'顶部','subtle')+'</div>';
  var last='',list=rows.filter(function(id){return mode==='all'||(mode==='again'?progress.recall[id]==='again':progress.recall[id]!=='yes')});
  var t='<div class="recFilters">'+[['all','全部 '+rows.length],['unfinished','未掌握 '+(rows.length-done)],['again','待复习 '+revisit]].map(function(a){return btn('recFilter:'+a[0],a[1],a[0]===mode?'on':'')}).join('')+'</div>';
- t+='<div class="recCols"><b>题目与选项</b><div class="sourceSwitch">'+btn('recOriginal',page.original?'显示补充讲解':'只背原答案','recOriginal')+'</div></div>';
+ if(list.length)t+='<div class="paperAssist">'+petLink()+batchLink(list.length)+'</div>';
+ t+='<div class="recCols"><div class="recInkTitle"><b>题目与选项</b>'+ink.allLink()+'</div><div class="sourceSwitch">'+btn('recOriginal',page.original?'显示补充讲解':'只背原答案','recOriginal')+'</div></div>';
  page.visible=list;
  return t+(list.map(function(id){
   var q=B[id],show=!page.mask||page.opened[id],num=rows.indexOf(id)+1,state=progress.recall[id],g=q.g&&last!==q.g?'<details class="recSource"><summary>本组材料 · '+esc(textOf(bank.groups[q.g].match(/<h3>.*?<\/h3>/)[0]))+'</summary><div class="material">'+bank.groups[q.g]+'</div></details>':'';
@@ -93,7 +94,7 @@ function paperView(){
   var ans=q.ans?(q.k===2?(q.ans==='√'?'正确':'错误'):q.ans):'';
   return (isMCU?'':g)+'<article class="recRow" id="rec-'+id+'"><div class="recLeft"><div class="nbRec"><small>'+(isMCU?q.j:String(num).padStart(2,'0'))+'　'+types[q.k]+'</small>'+ink.link(q.id)+nbLink('q-'+q.id)+'</div><p>'+studiedText(q,true)+'</p><div class="recOpts">'+opts+'</div>'+(isMCU&&q.g?'<div class="material">'+bank.groups[q.g]+'</div>':'')+'</div>'+
    '<div class="recRight">'+(show?'<div class="recKey">'+(ans?'<b>'+esc(ans)+'</b>':'')+esc(q.title)+'</div><div class="recWhy'+(page.original?' onlyOriginal':'')+'">'+recallAnswer(q)+'</div>':btn('recShow:'+id,aiIcon('BookOpenText')+'看答案','recCover'))+'</div>'+
-   '<div class="recActions lxRow">'+btn('lxOpen:'+id,aiIcon('Beaker')+'AI 实验')+btn('aiSolve:'+id,aiIcon('Sparkles')+(page.chats&&page.chats[id]?'继续问答':'逐题解答'),'recSolve')+btn('film:'+id,aiIcon('Video')+'视频')+(!isDB?btn('labOpen:'+id,aiIcon('FlaskConical')+'实验'):'')+btn('recFlag:'+id+':again',aiIcon('Bookmark')+'待复习',state==='again'?'again':'')+btn('recFlag:'+id+':yes',aiIcon('CheckCheck')+'已掌握',state==='yes'?'yes':'')+'</div></article>'
+   '<div class="recActions lxRow">'+btn('lxOpen:'+id,aiIcon('Beaker')+'AI 实验')+btn('aiSolve:'+id,aiIcon('Sparkles')+((page.chats&&page.chats[id]||solvedTurn(id,cfg))?'继续问答':'逐题解答'),'recSolve')+btn('film:'+id,aiIcon('Video')+'视频')+(!isDB?btn('labOpen:'+id,aiIcon('FlaskConical')+'实验'):'')+btn('recFlag:'+id+':again',aiIcon('Bookmark')+'待复习',state==='again'?'again':'')+btn('recFlag:'+id+':yes',aiIcon('CheckCheck')+'已掌握',state==='yes'?'yes':'')+'</div></article>'
  }).join('')||'<div class="empty">这组没有题目了。</div>')
 }
 function recDraw(id){
