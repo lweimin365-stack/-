@@ -67,8 +67,7 @@ def focus_questions():
         ans=''.join(block(*b) for b in q['blocks'])
         yield dict(id=f'iotFocus{j}',v=10,vols=[10],j=j,k=k,chapter=ch,source=q['pages'],label=label,originalNo=no,focus=True,tags=[tag],stem=q['stem'],choices=q['choices'],ans=q['ans'],warn=j in (11,18),g='',figure=diagram(q['tree']) if 'tree' in q else '',answerText=next(t[3:] for k,t in q['blocks'] if k=='p' and t.startswith('答案　')),ex='<div class="sourceAnswer"><div class="sourceHeading"><b>标红题原文与详解</b><small>'+e(label)+'</small></div>'+ans+'</div>')
 
-def quick():
-    out=ROOT.parent/'output'/'物联网通信技术-必考题速背.html'
+def quick_html(web=False):
     parts=['''<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>物联网通信技术 · 必考题速背</title><style>
     *{box-sizing:border-box}body{margin:0 auto;max-width:820px;color:#183632;background:#f4f6f2;font:16px/1.75 system-ui;padding:16px;overflow-wrap:anywhere}
     header{border-radius:18px;padding:22px;background:#164b42;color:white}header h1{font-size:24px;margin:4px 0}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
@@ -79,6 +78,8 @@ def quick():
     '''+(ROOT/'iot.css').read_text('utf8')+'''</style><header id="top">物联网通信技术及应用<h1>标红必考题速背</h1>39 道题和 1 组 LoRa 演算，按教材顺序复习<nav>''']
     names={2:'通信原理',3:'ZigBee',4:'蓝牙',5:'RFID',7:'NB-IoT 与 LoRa',8:'移动通信',9:'综合应用'}
     parts.extend(f'<a href="#c{n}">第 {n} 章</a>' for n in names)
+    if web:
+        parts.append('<a href="./?course=iot">打开完整题库</a><a href="print/v35.pdf">打印必考题</a>')
     parts.append('''<button onclick="document.querySelectorAll('details').forEach(el=>el.open=this.textContent==='展开全部');this.textContent=this.textContent==='展开全部'?'收起全部':'展开全部'">展开全部</button></nav></header>''')
     prev=0
     for q in focus_questions():
@@ -88,5 +89,10 @@ def quick():
         for l,c in zip('ABCD',q['choices']):parts.append(f'<button data-ok="{int(q["ans"]==l)}">{l}. {e(c)}</button>')
         parts.append('<details><summary>查看答案与详细解答</summary>'+q['ex']+'</details></article>')
     parts.append('''<script>document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.className=x.dataset.ok==='1'?'ok':x===b?'sel':'');b.parentNode.querySelector('details').open=true})</script></html>''')
-    out.write_text(''.join(parts),'utf8');print(out)
+    return ''.join(parts)
+
+def quick():
+    out=ROOT.parent/'output'/'物联网通信技术-必考题速背.html'
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(quick_html(),'utf8');print(out)
 if __name__=='__main__':quick()
