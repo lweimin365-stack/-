@@ -1,5 +1,5 @@
-const NAME='study-ios-60709a8df4a925';
-const FILES=["index.html","app.webmanifest","apple-touch-icon.png","icon-192.png","icon-512.png","print/v1.pdf","print/v2.pdf","print/v3.pdf","print/v4.pdf","print/v5.pdf","print/v6.pdf","print/v7.pdf","print/v8.pdf","print/v9.pdf","print/v10.pdf","print/v11.pdf","print/v12.pdf","print/v13.pdf","print/v14.pdf","print/v15.pdf","print/v16.pdf","print/v17.pdf","print/v18.pdf","print/v19.pdf","print/v20.pdf","print/v21.pdf","print/v22.pdf","print/v23.pdf","print/v24.pdf","print/v25.pdf"];
+const NAME='study-ios-0144519c92565f';
+const FILES=["index.html","app.webmanifest","apple-touch-icon.png","icon-192.png","icon-512.png","print/v1.pdf","print/v2.pdf","print/v3.pdf","print/v4.pdf","print/v5.pdf","print/v6.pdf","print/v7.pdf","print/v8.pdf","print/v9.pdf","print/v10.pdf","print/v11.pdf","print/v12.pdf","print/v13.pdf","print/v14.pdf","print/v15.pdf","print/v16.pdf","print/v17.pdf","print/v18.pdf","print/v19.pdf","print/v20.pdf","print/v21.pdf","print/v22.pdf","print/v23.pdf","print/v24.pdf","print/v25.pdf","print/v26.pdf","print/v27.pdf","print/v28.pdf","print/v29.pdf","print/v30.pdf","print/v31.pdf","print/v32.pdf","print/v33.pdf","print/v34.pdf","print/v35.pdf","print/iot-all.pdf"];
 const urls=FILES.map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const box=await caches.open(NAME);
