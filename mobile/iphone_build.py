@@ -74,7 +74,10 @@ doc=doc.replace('<title>期末刷题',meta+links+'<title>期末刷题')
 for s in re.findall(r'<script>(.*?)</script>',doc,re.S):assert "'sha256-"+digest(s)+"'" in doc[:1600]
 assert 'window.studyNext' in doc and 'iStorage.getItem' in doc and 'window.StudyTutor=' in doc
 from study_account import integrate as integrate_account
-put(site/'index.html',integrate_account(doc))
+webdoc=integrate_account(doc)
+build=hashlib.sha256(webdoc.encode()).hexdigest()[:16]
+webdoc=webdoc.replace('<title>期末刷题',f'<meta name="study-build" content="{build}"><title>期末刷题',1)
+put(site/'index.html',webdoc)
 icon=Image.new('RGB',(1024,1024),'#0c5449')
 draw=ImageDraw.Draw(icon)
 for y in range(1024): draw.line([(0,y),(1024,y)],fill=(11,65+y*42//1024,63+y*26//1024))
@@ -92,7 +95,8 @@ all_iot=Path('assets/print/iot-all.pdf');shutil.copyfile(all_iot,site/'print'/al
 files=['index.html','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']+['print/v%d.pdf'%v for v in range(1,36)]+['print/iot-all.pdf']
 sig=hashlib.sha256(read('iphone-worker.js').encode())
 for f in files:sig.update((site/f).read_bytes())
-put(site/'sw.js',read('iphone-worker.js').replace('/*VERSION*/',sig.hexdigest()[:14]).replace('/*FILES*/',dump(files)))
+hashes=[hashlib.sha256((site/f).read_bytes()).hexdigest() for f in files]
+put(site/'sw.js',read('iphone-worker.js').replace('/*VERSION*/',sig.hexdigest()[:14]).replace('/*FILES*/',dump(files)).replace('/*BUILD*/',build).replace('/*HASHES*/',dump(hashes)))
 with zipfile.ZipFile(dest/'期末刷题-Safari网站包.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
     for f in files+['sw.js']:z.write(site/f,f)
 # Native page uses an exact local copy and a different network policy.

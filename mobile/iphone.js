@@ -6,6 +6,7 @@ var iLan=!iNative&&!window.isSecureContext,iPath=iNative?'native':iLan?'lan':'we
 document.documentElement.classList.add(iPath);
 var iQueue=[],iReceiver=null,iDirty=false,iModal=null,iPrev=null,iApi=null,iCalls=new Map();
 var iOffline=iNative?'离线题库 · 本机保存':iLan?'局域网 · 需电脑在线':'准备离线题库…';
+var iNewBuild=false;
 var iState=iNative?iNative.state:null;
 if(iState&&!iState.mcu)iState.mcu={notes:[],labs:[]};
 if(iState&&!iState.net)iState.net={notes:[],labs:[]};
@@ -119,9 +120,11 @@ function iLayer(title,body){
  iModal.querySelector('.closeApple').focus({preventScroll:true})
 }
 function iHome(){
+ if(iNewBuild)return '<button class="iphoneLink" data-action="phoneHelp"><span id="iPhoneStatus">新题库已就绪</span><span>刷新使用新版'+ic('right')+'</span></button>';
  return '<button class="iphoneLink" data-action="phoneHelp"><span id="iPhoneStatus">'+esc(iOffline)+'</span><span>'+(iNative?'使用说明':iLan?'下载离线包':innerWidth>800?'离线使用说明':'添加到主屏幕')+ic('right')+'</span></button>'
 }
 function iHow(){
+ if(iNewBuild){location.reload();return}
  if(iNative){
   iLayer('iPhone 离线版','<div class="phoneInfo"><strong>五门课 · 835 题</strong><p>题库、实验、课件、原卷扫描页和背题 PDF 已放进手机。做题记录会自动保存在本机。用完请正常关闭窗口。</p></div><p>AI 需要网络。在首页的 API 设置中填入自己的服务商地址和模型。测试、提问或生成 AI 内容时会调用接口。</p><p>旁白使用系统中文朗读。保存 PDF 后在“文件”中打开，点共享可打印。</p>');return
  }
@@ -168,14 +171,26 @@ function iInit(){
  function status(s){iOffline=s;if(el('iPhoneStatus'))el('iPhoneStatus').textContent=s}
  if(iNative||iLan)return;
  if(!('serviceWorker' in navigator))return status('本次在线使用');
- navigator.serviceWorker.register('./sw.js').then(function(reg){
-  var wait=setTimeout(function(){status('离线资源未就绪，请联网重试')},50000);
-  navigator.serviceWorker.ready.then(async function(){
-   var names=await caches.keys();
-   var ready=names.some(function(s){return s.indexOf('study-ios-')===0});
-   clearTimeout(wait);status(ready?'离线题库已就绪':'在线使用 · 尚未缓存')
-  }).catch(function(){status('本次在线使用')})
- }).catch(function(){status('在线使用 · 尚未缓存')})
+ var sw=navigator.serviceWorker,build=document.querySelector('meta[name="study-build"]').content;
+ var wait=setTimeout(function(){status('离线题库仍在准备')},50000);
+ function prepare(){if(sw.controller)sw.controller.postMessage('study:prepare')}
+ sw.addEventListener('message',function(e){
+  var m=e.data;
+  if(!m||m.type!=='study:cache'||e.source!==sw.controller)return;
+  clearTimeout(wait);
+  // Keep the open question and any unsaved writing intact until the learner returns home.
+  var changed=iNewBuild!==(m.build!==build);
+  iNewBuild=m.build!==build;
+  if(changed&&el('iPhoneStatus'))el('iPhoneStatus').parentNode.outerHTML=iHome();
+  if(!iNewBuild)status(m.state==='ready'?'离线题库已就绪':m.state==='partial'?'题库可离线 · 附件待补全':'题库可离线 · 正在下载附件')
+ });
+ sw.addEventListener('controllerchange',prepare);
+ window.addEventListener('online',prepare);
+ prepare();
+ sw.register('./sw.js',{updateViaCache:'none'}).then(function(reg){
+  if(!sw.controller&&reg.active)reg.active.postMessage('study:prepare');
+  window.addEventListener('online',function(){reg.update().catch(function(){})})
+ }).catch(function(){if(!sw.controller){clearTimeout(wait);status('在线使用 · 尚未缓存')}})
 }
 function iNativeNotes(){
  archive=iState[courseId].notes;

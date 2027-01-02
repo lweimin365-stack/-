@@ -36,12 +36,16 @@ def check():
             out['print'][p.name]=data
         else:out[name]=data
     assert sig.hexdigest()[:14].encode() in out['sw.js']
+    assert hashlib.sha256(out['index.html']).hexdigest().encode() in out['sw.js']
     # Keep the lightweight handout independent of the full app's offline cache.
     quick=quick_html(web=True).encode('utf8')
     assert quick.count(b'<article>')==40 and quick.count(b'<details>')==40
-    assert len(quick)<150000 and b'./?course=iot' in quick and b'print/v35.pdf' in quick
+    assert len(quick)<150000 and b'./study-116.html?course=iot' in quick and b'print/v35.pdf' in quick
     out['iot.html']=quick
     doc=out['index.html']
+    # Older installed workers ignore the query string on / and /index.html.
+    # A distinct pathname reaches the full five-course app even with v1.15 installed.
+    out['study-116.html']=doc
     assert all(x.encode() in doc for x in ('计算机网络','物联网通信技术','iot1q1','iot9q4','iotFocus40','标红必考题','osppt-1','osstudy-12','netq80','mcu174','v10k','导入复习资料','window.StudyTutor=','aiSolve','KaTeX_Main','逐题解答','notebookAction','我的笔记'))
     assert not re.search(rb'(?i)wxid_|[a-z]:[\\/]+Users[\\/]|OneDrive[\\/]|(?:gh[pousr]_|github_pat_|sk-(?:proj-)?)[a-zA-Z0-9_-]{24,}|-----BEGIN [^-]*PRIVATE KEY-----',doc)
     print('Verified website snapshot',hashlib.sha256(doc).hexdigest())
@@ -57,7 +61,7 @@ if __name__=='__main__':
         git('fetch','--no-tags','origin',target)
         if git('rev-parse','FETCH_HEAD')!=prev:raise SystemExit('Branch changed, please retry.')
         base=['.nojekyll','print']+files[:6]
-        assert git('ls-tree','--name-only',prev).splitlines() in (sorted(base),sorted(base+['iot.html']))
+        assert git('ls-tree','--name-only',prev).splitlines() in (sorted(base),sorted(base+['iot.html']),sorted(base+['iot.html','study-116.html']))
         assert git('log','-1','--format=%s',prev).startswith('期末刷题网站 ')
         parent=['-p',prev]
     oid=tree(data)

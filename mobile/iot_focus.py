@@ -79,7 +79,7 @@ def quick_html(web=False):
     names={2:'通信原理',3:'ZigBee',4:'蓝牙',5:'RFID',7:'NB-IoT 与 LoRa',8:'移动通信',9:'综合应用'}
     parts.extend(f'<a href="#c{n}">第 {n} 章</a>' for n in names)
     if web:
-        parts.append('<a href="./?course=iot">打开完整题库</a><a href="print/v35.pdf">打印必考题</a>')
+        parts.append('<a href="./study-116.html?course=iot">打开完整题库</a><a href="print/v35.pdf">打印必考题</a>')
     parts.append('''<button onclick="document.querySelectorAll('details').forEach(el=>el.open=this.textContent==='展开全部');this.textContent=this.textContent==='展开全部'?'收起全部':'展开全部'">展开全部</button></nav></header>''')
     prev=0
     for q in focus_questions():
