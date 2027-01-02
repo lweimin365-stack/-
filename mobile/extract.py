@@ -60,13 +60,17 @@ from network_bank import build_network
 network_data=json.dumps(build_network(),ensure_ascii=False,separators=(',',':'))
 Path('build/network-bank.json').write_text(network_data,encoding='utf8')
 logic=logic.replace('/*NETWORK_BANK*/',network_data.replace('</','<\\/'))
+from iot_bank import build_iot
+iot_data=json.dumps(build_iot(),ensure_ascii=False,separators=(',',':'))
+Path('build/iot-bank.json').write_text(iot_data,encoding='utf8')
+logic=logic.replace('/*IOT_BANK*/',iot_data.replace('</','<\\/'))
 import base64
 clips=[base64.b64encode(Path(f'audio/line{n}.mp3').read_bytes()).decode() for n in range(9)]
 logic=logic.replace('/*VOICE_CLIPS*/',json.dumps(clips))
 engine={'wasm':base64.b64encode(Path('sql-wasm.wasm').read_bytes()).decode(),'worker':base64.b64encode((txt('sql-wasm.js')+'\n'+txt('sql-worker.js')).encode()).decode()}
 logic=logic.replace('/*SQL_ASSETS*/',json.dumps(engine)).replace('/*SQL_EXAMPLES*/',json.dumps(sql,ensure_ascii=False).replace('</','<\\/'))
 notices='\n'.join(txt(f) for f in ['pptxgen-LICENSE.txt','jszip-LICENSE.txt','sql-LICENSE.txt','vendor/pdfjs-LICENSE.txt','vendor/cfb-LICENSE.txt','vendor/katex/LICENSE'])
-doc=txt('ui.html').replace('</body>','<!--'+notices.replace('--','—')+'-->\n</body>').replace('/*STYLE*/','\n'.join(txt(f) for f in ['ui.css','tutor.css','study.css','lab.css','recall.css','film.css','studio.css','director.css','editor.css','os.css','mcu.css','materials.css','chat.css','notebook.css','source_answers.css','handwriting.css','inline-tutor.css','interactive.css','practice.css','companion.css','selection.css'])).replace('/*DATA*/',data).replace('/*LOGIC*/',logic)
+doc=txt('ui.html').replace('</body>','<!--'+notices.replace('--','—')+'-->\n</body>').replace('/*STYLE*/','\n'.join(txt(f) for f in ['ui.css','tutor.css','study.css','lab.css','recall.css','film.css','studio.css','director.css','editor.css','os.css','mcu.css','materials.css','chat.css','notebook.css','source_answers.css','handwriting.css','inline-tutor.css','interactive.css','practice.css','companion.css','selection.css','iot.css'])).replace('/*DATA*/',data).replace('/*LOGIC*/',logic)
 # Bundle KaTeX and only the WOFF2 font sources for offline WebView and Safari.
 def font_source(match):
     data=base64.b64encode(Path('vendor/katex',match[1]).read_bytes()).decode()
@@ -90,4 +94,4 @@ for file in ['vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs']:
 doc=doc.replace("script-src 'unsafe-inline'",'script-src '+' '.join(digests)+" 'wasm-unsafe-eval'; worker-src blob:; frame-src 'none'; base-uri 'none'; form-action 'none'")
 Path('assets').mkdir(exist_ok=True)
 Path('assets/index.html').write_text(doc,encoding='utf8')
-print('phone app',len(bank['questions']),'+ 110 + 174 + 80 questions,',len(doc.encode()),'bytes')
+print('phone app',len(bank['questions']),'+ 110 + 174 + 80 + 126 questions,',len(doc.encode()),'bytes')

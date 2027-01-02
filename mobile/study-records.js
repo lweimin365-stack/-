@@ -1,6 +1,6 @@
 // Shared by the web client and the cloud function. All study days use China time.
 function makeStudyRecords(){
- const sizes={db:345,os:110,mcu:174,net:80};
+ const sizes={db:345,os:110,mcu:174,net:80,iot:126};
  function day(time){return new Date(time+8*3600000).toISOString().slice(0,10)}
  function empty(){
   const courses={};
@@ -8,6 +8,7 @@ function makeStudyRecords(){
   return {courses,days:{}}
  }
  function apply(data,e){
+  if(sizes[e.course]&&!data.courses[e.course])data.courses[e.course]={answers:{},stars:{}};
   const course=data.courses[e.course],date=day(e.at);
   const d=data.days[date]||(data.days[date]=[0,0,0,0]);
   if(e.kind==='answer'||e.kind==='star'){
@@ -24,7 +25,7 @@ function makeStudyRecords(){
  function stats(data){
   const counts={},totals={done:0,yes:0,stars:0};
   for(const id of Object.keys(sizes)){
-   const course=data.courses[id],a=Object.values(course.answers);
+   const course=data.courses[id]||{answers:{},stars:{}},a=Object.values(course.answers);
    const c=counts[id]={done:a.length,yes:a.filter(x=>x[1]===1).length,stars:Object.values(course.stars).filter(x=>x[1]===1).length};
    for(const k of Object.keys(totals))totals[k]+=c[k]
   }

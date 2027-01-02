@@ -65,6 +65,7 @@ function labGo(p,replace){
  document.body.classList.add('labActive');labDraw()
 }
 function labStart(qid,key,index,replace){
+ if(isIoT)return liveLab.act(['lxOpen',qid||'topic-'+key]);
  if(isNetwork)return networkStart(qid,key,replace);
  if(!isDB)return osStart(qid,key,null,replace);
  var q=B[qid],k=key||q.tags[0],lesson=q&&q.tags[0]===k&&experiments[qid]?qid:k;

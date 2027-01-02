@@ -29,7 +29,7 @@ function pickRows(st){
  }
  function lines(title,text){group(title,pickSentences(text).map(function(t){return {title:title,text:t}}))}
  lines('题干',q.stem);
- var map=page.name==='quiz'&&page.optionMap[q.id],letters=q.k===1?'ABCD':'√×';
+ var map=page.name==='quiz'&&page.optionMap[q.id],letters=q.k===2?'√×':'ABCDEFGH';
  group('选项',q.choices.map(function(_,i){
   var j=map?map[i]:i;
   return {title:'选项 '+letters[i]+(map?'（原题 '+letters[j]+'）':''),text:q.choices[j]}
@@ -37,7 +37,7 @@ function pickRows(st){
  var elx=document.createElement('div');elx.innerHTML=q.ex;
  elx.querySelectorAll('.sourceHeading,.studyHeading,.wideTip,script,style').forEach(function(n){n.remove()});
  var answer=elx.querySelector('.sourceAnswer');
- if(answer){lines('原题库答案',aiText(answer.innerHTML));answer.remove()}
+ if(answer){lines(q.derived?'原卷说明':'原题库答案',aiText(answer.innerHTML));answer.remove()}
  lines('补充讲解',aiText(elx.innerHTML));
  if(q.g)lines('共用材料',aiText(bank.groups[q.g]));
  var turns=st.chat.pairs;

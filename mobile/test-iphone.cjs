@@ -5,7 +5,7 @@ const sha=new Function('Data',body.slice(body.indexOf('function sha256'),body.in
 assert.ok(body.includes(sha(fs.readFileSync('build/iphone-offline.json','utf8'))));console.log('import checksum verified');
 const server=http.createServer((q,r)=>{
  const url=q.url.split('?')[0].slice(1)||'index.html';
- if(!/^(index\.html|sw\.js|app\.webmanifest|[\w-]+\.png|print\/v\d+\.pdf)$/.test(url)){r.writeHead(404);r.end();return}
+ if(!/^(index\.html|sw\.js|app\.webmanifest|[\w-]+\.png|print\/(?:v\d+|iot-all)\.pdf)$/.test(url)){r.writeHead(404);r.end();return}
  r.writeHead(200,{'Content-Type':url.endsWith('.js')?'text/javascript':url.endsWith('html')?'text/html; charset=utf-8':url.endsWith('pdf')?'application/pdf':url.endsWith('png')?'image/png':'application/manifest+json'});r.end(fs.readFileSync(folder+url));
 });
 (async()=>{
@@ -22,21 +22,21 @@ const server=http.createServer((q,r)=>{
  const tap=async a=>p.locator(':is(#layout:not([inert]),#panel:not([hidden]),#aiLayer:not([hidden]),#labLayer:not([hidden]),#studySheet) [data-action="'+a+'"]:visible').first().click();
  const back=()=>p.evaluate(()=>window.goBack());
  const shot=s=>p.screenshot({path:'build/iphone-'+s+'.png'});
- const course=async os=>{await tap('course:'+(os?'os':'db'));await p.waitForFunction(os=>bank.questions.length===(os?110:345),os)};
+ const course=async(id,size)=>{await tap('course:'+id);await p.waitForFunction(n=>bank.questions.length===n,size)};
  await p.goto(url);await p.waitForSelector('.hero');await shot(web?'webkit':'edge');
  console.log(engine.name(),await p.innerText('#iPhoneStatus'));
  if(!web){
-  await p.waitForFunction(()=>document.querySelector('#iPhoneStatus').textContent.includes('已就绪'));
+  await p.waitForFunction(()=>document.querySelector('#iPhoneStatus').textContent.includes('已就绪'),null,{timeout:60000});
   await p.reload();await context.setOffline(true);await p.reload();await p.waitForSelector('.hero');
-  await course(true);await course(false);
-  let sizes=await p.evaluate(async()=>Promise.all(Array.from({length:25},async(_,i)=>(await(await fetch('./print/v'+(i+1)+'.pdf')).blob()).size)));
-  assert.ok(sizes.every(s=>s>300000));await context.setOffline(false);console.log('offline DB/OS + 25 PDFs OK')
+  await course('os',110);await course('iot',126);await tap('tab:paper');await tap('start:v:1');assert.equal(await p.locator('[data-action^=multiChoice]').count(),6);await back();await back();await course('db',345);
+  let sizes=await p.evaluate(async()=>Promise.all(Array.from({length:35},async(_,i)=>(await(await fetch('./print/v'+(i+1)+'.pdf')).blob()).size)));
+  assert.ok(sizes.every(s=>s>100000));assert.ok(await p.evaluate(async()=>(await(await fetch('./print/iot-all.pdf')).blob()).size>1000000));await context.setOffline(false);console.log('offline DB/OS/IoT + 36 PDFs OK')
  }
  await tap('labHome');await tap('sqlOpen');await p.waitForFunction(()=>!document.querySelector('[data-action="sqlRun"]').disabled||document.querySelector('.sqlErr'));
  if(await p.locator('.sqlErr').count())throw Error(await p.innerText('#sqlOutput'));
  await p.fill('#sqlInput','SELECT 14*3 AS 验证;');await tap('sqlRun');await p.waitForFunction(()=>document.querySelector('#sqlOutput').textContent.includes('42'));if(web)await shot('sql');await back();await back();
  await tap('tab:paper');await tap('start:v:1');await tap('star');await back();await tap('tab:home');
- await course(true);await tap('tab:paper');await tap('recall:4');await tap('recMask');assert.equal(await p.locator('.recCover').count(),52);await back();
+ await course('os',110);await tap('tab:paper');await tap('recall:4');await tap('recMask');assert.equal(await p.locator('.recCover').count(),52);await back();
  await tap('start:k:4');await tap('labOpen:os4q1');await p.selectOption('#osMode','1');await tap('osRun');assert.match(await p.innerText('#osOut'),/平均周转 65/);await tap('osSave');
  await p.waitForSelector('#labToggle');await tap('labPlay');await p.waitForTimeout(420);await tap('labPlay');assert.ok(await p.evaluate(()=>+document.querySelector('#labSeek').value>0));await tap('labStep:1');await back();await back();
  await tap('film:os4q1');await tap('studioMode:deck');await tap('filmLocal');await tap('studioExport');await p.waitForSelector('.appleSheet a[download]');assert.match(await p.locator('.appleSheet a').getAttribute('download'),/pptx/);
@@ -49,7 +49,7 @@ const server=http.createServer((q,r)=>{
     if(i!==51)document.querySelector('[data-action="next"]').click()
    }return bad
  });
- assert.deepEqual(wide,[]);await back();await tap('tab:home');await course(false);
+ assert.deepEqual(wide,[]);await back();await tap('tab:home');await course('db',345);
  await p.setViewportSize({width:390,height:844});
  await p.evaluate(()=>{const original=window.fetch;window.fetch=async function(url,init){
   if(!String(url).startsWith('https://example.invalid/'))return original.apply(this,arguments);

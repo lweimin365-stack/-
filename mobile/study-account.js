@@ -40,7 +40,7 @@ var studyAccount=(function(){
   return d
  }
  function project(p,id,data){
-  const c=data.courses[id];p.record={};p.wrong={};p.marked={};
+  const c=data.courses[id]||{answers:{},stars:{}};p.record={};p.wrong={};p.marked={};
   for(const [k,v] of Object.entries(c.answers).sort((a,b)=>a[1][0]-b[1][0])){
    if(!Object.prototype.hasOwnProperty.call(B,k))continue;
    p.record[k]=v[1]?'yes':'no';if(!v[1])p.wrong[k]=1
@@ -145,7 +145,7 @@ var studyAccount=(function(){
   const recent=Array.from({length:7},(_,i)=>{const date=model.day(Date.now()-(6-i)*86400000);return {date,n:(d.days[date]||[0])[0]}});
   const max=Math.max(1,...recent.map(day=>day.n));
   text+='<div class="acSection"><h3>近 7 天作答</h3><div class="acChart">'+recent.map(({date,n},i)=>'<div><b>'+n+'</b><span><i style="height:'+Math.max(3,n*100/max)+'%"></i></span><small>'+(i===6?'今天':date.slice(5).replace('-','/'))+'</small></div>').join('')+'</div></div>'+
-   '<div class="acSection"><h3>四科进度 <small>共练过 '+totals.done+' 题</small></h3>';
+   '<div class="acSection"><h3>五科进度 <small>共练过 '+totals.done+' 题</small></h3>';
   for(const [id,c] of Object.entries(counts)){
    const limit=model.sizes[id];
    text+='<div class="acCourse"><div><b>'+esc(id==='mcu'?'单片机':courses[id])+'</b><small>待复习 '+(c.done-c.yes)+' · 已练 '+c.done+' / '+limit+'</small></div><span><i style="width:'+Math.min(100,c.done*100/limit)+'%"></i></span></div>'
@@ -175,7 +175,7 @@ var studyAccount=(function(){
    if(!/^[2-9A-HJ-NP-Z]{8}$/.test(p.code)||!/^[a-f0-9]{64}$/.test(p.ticket))throw Error('invalid');
    pairing=p;
    const img=p.image&&/^[a-zA-Z0-9+/=]+$/.test(p.image)?'<img alt="微信小程序码" src="data:image/jpeg;base64,'+p.image+'">':'';
-   el('acPair').innerHTML=img+'<p>'+(img?'用微信扫码，或在':'打开')+'「期末刷题」小程序，输入配对码。</p><strong>'+p.code.slice(0,4)+' '+p.code.slice(4)+'</strong><p id="acTimer"></p><small>请只确认自己打开的网页。同步四科答题、错题、收藏、实验次数和学习时长。游客记录保留在本机。</small>'+btn('accountOpen','取消','secondary full');
+   el('acPair').innerHTML=img+'<p>'+(img?'用微信扫码，或在':'打开')+'「期末刷题」小程序，输入配对码。</p><strong>'+p.code.slice(0,4)+' '+p.code.slice(4)+'</strong><p id="acTimer"></p><small>请只确认自己打开的网页。同步五科答题、错题、收藏、实验次数和学习时长。游客记录保留在本机。</small>'+btn('accountOpen','取消','secondary full');
    const end=Math.min(p.until,Date.now()+180000);
    while(id===loginID){
     if(Date.now()>end)throw Error('expired');

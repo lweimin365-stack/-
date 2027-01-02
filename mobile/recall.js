@@ -90,9 +90,10 @@ function paperView(){
  return t+(list.map(function(id){
   var q=B[id],show=!page.mask||page.opened[id],num=rows.indexOf(id)+1,state=progress.recall[id],g=q.g&&last!==q.g?'<details class="recSource"><summary>本组材料 · '+esc(textOf(bank.groups[q.g].match(/<h3>.*?<\/h3>/)[0]))+'</summary><div class="material">'+bank.groups[q.g]+'</div></details>':'';
   last=q.g;
-  var opts=q.k===1?q.choices.map(function(x,i){return '<div><b>'+('ABCD'[i])+'</b>'+esc(x)+'</div>'}).join(''):'';
-  var ans=q.ans?(q.k===2?(q.ans==='√'?'正确':'错误'):q.ans):'';
-  return (isMCU?'':g)+'<article class="recRow" id="rec-'+id+'"><div class="recLeft"><div class="nbRec"><small>'+(isMCU?q.j:String(num).padStart(2,'0'))+'　'+types[q.k]+'</small>'+ink.link(q.id)+nbLink('q-'+q.id)+'</div><p>'+studiedText(q,true)+'</p><div class="recOpts">'+opts+'</div>'+(isMCU&&q.g?'<div class="material">'+bank.groups[q.g]+'</div>':'')+'</div>'+
+  var opts=q.k===1||q.k===6?q.choices.map(function(x,i){return '<div><b>'+('ABCDEFGH'[i])+'</b>'+(q.choicesHtml?q.choicesHtml[i]:esc(x))+'</div>'}).join(''):'';
+  var ans=q.ans&&!q.derived?(q.k===2?(q.ans==='√'?'正确':'错误'):q.k===6?q.ans.split('').join('、'):q.ans):'';
+  var iotSource=iotSourceLinks(q);
+  return (isMCU?'':g)+'<article class="recRow" id="rec-'+id+'"><div class="recLeft"><div class="nbRec"><small>'+(isMCU?q.j:String(num).padStart(2,'0'))+'　'+(q.focus?esc(q.label):types[q.k])+'</small>'+ink.link(q.id)+nbLink('q-'+q.id)+'</div><p>'+studiedText(q,true)+'</p>'+(q.figure||'')+'<div class="recOpts">'+opts+'</div>'+iotSource+(isMCU&&q.g?'<div class="material">'+bank.groups[q.g]+'</div>':'')+'</div>'+
    '<div class="recRight">'+(show?'<div class="recKey">'+(ans?'<b>'+esc(ans)+'</b>':'')+esc(q.title)+'</div><div class="recWhy'+(page.original?' onlyOriginal':'')+'">'+recallAnswer(q)+'</div>':btn('recShow:'+id,aiIcon('BookOpenText')+'看答案','recCover'))+'</div>'+
    '<div class="recActions lxRow">'+btn('lxOpen:'+id,aiIcon('Beaker')+'AI 实验')+btn('aiSolve:'+id,aiIcon('Sparkles')+((page.chats&&page.chats[id]||solvedTurn(id,cfg))?'继续问答':'逐题解答'),'recSolve')+btn('film:'+id,aiIcon('Video')+'视频')+(!isDB?btn('labOpen:'+id,aiIcon('FlaskConical')+'实验'):'')+btn('recFlag:'+id+':again',aiIcon('Bookmark')+'待复习',state==='again'?'again':'')+btn('recFlag:'+id+':yes',aiIcon('CheckCheck')+'已掌握',state==='yes'?'yes':'')+'</div></article>'
  }).join('')||'<div class="empty">这组没有题目了。</div>')

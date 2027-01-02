@@ -1,0 +1,2285 @@
+{
+  "titles": [
+    "",
+    "WLAN 与 Wi-Fi",
+    "蓝牙、Mesh 与 ZigBee",
+    "LoRa 与 NB-IoT",
+    "RFID 与感知层",
+    "物联网协议与信道编码",
+    "蜂窝规划与系统设计"
+  ],
+  "types": [
+    "全部题型",
+    "单项选择",
+    "判断题",
+    "简答题",
+    "计算题",
+    "综合设计",
+    "多项选择",
+    "填空题"
+  ],
+  "volumes": [
+    "",
+    "复习题一",
+    "复习题二",
+    "复习题三",
+    "复习题四",
+    "复习题五",
+    "复习题六",
+    "复习题七",
+    "复习题八",
+    "复习题九"
+  ],
+  "points": {
+    "wlan": {
+      "ch": 1,
+      "name": "WLAN 与 Wi-Fi",
+      "body": "WLAN 是无线局域网。复习时分清 802.11 无线局域网的物理层和数据链路层结构，以及 MAC 管理、控制、数据相关概念。",
+      "example": "把 Wi-Fi 想成没有网线的本地网络。终端通过 AP 接入，管理帧帮助发现、加入和认证，控制帧辅助数据传送。",
+      "tip": "题目会问物理层子层、数据链路层子层和 MAC 帧类型，注意不要把它们混为一层。"
+    },
+    "bluetooth": {
+      "ch": 2,
+      "name": "蓝牙与 Mesh",
+      "body": "蓝牙是短距离无线通信技术。Mesh 采用多节点转发扩大覆盖，复习节点类型、连接形态、安全机制和洪泛通信。",
+      "example": "一个节点收到消息后，可以按 Mesh 机制继续转发，让消息到达直接通信范围以外的节点。",
+      "tip": "微微网与散射网名称相近。前者由设备互联形成，多个网重叠可构成覆盖更大的散射网。"
+    },
+    "zigbee": {
+      "ch": 2,
+      "name": "ZigBee 网络",
+      "body": "ZigBee 网络常见协调器、路由器和终端设备。树形组网会用到节点地址和 Cskip 偏移量。",
+      "example": "协调器建立网络，路由器转发并允许子节点加入，终端采集数据且通常休眠。",
+      "tip": "协调器在一个 ZigBee 网络中只有一个。计算地址时要先按深度算 Cskip，再按原题拓扑逐节点计算。"
+    },
+    "lpwan": {
+      "ch": 3,
+      "name": "LoRa 与 NB-IoT",
+      "body": "LoRa 和 NB-IoT 是低功耗广域网的两条常见路线。LoRa 使用 CSS 扩频，NB-IoT 建立在蜂窝网络基础上。",
+      "example": "偏远传感器需要低功耗、远距离回传时，可以比较 LoRa 自建网关和 NB-IoT 运营商网络的条件。",
+      "tip": "LoRaWAN Class A、B、C 的接收窗口不同。NB-IoT 部署方式有 Stand-alone、Guard-band 和 In-band。"
+    },
+    "rfid": {
+      "ch": 4,
+      "name": "RFID 识别与门禁",
+      "body": "RFID 系统由电子标签、读写器和应用系统组成。无源标签可从读写器射频场获得能量。",
+      "example": "读写器发射射频信号，标签返回编码，后台识别 ID 后按权限执行开门或记录等操作。",
+      "tip": "设计题要交代标签、读写器、控制器、上位机、数据库之间的数据流和权限校验。"
+    },
+    "protocol": {
+      "ch": 5,
+      "name": "物联网协议与无线接入",
+      "body": "复习题覆盖 MQTT、CoAP、IPv6、OFDM 和蜂窝技术。关注各协议所在层、传输机制和关键字段。",
+      "example": "CoAP 常用于受限设备与低带宽网络，题目会考它使用的传输层协议及 Observe 订阅通知。",
+      "tip": "MQTT QoS 0、1、2 分别是最多一次、至少一次、恰好一次。"
+    },
+    "coding": {
+      "ch": 5,
+      "name": "信道编码与信息量",
+      "body": "信息量计算按各符号出现次数和概率累加。CRC 把生成多项式转换为二进制除数，再进行模 2 除法。",
+      "example": "先把原始报文末尾补上生成多项式阶数那么多个 0，求余数后将余数附到原报文后面。",
+      "tip": "模 2 除法不借位、不进位。CRC 余数位数比生成多项式二进制长度少一位。"
+    },
+    "cell": {
+      "ch": 6,
+      "name": "蜂窝小区规划",
+      "body": "无线小区规划需结合用户密度、覆盖条件、地形、容量和频谱利用率。六边形便于在平面上连续拼接。",
+      "example": "人口密集区通常需要更细的覆盖规划，用户稀疏区域可采用较大的服务小区。",
+      "tip": "题目问为什么不一律按相同大小划分时，要从负载分布和实际环境回答。"
+    },
+    "architecture": {
+      "ch": 6,
+      "name": "M2M 与系统设计",
+      "body": "物联网系统设计要从感知、通信、平台和应用侧说明数据采集、传输、处理及权限控制。",
+      "example": "远程抄表可由智能表计采集数据，经 NB-IoT 基站传至云端平台，再由手机或 PC 查看。",
+      "tip": "设计题要画出数据从终端到平台再到用户界面的路径，并说明各模块的功能。"
+    }
+  },
+  "aliases": {
+    "wlan": "WLAN|Wi-Fi|WiFi|无线局域网|MAC|AP|RTS|CTS|ACK|802.11",
+    "bluetooth": "蓝牙|Bluetooth|mesh|微微网|散射网|洪流模式",
+    "zigbee": "ZigBee|协调器|路由器|终端设备|Cskip|802.15.4",
+    "lpwan": "NB-IoT|LoRa|LoRaWAN|LPWAN|扩频因子|Class A|Class B|Class C|CSS",
+    "rfid": "RFID|电子标签|读写器|EPC|无源标签|门禁",
+    "protocol": "MQTT|CoAP|QoS|OFDM|IPv6|UDP|Observe|5G|ALOHA",
+    "coding": "CRC|循环冗余校验|生成多项式|信噪比|SNR|信息量|离散信源|模 2 除法",
+    "cell": "蜂窝|无线小区|频率复用|六边形",
+    "architecture": "M2M|物联网|感知层|网络层|应用层|网关|抄表系统"
+  },
+  "questions": [
+    {
+      "k": 6,
+      "choices": [
+        "终端自由放置",
+        "有线网络的延伸",
+        "便于便携设备的接入",
+        "不受场地限制",
+        "安全性能高",
+        "支持移动IP"
+      ],
+      "ans": "ABCDF",
+      "stem": "WLAN的主要优点有哪些？",
+      "answerText": "参考答案：A、B、C、D、F\n答案解析：无",
+      "v": 1,
+      "pdfPage": 1,
+      "originalNo": "1",
+      "source": "复习题一.pdf · 第 1 页",
+      "tags": [
+        "wlan"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "WLAN 让终端摆脱网线，随时接入或移动。无线信号也可能越过墙壁，安全性要靠认证、加密等措施保障。",
+      "j": 1,
+      "id": "iot1q1",
+      "label": "复习题一 · 第 1 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "物理层会聚子层",
+        "媒体访问控制层",
+        "逻辑链路控制层",
+        "物理介质依赖子层"
+      ],
+      "ans": "AD",
+      "stem": "WLAN的物理层分为哪两个子层？",
+      "answerText": "参考答案：A、D\n答案解析：无",
+      "v": 1,
+      "pdfPage": 2,
+      "originalNo": "1",
+      "source": "复习题一.pdf · 第 2 页",
+      "tags": [
+        "wlan"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "物理层分两步。会聚子层把上层数据整理成适合发送的格式，介质依赖子层负责把它实际发到无线介质上。",
+      "j": 2,
+      "id": "iot1q2",
+      "label": "复习题一 · 第 2 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "IEEE 802.11",
+        "IEEE 802.11a",
+        "IEEE 802.11b",
+        "IEEE 802.11c",
+        "IEEE 802.11g",
+        "IEEE 802.11n",
+        "IEEE 802.11ac"
+      ],
+      "ans": "ABCEFG",
+      "stem": "Wi-Fi 的主要协议包括哪些？",
+      "answerText": "参考答案：A、B、C、E、F、G",
+      "v": 1,
+      "pdfPage": 3,
+      "originalNo": "2",
+      "source": "复习题一.pdf · 第 3 页",
+      "tags": [
+        "wlan"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "逐个看末尾字母。D 写的是 11c，G 才是 11ac，漏看 a 就会选错。",
+      "j": 3,
+      "id": "iot1q3",
+      "label": "复习题一 · 第 3 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "应用层",
+        "媒体访问控制层",
+        "表示层",
+        "逻辑链路控制层"
+      ],
+      "ans": "BD",
+      "stem": "无线局域网的数据链路层包括哪两个子层？",
+      "answerText": "参考答案：B、D\n答案解析：无",
+      "v": 1,
+      "pdfPage": 4,
+      "originalNo": "1",
+      "source": "复习题一.pdf · 第 4 页",
+      "tags": [
+        "wlan"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "记住上下位置。逻辑链路控制层 LLC 对接上层，媒体访问控制层 MAC 管理谁在什么时候使用信道。",
+      "j": 4,
+      "id": "iot1q4",
+      "label": "复习题一 · 第 4 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "MAC管理信息帧",
+        "MAC连接信息帧",
+        "MAC控制信息帧",
+        "MAC响应信息帧"
+      ],
+      "ans": "A",
+      "stem": "MAC层中哪个帧负责在工作站和AP之间建立初始的通信，提供连接加入和认证服务？",
+      "answerText": "参考答案：A\n答案解析：无",
+      "v": 1,
+      "pdfPage": 4,
+      "originalNo": "2",
+      "source": "复习题一.pdf · 第 4 页",
+      "tags": [
+        "wlan"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "工作站加入网络要先认证、关联，这些手续由管理帧处理。",
+      "j": 5,
+      "id": "iot1q5",
+      "label": "复习题一 · 第 5 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "中继模式",
+        "AP模式",
+        "桥接模式",
+        "无线网卡模式"
+      ],
+      "ans": "BD",
+      "stem": "单个Wi-Fi无线局域网设备配置的工作模式有哪些？",
+      "answerText": "参考答案：B、D\n答案解析：无",
+      "v": 1,
+      "pdfPage": 5,
+      "originalNo": "1",
+      "source": "复习题一.pdf · 第 5 页",
+      "tags": [
+        "wlan"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "把设备想成热点或接入热点的电脑，分别对应 AP 模式和无线网卡模式。",
+      "j": 6,
+      "id": "iot1q6",
+      "label": "复习题一 · 第 6 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "MAC管理信息帧",
+        "MAC响应信息帧",
+        "MAC控制信息帧",
+        "MAC连接信息帧"
+      ],
+      "ans": "C",
+      "stem": "MAC层中哪个帧负责当工作站和AP之间建立连接和认证之后，为数据信息帧的发送提供辅助功能？",
+      "answerText": "参考答案：C\n答案解析：无",
+      "v": 1,
+      "pdfPage": 5,
+      "originalNo": "3",
+      "source": "复习题一.pdf · 第 5 页",
+      "tags": [
+        "wlan"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "先建立关系用管理帧，已经连好、协助发送用控制帧，例如确认收到数据的 ACK。",
+      "j": 7,
+      "id": "iot1q7",
+      "label": "复习题一 · 第 7 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "NB-IoT",
+        "BlueTooth",
+        "LoRa",
+        "Wi-Fi",
+        "GPS/北斗定位技术"
+      ],
+      "ans": "ABE",
+      "stem": "哪种通信技术可用于共享单车？",
+      "answerText": "参考答案：A、B、E\n答案解析：无",
+      "v": 1,
+      "pdfPage": 6,
+      "originalNo": "1",
+      "source": "复习题一.pdf · 第 6 页",
+      "tags": [
+        "lpwan",
+        "bluetooth"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "按原卷场景分工。蓝牙负责近距离开锁，定位模块确定位置，NB-IoT 把信息传回平台。",
+      "j": 8,
+      "id": "iot1q8",
+      "label": "复习题一 · 第 8 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "RFID",
+        "LoRa",
+        "NB-IoT",
+        "ZigBee",
+        "蓝牙",
+        "NFC",
+        "Wi-Fi"
+      ],
+      "ans": "C",
+      "stem": "以下哪个通信技术可以建立在移动通信系统之上，主要基于LTE技术，工作于授权频谱？",
+      "answerText": "参考答案：C",
+      "v": 1,
+      "pdfPage": 7,
+      "originalNo": "2",
+      "source": "复习题一.pdf · 第 7 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "题干同时给了蜂窝、LTE、授权频谱三个线索，指向 NB-IoT。",
+      "j": 9,
+      "id": "iot1q9",
+      "label": "复习题一 · 第 9 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "传播速率快",
+        "大连接，接入能力增强",
+        "覆盖能力增强",
+        "低功耗、低成本设计"
+      ],
+      "ans": "BCD",
+      "stem": "NB-IoT具有哪些特点？",
+      "answerText": "参考答案：B、C、D",
+      "v": 1,
+      "pdfPage": 7,
+      "originalNo": "3",
+      "source": "复习题一.pdf · 第 7 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "水表每天只报少量读数，却要覆盖地下室里大量设备。重点是大连接、广覆盖、低功耗。",
+      "j": 10,
+      "id": "iot1q10",
+      "label": "复习题一 · 第 10 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "动态业务",
+        "静态业务",
+        "对时延低敏感",
+        "对时延低不敏感",
+        "非连续移动",
+        "连续移动",
+        "实时传输数据",
+        "断续传输数据"
+      ],
+      "ans": "BCEG",
+      "stem": "NB-IoT技术适合哪些业务场景？",
+      "answerText": "参考答案：B、C、E、G",
+      "v": 1,
+      "pdfPage": 8,
+      "originalNo": "1",
+      "source": "复习题一.pdf · 第 8 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "按原卷勾选 B、C、E、G。G 是这份题库的选项，不能由此推断 NB-IoT 适合所有强实时业务。",
+      "j": 11,
+      "id": "iot1q11",
+      "label": "复习题一 · 第 11 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "Guard Band",
+        "Standalone",
+        "In Band",
+        "Out Band"
+      ],
+      "ans": "B",
+      "stem": "在NB-IoT的部署方案中，哪个方案优先？",
+      "answerText": "参考答案：B",
+      "v": 2,
+      "pdfPage": 1,
+      "originalNo": "1",
+      "source": "复习题二.pdf · 第 1 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "本题按原卷选独立部署。把三种方式想成单独开一条车道、利用车道边缘、在原车道内划出位置。",
+      "j": 1,
+      "id": "iot2q1",
+      "label": "复习题二 · 第 1 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "长距离能力",
+        "传播效率高",
+        "工作功耗低",
+        "组网节点多"
+      ],
+      "ans": "ACD",
+      "stem": "LoRa具有哪些特点？",
+      "answerText": "参考答案：A、C、D\n答案解析：无",
+      "v": 2,
+      "pdfPage": 2,
+      "originalNo": "1",
+      "source": "复习题二.pdf · 第 2 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "LoRa 的特点是远、低功耗、可接入多个节点。距离远并不代表传得快。",
+      "j": 2,
+      "id": "iot2q2",
+      "label": "复习题二 · 第 2 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "RFID",
+        "LoRa",
+        "NB-IoT",
+        "ZigBee",
+        "蓝牙",
+        "NFC",
+        "Wi-Fi"
+      ],
+      "ans": "B",
+      "stem": "以下哪个物联网通信技术实现了低功耗和远距离的统一，在同样的功耗下比传统的无线射频通信距离扩大3-5倍？",
+      "answerText": "参考答案：B\nLoRa技术优势\n通信距离更远：相比于经典FSK433MHz技术，LoRa通信距离增加\n了3-5倍，原来433MHz无线产品难以覆盖的死角，LoRa可以完全\n覆盖；",
+      "v": 2,
+      "pdfPage": 2,
+      "originalNo": "2",
+      "source": "复习题二.pdf · 第 2 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "题干里的低功耗和远距离要同时满足。原卷下一页用传统 433 MHz 产品作比较。",
+      "j": 3,
+      "id": "iot2q3",
+      "label": "复习题二 · 第 3 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "频移键控调制",
+        "相移键控调制",
+        "线性调频扩频调制",
+        "幅移键控调制"
+      ],
+      "ans": "C",
+      "stem": "LoRa技术基于哪种调制方式？",
+      "answerText": "参考答案：C\nLoRa技术背景\nLoRa使用线性调频扩频调制技术，既保持了像FSK（频移键控）调制\n相同的低功耗特性，又明显地增加了通信距离，同时提高了网络效率并消除\n了干扰，即不同扩频序列的终端即使使用相同的频率同时发送也不会相互干\n扰，因此在此基础上研发的集中器/网关（Concentrator/Gateway）能\n够并行接收并处理多个节点的数据，大大扩展了系统容量。\nLoRa技术背景\n其实线性扩频技术已在军事和空间通信领域使用了数十年，因为其可以\n实现长通信距离和干扰的鲁棒性，而LoRa是第一个用于商业用途的低成本\n实现。随着LoRa的引入，嵌入式无线通信领域的局面发生了彻底的改变。\n这一技术改变了以往关于传输距离与功耗的折衷考虑方式，提供了一种简单\n的能实现远距离、长电池寿命、大容量、低成本的通讯系统。",
+      "v": 2,
+      "pdfPage": 3,
+      "originalNo": "3",
+      "source": "复习题二.pdf · 第 3 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "遇到 Chirp 或 CSS，联想到频率随时间变化的信号，它是本题识别 LoRa 的关键。",
+      "j": 4,
+      "id": "iot2q4",
+      "label": "复习题二 · 第 4 题",
+      "answerPage": 4
+    },
+    {
+      "k": 6,
+      "choices": [
+        "Class A",
+        "Class B",
+        "Class C",
+        "Class D"
+      ],
+      "ans": "ABC",
+      "stem": "LoRa分为哪几种设备？",
+      "answerText": "参考答案：A、B、C",
+      "v": 2,
+      "pdfPage": 5,
+      "originalNo": "4",
+      "source": "复习题二.pdf · 第 5 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "分类依据是终端什么时候接收下行数据，分别有 A、B、C 三类。",
+      "j": 5,
+      "id": "iot2q5",
+      "label": "复习题二 · 第 5 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "Class A",
+        "Class B",
+        "Class C",
+        "Class D"
+      ],
+      "ans": "B",
+      "stem": "LoRa中哪个是具有预设接收时隙的双向通信终端设备？",
+      "answerText": "参考答案：B",
+      "v": 2,
+      "pdfPage": 6,
+      "originalNo": "1",
+      "source": "复习题二.pdf · 第 6 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "B 类像约好时间收快递，有预设接收时隙。",
+      "j": 6,
+      "id": "iot2q6",
+      "label": "复习题二 · 第 6 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "Class A",
+        "Class B",
+        "Class C",
+        "Class D"
+      ],
+      "ans": "C",
+      "stem": "LoRa中哪个是具有最大接收窗口的双向通信终端设备？",
+      "answerText": "参考答案：C",
+      "v": 2,
+      "pdfPage": 7,
+      "originalNo": "2",
+      "source": "复习题二.pdf · 第 7 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "C 类除发送外尽量保持接收，能更快收到下行数据，但也更耗电。",
+      "j": 7,
+      "id": "iot2q7",
+      "label": "复习题二 · 第 7 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "Class A",
+        "Class B",
+        "Class C",
+        "Class D"
+      ],
+      "ans": "A",
+      "stem": "LoRa中哪个是双向通信终端设备，每一个终端设备上行传输会伴随着两个下行接收窗口？",
+      "answerText": "参考答案：A",
+      "v": 2,
+      "pdfPage": 7,
+      "originalNo": "3",
+      "source": "复习题二.pdf · 第 7 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "A 类先上行一次，再短暂打开两次接收窗口，其余时间可以睡眠。",
+      "j": 8,
+      "id": "iot2q8",
+      "label": "复习题二 · 第 8 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "开发性",
+        "短距离",
+        "广覆盖",
+        "无线性",
+        "互操作性和兼容性",
+        "全球范围适用",
+        "语音和数据"
+      ],
+      "ans": "ABDEFG",
+      "stem": "蓝牙通信技术的特点有哪些？",
+      "answerText": "参考答案：A、B、D、E、F、G\n答案解析：无",
+      "v": 3,
+      "pdfPage": 1,
+      "originalNo": "1",
+      "source": "复习题三.pdf · 第 1 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "原卷 A 写作“开发性”，按原卷保留。记住蓝牙面向近距离设备，能交换语音和数据。",
+      "j": 1,
+      "id": "iot3q1",
+      "label": "复习题三 · 第 1 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "蓝牙",
+        "Wi-Fi",
+        "ZigBee",
+        "5G"
+      ],
+      "ans": "ABC",
+      "stem": "物联网短距离无线通信技术主要包括哪些？",
+      "answerText": "参考答案：A、B、C",
+      "v": 3,
+      "pdfPage": 2,
+      "originalNo": "2",
+      "source": "复习题三.pdf · 第 2 页",
+      "tags": [
+        "bluetooth",
+        "zigbee",
+        "wlan"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "想想身边的耳机、无线局域网和智能传感器。5G 属于蜂窝通信。",
+      "j": 2,
+      "id": "iot3q2",
+      "label": "复习题三 · 第 2 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "RFID",
+        "LoRa",
+        "NB-IoT",
+        "ZigBee",
+        "蓝牙",
+        "NFC",
+        "Wi-Fi"
+      ],
+      "ans": "E",
+      "stem": "以下哪种通信技术是一种无线数据与语音通信的开放性全球规范，工作在全球通用的2.4GHzISM（即工业、科学、医学）频段，使用IEEE802.15协议?",
+      "answerText": "参考答案：E",
+      "v": 3,
+      "pdfPage": 2,
+      "originalNo": "3",
+      "source": "复习题三.pdf · 第 2 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "语音与数据、2.4 GHz、短距离这几个线索共同指向蓝牙。",
+      "j": 3,
+      "id": "iot3q3",
+      "label": "复习题三 · 第 3 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "2.3GHz",
+        "2.4GHz",
+        "2.5GHz",
+        "2.6GHz"
+      ],
+      "ans": "B",
+      "stem": "蓝牙技术工作在哪个频段上？",
+      "answerText": "参考答案：B\n答案解析：无",
+      "v": 3,
+      "pdfPage": 3,
+      "originalNo": "4",
+      "source": "复习题三.pdf · 第 3 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "蓝牙耳机工作在 2.4 GHz 频段。GHz 表示每秒十亿次振荡。",
+      "j": 4,
+      "id": "iot3q4",
+      "label": "复习题三 · 第 4 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "寻呼",
+        "寻呼扫描",
+        "待机",
+        "查询",
+        "连接",
+        "主响应",
+        "从响应",
+        "查询响应"
+      ],
+      "ans": "CE",
+      "stem": "蓝牙设备包括哪两个主状态？",
+      "answerText": "参考答案：C、E",
+      "v": 3,
+      "pdfPage": 4,
+      "originalNo": "5",
+      "source": "复习题三.pdf · 第 4 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "主状态是待机、连接。寻呼、查询等用于建立连接，别混到主状态里。",
+      "j": 5,
+      "id": "iot3q5",
+      "label": "复习题三 · 第 5 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "就绪",
+        "扫描",
+        "等待",
+        "发起",
+        "连接",
+        "广播"
+      ],
+      "ans": "ABDEF",
+      "stem": "蓝牙技术协议体系中的链路管理协议层包括哪几个状态？",
+      "answerText": "参考答案：A、B、D、E、F",
+      "v": 3,
+      "pdfPage": 5,
+      "originalNo": "1",
+      "source": "复习题三.pdf · 第 5 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "按原题记五个状态。设备广播让别人发现，扫描找设备，发起请求，再建立连接。",
+      "j": 6,
+      "id": "iot3q6",
+      "label": "复习题三 · 第 6 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "物理层",
+        "数据链路层",
+        "网络层",
+        "传输层",
+        "会话层",
+        "表示层",
+        "应用层"
+      ],
+      "ans": "C",
+      "stem": "蓝牙技术协议体系中哪个层次是负责寻址和路由？",
+      "answerText": "参考答案：C",
+      "v": 3,
+      "pdfPage": 6,
+      "originalNo": "2",
+      "source": "复习题三.pdf · 第 6 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "想把数据送到另一个网络，先找目的地址再决定走哪条路，这是网络层的工作。",
+      "j": 7,
+      "id": "iot3q7",
+      "label": "复习题三 · 第 7 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "物理层",
+        "数据链路层",
+        "网络层",
+        "传输层",
+        "会话层",
+        "表示层",
+        "应用层"
+      ],
+      "ans": "E",
+      "stem": "蓝牙技术协议体系中哪个层次是建立、维护和管理会话？",
+      "answerText": "参考答案：E",
+      "v": 3,
+      "pdfPage": 7,
+      "originalNo": "3",
+      "source": "复习题三.pdf · 第 7 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "题目里的“建立、维护和管理会话”直接对应会话层。",
+      "j": 8,
+      "id": "iot3q8",
+      "label": "复习题三 · 第 8 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "一对一",
+        "一对多",
+        "多对多",
+        "多对一"
+      ],
+      "ans": "C",
+      "stem": "蓝牙mesh网络支持的连接类型是____",
+      "answerText": "参考答案：C\n答案解析：无",
+      "v": 3,
+      "pdfPage": 8,
+      "originalNo": "1",
+      "source": "复习题三.pdf · 第 8 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "Mesh 中许多设备都可以与其他设备通信，因此是多对多。",
+      "j": 9,
+      "id": "iot3q9",
+      "label": "复习题三 · 第 9 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "Proxy",
+        "Edge",
+        "Router",
+        "Friend",
+        "End Device",
+        "Low power",
+        "Coordinator",
+        "Relay"
+      ],
+      "ans": "ABDFH",
+      "stem": "蓝牙mesh的网络节点类型有哪些？",
+      "answerText": "参考答案：A、B、D、F、H",
+      "v": 3,
+      "pdfPage": 9,
+      "originalNo": "2",
+      "source": "复习题三.pdf · 第 9 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "按这份题库记 A、B、D、F、H。看到 Friend 和 Low power，可以联想到朋友节点替低功耗节点暂存消息。",
+      "j": 10,
+      "id": "iot3q10",
+      "label": "复习题三 · 第 10 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "基于路由表通信模式",
+        "主从模式",
+        "洪流模式",
+        "从从模式"
+      ],
+      "ans": "C",
+      "stem": "蓝牙mesh网络采用何种通信方式？",
+      "answerText": "参考答案：C",
+      "v": 3,
+      "pdfPage": 10,
+      "originalNo": "3",
+      "source": "复习题三.pdf · 第 10 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "洪流模式让消息从一个节点传给周围多个节点，由符合条件的节点继续转发。",
+      "j": 11,
+      "id": "iot3q11",
+      "label": "复习题三 · 第 11 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "物理层安全密钥",
+        "MAC安全密钥",
+        "网络安全密钥",
+        "应用层安全密钥"
+      ],
+      "ans": "CD",
+      "stem": "蓝牙mesh网络采用了哪两种安全机制？",
+      "answerText": "参考答案：C、D\n答案解析：无",
+      "v": 3,
+      "pdfPage": 11,
+      "originalNo": "4",
+      "source": "复习题三.pdf · 第 11 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "分清两层保护。网络层负责网络通信，应用层保护具体业务的数据。",
+      "j": 12,
+      "id": "iot3q12",
+      "label": "复习题三 · 第 12 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "蓝牙分散网",
+        "蓝牙微微网",
+        "蓝牙微射网",
+        "蓝牙散射网"
+      ],
+      "ans": "B",
+      "stem": "一个蓝牙设备可同时与其他多个蓝牙设备相连，形成了哪个网络？",
+      "answerText": "参考答案：B",
+      "v": 3,
+      "pdfPage": 11,
+      "originalNo": "5",
+      "source": "复习题三.pdf · 第 11 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "一个设备与其他设备组成小网，先记微微网。",
+      "j": 13,
+      "id": "iot3q13",
+      "label": "复习题三 · 第 13 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "蓝牙分散网",
+        "蓝牙微微网",
+        "蓝牙微射网",
+        "蓝牙散射网"
+      ],
+      "ans": "D",
+      "stem": "多个网在时空上相互重叠形成的覆盖范围更大的蓝牙网络是哪个网络？",
+      "answerText": "参考答案：D\n答案解析：无",
+      "v": 3,
+      "pdfPage": 12,
+      "originalNo": "6",
+      "source": "复习题三.pdf · 第 12 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "多个微微网有重叠，组成更大的散射网。",
+      "j": 14,
+      "id": "iot3q14",
+      "label": "复习题三 · 第 14 题"
+    },
+    {
+      "v": 4,
+      "pdfPage": 1,
+      "originalNo": "例 2.2",
+      "k": 4,
+      "stem": "一离散信源由“0”“1”“2”“3”四个符号组成，它们出现的概率分别为 3/8、1/4、1/4、1/8，且每个符号的出现都是独立的。试求消息 013002201330021001020331001220010023130201002102010301210101 的信息量。",
+      "ans": "",
+      "choices": [],
+      "answerText": "此消息中，“0”出现26次，“1”出现15次，“2”出现11次，“3”出现8次，共有60个符号，所以该消息的信息量为\nI = 26 × log₂(8/3) + 15 × log₂4 + 11 × log₂4 + 8 × log₂8\n= 26 × log₂8 − 26 × log₂3 + (15 + 11) × 2 + 8 × 3\n= 26 × 3 − 26 × 1.58496 + 26 × 2 + 24\n= 78 − 41.209 + 52 + 24\n= 154 − 41.209 = 112.79 bit（比特）\n每个符号的算术平均信息量为 112.79 / 60 ≈ 1.88 比特/符号。",
+      "source": "复习题四.pdf · 第 1 页",
+      "tags": [
+        "coding"
+      ],
+      "c": 5,
+      "title": "信道编码与信息量",
+      "guide": "先数 0、1、2、3，再把各自次数乘以 log₂(1/概率)。越少见的符号，出现一次带来的信息越多。最后除以 60 求平均。",
+      "j": 1,
+      "id": "iot4q1",
+      "label": "复习题四 · 第 1 题"
+    },
+    {
+      "v": 4,
+      "k": 4,
+      "tags": [
+        "coding"
+      ],
+      "stem": "一离散信源由“0”“1”两个符号组成，它们出现的概率分别为 3/8、5/8，且每个符号的出现都是独立的。试求消息 01100100100100111011111100111001101011110110111 的信息量。",
+      "answerText": "此消息中，“0”出现18次，“1”出现29次，共有47个符号，所以该消息的信息量为\nI = 18 log₂(8/3) + 29 log₂(8/5) = 45.13 (b)\n每个符号的算术平均信息量为 45.13 / 47 = 0.96（比特/符号）。",
+      "originalNo": "例 2.3",
+      "ans": "",
+      "choices": [],
+      "pdfPage": 1,
+      "id": "iot4q2",
+      "j": 2,
+      "source": "复习题四.pdf · 第 1 页",
+      "c": 5,
+      "title": "信道编码与信息量",
+      "guide": "只用数两种符号。18 + 29 = 47 可以先检查有没有漏数。最后用总信息量除以 47。",
+      "label": "复习题四 · 第 2 题"
+    },
+    {
+      "v": 4,
+      "pdfPage": 2,
+      "originalNo": "例题",
+      "k": 4,
+      "stem": "一离散信源由“0”“1”“2”“3”四个符号组成，它们出现的概率分别为 3/8、1/4、1/4、1/8，且每个符号的出现都是独立的。试求消息 201020130213001203210100321010023102002010312032100120210 的信息量。",
+      "ans": "",
+      "choices": [],
+      "answerText": "此消息中，“0”出现23次，“1”出现14次，“2”出现13次，“3”出现7次，共有57个符号。\nI = 23 log₂(8/3) + 14 log₂4 + 13 log₂4 + 7 log₂8\n= 23 × 1.415 + 14 × 2 + 13 × 2 + 7 × 3\n= 107.545 (b)\n每个符号的算术平均信息量为 107.545 / 57 = 1.89（比特/符号）。",
+      "source": "复习题四.pdf · 第 2 页",
+      "tags": [
+        "coding"
+      ],
+      "c": 5,
+      "title": "信道编码与信息量",
+      "guide": "先核对 23 + 14 + 13 + 7 = 57。原卷先把 log₂(8/3) 取成 1.415，所以最后几位可能和计算器直接算的不同。",
+      "j": 3,
+      "id": "iot4q3",
+      "label": "复习题四 · 第 3 题"
+    },
+    {
+      "v": 4,
+      "pdfPage": 3,
+      "originalNo": "例 3.5",
+      "k": 4,
+      "stem": "在图 3.29 所示的网络中，共有 11 个节点。1 号为 ZigBee 协调器。每个父节点最多可连接 4 个子节点（C=4），其中最多有 4 个路由器节点（R=4），最大深度为 3（L=3）。计算各个节点的网络地址。",
+      "ans": "",
+      "choices": [],
+      "answerText": "表 3.2　网络深度 d 为 0、1、2、3 时，偏移量 Cskip 依次为 21、5、1、0。\n表 3.3　各节点的网络地址",
+      "source": "复习题四.pdf · 第 3 页",
+      "tags": [
+        "zigbee"
+      ],
+      "c": 2,
+      "title": "ZigBee 网络",
+      "guide": "从节点 1 的地址 0 出发。第一层的第一个地址是 1，后面每次加 21，得到 22、43、64。节点 3 下的两个地址从 22 + 1 开始，步长为 5。",
+      "j": 4,
+      "id": "iot4q4",
+      "label": "复习题四 · 第 4 题",
+      "nodes": [
+        0,
+        1,
+        22,
+        43,
+        64,
+        2,
+        23,
+        28,
+        65,
+        70,
+        66
+      ],
+      "parents": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        3,
+        5,
+        5,
+        9
+      ]
+    },
+    {
+      "v": 4,
+      "pdfPage": 3,
+      "originalNo": "综合题 1",
+      "k": 5,
+      "stem": "计算图 3.46 中各个节点的网络地址。其中，1 号节点为 ZigBee 协调器，与协调器相连的其他节点为路由器和终端；假设在当前的网络结构中，每个父节点最多可以连接 4 个子节点，子节点中最多可以有 4 个路由器节点，当前网络的最大深度为 3。",
+      "ans": "",
+      "choices": [],
+      "answerText": "（1）首先，计算偏移量。网络深度 d 为 0、1、2、3 时，偏移量 Cskip 依次为 21、5、1、0。\n然后，计算各个节点的网络地址，具体结果见下表。",
+      "source": "复习题四.pdf · 第 3 页",
+      "tags": [
+        "zigbee"
+      ],
+      "c": 2,
+      "title": "ZigBee 网络",
+      "guide": "看清 5 号节点下面的顺序。由 64 + 1 得到 9 号的 65，下一位 6 号再加 5 得到 70。",
+      "j": 5,
+      "id": "iot4q5",
+      "label": "复习题四 · 第 5 题",
+      "answerPage": 4,
+      "nodes": [
+        0,
+        1,
+        22,
+        43,
+        64,
+        70,
+        23,
+        44,
+        65
+      ],
+      "parents": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        3,
+        4,
+        5
+      ],
+      "warn": false
+    },
+    {
+      "k": 1,
+      "choices": [
+        "5G",
+        "NB-IoT",
+        "ZigBee",
+        "GPRS"
+      ],
+      "ans": "C",
+      "stem": "下列通信技术中，属于短距离无线通信的是（　）",
+      "answerText": "参考答案：C",
+      "v": 5,
+      "pdfPage": 1,
+      "originalNo": "1",
+      "source": "复习题五.pdf · 第 1 页",
+      "tags": [
+        "zigbee"
+      ],
+      "c": 2,
+      "title": "ZigBee 网络",
+      "guide": "ZigBee 常用于房间内的低功耗传感器。不同于选项里的蜂窝网络，它适合短距离组网。",
+      "j": 1,
+      "id": "iot5q1",
+      "label": "复习题五 · 第 1 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "授权频段",
+        "免授权ISM频段",
+        "可见光频段",
+        "毫米波频段"
+      ],
+      "ans": "A",
+      "stem": "NB-IoT技术的工作频段属于（　）",
+      "answerText": "参考答案：A",
+      "v": 5,
+      "pdfPage": 1,
+      "originalNo": "2",
+      "source": "复习题五.pdf · 第 1 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "NB-IoT 使用运营商分配的授权频段。",
+      "j": 2,
+      "id": "iot5q2",
+      "label": "复习题五 · 第 2 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "频移键控FSK",
+        "线性扩频 Chirp Spread Spectrum",
+        "正交频分复用OFDM",
+        "相移键控PSK"
+      ],
+      "ans": "B",
+      "stem": "LoRa调制方式主要采用（　）",
+      "answerText": "参考答案：B",
+      "v": 5,
+      "pdfPage": 1,
+      "originalNo": "3",
+      "source": "复习题五.pdf · 第 1 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "认准 Chirp Spread Spectrum，即线性调频扩频。",
+      "j": 3,
+      "id": "iot5q3",
+      "label": "复习题五 · 第 3 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "传输距离提升",
+        "传输速率提升",
+        "广播数据包容量增大",
+        "工作功耗翻倍"
+      ],
+      "ans": "D",
+      "stem": "蓝牙5.0相比蓝牙4.2，以下描述错误的是（　）",
+      "answerText": "参考答案：D",
+      "v": 5,
+      "pdfPage": 1,
+      "originalNo": "4",
+      "source": "复习题五.pdf · 第 1 页",
+      "tags": [
+        "bluetooth"
+      ],
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "题目问错误描述。能传得更远、传得更快，不代表工作功耗一定翻倍。",
+      "j": 4,
+      "id": "iot5q4",
+      "label": "复习题五 · 第 4 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "32 bit",
+        "64 bit",
+        "128 bit",
+        "256 bit"
+      ],
+      "ans": "C",
+      "stem": "IPv6地址的长度为（　）",
+      "answerText": "参考答案：C",
+      "v": 5,
+      "pdfPage": 2,
+      "originalNo": "5",
+      "source": "复习题五.pdf · 第 2 页",
+      "tags": [
+        "protocol"
+      ],
+      "c": 5,
+      "title": "物联网协议与无线接入",
+      "guide": "IPv6 地址由 8 组 16 位组成，8 × 16 = 128 位。",
+      "j": 5,
+      "id": "iot5q5",
+      "label": "复习题五 · 第 5 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "网络层",
+        "感知层",
+        "应用层",
+        "平台层"
+      ],
+      "ans": "B",
+      "stem": "在物联网分层模型中，传感器、RFID标签属于（　）",
+      "answerText": "参考答案：B",
+      "v": 5,
+      "pdfPage": 2,
+      "originalNo": "6",
+      "source": "复习题五.pdf · 第 2 页",
+      "tags": [
+        "architecture",
+        "rfid"
+      ],
+      "c": 6,
+      "title": "M2M 与系统设计",
+      "guide": "能直接读温度、识别物品的器件处于感知层。",
+      "j": 6,
+      "id": "iot5q6",
+      "label": "复习题五 · 第 6 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "80",
+        "1883",
+        "22",
+        "443"
+      ],
+      "ans": "B",
+      "stem": "MQTT协议默认使用的端口号是（　）",
+      "answerText": "参考答案：B",
+      "v": 5,
+      "pdfPage": 2,
+      "originalNo": "7",
+      "source": "复习题五.pdf · 第 2 页",
+      "tags": [
+        "protocol"
+      ],
+      "c": 5,
+      "title": "物联网协议与无线接入",
+      "guide": "普通 MQTT 连接默认端口为 1883。别与网页常见的 80、443 混淆。",
+      "j": 7,
+      "id": "iot5q7",
+      "label": "复习题五 · 第 7 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "WiFi",
+        "LoRa",
+        "NFC",
+        "蓝牙"
+      ],
+      "ans": "B",
+      "stem": "下列技术最适合远距离、低速率、低功耗野外物联网采集场景的是（　）",
+      "answerText": "参考答案：B",
+      "v": 5,
+      "pdfPage": 2,
+      "originalNo": "8",
+      "source": "复习题五.pdf · 第 2 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "野外采集的重点是远、慢、省电。比较这四项，LoRa 更符合。",
+      "j": 8,
+      "id": "iot5q8",
+      "label": "复习题五 · 第 8 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "内置锂电池",
+        "接收读写器发射的射频电磁波",
+        "太阳能电池",
+        "外接电源"
+      ],
+      "ans": "B",
+      "stem": "RFID无源标签的能量来源是（　）",
+      "answerText": "参考答案：B",
+      "v": 5,
+      "pdfPage": 2,
+      "originalNo": "9",
+      "source": "复习题五.pdf · 第 2 页",
+      "tags": [
+        "rfid"
+      ],
+      "c": 4,
+      "title": "RFID 识别与门禁",
+      "guide": "无源标签没有自带供电电池，靠读写器发来的射频能量工作。",
+      "j": 9,
+      "id": "iot5q9",
+      "label": "复习题五 · 第 9 题",
+      "answerPage": 3
+    },
+    {
+      "k": 1,
+      "choices": [
+        "SNR = P_signal / P_noise",
+        "SNR = P_noise / P_signal",
+        "SNR = P_signal + P_noise",
+        "SNR = P_signal − P_noise"
+      ],
+      "ans": "A",
+      "stem": "通信中的信噪比 SNR 定义式为（　）",
+      "answerText": "参考答案：A",
+      "v": 5,
+      "pdfPage": 3,
+      "originalNo": "10",
+      "source": "复习题五.pdf · 第 3 页",
+      "tags": [
+        "coding"
+      ],
+      "c": 5,
+      "title": "信道编码与信息量",
+      "guide": "signal 是信号，noise 是噪声。把信号功率放在分子，噪声功率放在分母。例如 10 mW ÷ 2 mW，信噪比就是 5。",
+      "j": 10,
+      "id": "iot5q10",
+      "label": "复习题五 · 第 10 题",
+      "answerPage": 3
+    },
+    {
+      "k": 6,
+      "choices": [
+        "NB-IoT",
+        "LoRa",
+        "Sigfox",
+        "WiFi"
+      ],
+      "ans": "ABC",
+      "stem": "属于低功耗广域网LPWAN技术的有（　）",
+      "answerText": "参考答案：ABC",
+      "v": 5,
+      "pdfPage": 3,
+      "originalNo": "1",
+      "source": "复习题五.pdf · 第 3 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "LPWAN 表示低功耗广域网。前三项符合，WiFi 主要面向局域网。",
+      "j": 11,
+      "id": "iot5q11",
+      "label": "复习题五 · 第 11 题",
+      "answerPage": 4
+    },
+    {
+      "k": 6,
+      "choices": [
+        "QoS0：最多一次",
+        "QoS1：至少一次",
+        "QoS2：恰好一次",
+        "QoS3：循环投递"
+      ],
+      "ans": "ABC",
+      "stem": "MQTT协议里面三种消息服务质量QoS等级包含（　）",
+      "answerText": "参考答案：ABC",
+      "v": 5,
+      "pdfPage": 3,
+      "originalNo": "2",
+      "source": "复习题五.pdf · 第 3 页",
+      "tags": [
+        "protocol"
+      ],
+      "c": 5,
+      "title": "物联网协议与无线接入",
+      "guide": "按 0、1、2 的顺序记。0 可能漏，1 可能重复，2 恰好一次。没有 QoS 3。",
+      "j": 12,
+      "id": "iot5q12",
+      "label": "复习题五 · 第 12 题",
+      "answerPage": 4
+    },
+    {
+      "k": 6,
+      "choices": [
+        "传输距离",
+        "工作频率",
+        "障碍物遮挡",
+        "发射功率"
+      ],
+      "ans": "ABCD",
+      "stem": "影响无线通信链路损耗的因素包含（　）",
+      "answerText": "参考答案：ABCD",
+      "v": 5,
+      "pdfPage": 4,
+      "originalNo": "3",
+      "source": "复习题五.pdf · 第 4 页",
+      "tags": [
+        "coding"
+      ],
+      "c": 5,
+      "title": "信道编码与信息量",
+      "guide": "原卷选 ABCD。严格区别路径损耗与接收功率时，发射功率影响链路预算，不能直接等同于路径损耗。",
+      "j": 13,
+      "id": "iot5q13",
+      "label": "复习题五 · 第 13 题",
+      "answerPage": 4
+    },
+    {
+      "k": 6,
+      "choices": [
+        "温湿度传感器",
+        "RFID标签",
+        "摄像头",
+        "边缘网关"
+      ],
+      "ans": "ABC",
+      "stem": "物联网感知层常用设备包括（　）",
+      "answerText": "参考答案：ABC",
+      "v": 5,
+      "pdfPage": 4,
+      "originalNo": "4",
+      "source": "复习题五.pdf · 第 4 页",
+      "tags": [
+        "architecture",
+        "rfid"
+      ],
+      "c": 6,
+      "title": "M2M 与系统设计",
+      "guide": "感知层直接采集信息。网关主要负责汇聚转发。",
+      "j": 14,
+      "id": "iot5q14",
+      "label": "复习题五 · 第 14 题",
+      "answerPage": 4
+    },
+    {
+      "k": 6,
+      "choices": [
+        "ZigBee",
+        "WiFi",
+        "蓝牙",
+        "NB-IoT"
+      ],
+      "ans": "ABC",
+      "stem": "下列属于免授权ISM频段通信技术的是（　）",
+      "answerText": "参考答案：ABC",
+      "v": 5,
+      "pdfPage": 4,
+      "originalNo": "5",
+      "source": "复习题五.pdf · 第 4 页",
+      "tags": [
+        "wlan",
+        "zigbee",
+        "bluetooth"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "想想身边常见的 2.4 GHz 设备。NB-IoT 使用授权蜂窝频段。",
+      "j": 15,
+      "id": "iot5q15",
+      "label": "复习题五 · 第 15 题",
+      "answerPage": 4
+    },
+    {
+      "k": 3,
+      "choices": [],
+      "ans": "",
+      "stem": "蜂窝移动通信组网为什么采用六边形小区形状？见教材第197页",
+      "answerText": "如果采用全向天线对平面服务区作覆盖，用圆内接正多边形代替圆作为无线小区的形状可以得到更好的无缝覆盖效果。这类内接正多边形有正三角形、正方形和正六边形。正三角形：顶点多、中心到顶点距离差异大，覆盖边缘信号起伏大。正方形：覆盖存在角部盲区，边缘到中心距离不均。正六边形：最接近圆形，能最好地模拟全向天线的圆形覆盖区，拼接无缝且无重叠浪费。\n蜂窝移动通信采用正六边形小区，是因为在平面无缝拼接图形中，正六边形最接近全向天线的圆形覆盖区，中心到边界距离相等、覆盖均匀；相邻小区数为6，频率复用效率高且同频干扰小；同时邻区数量适中，切换控制简单，能以最少的小区数实现最大面积的连续覆盖，从而最大化系统容量。\n正六边形小区的中心间隔最大，各基站间的干扰最小；交叠区面积最小，同频干扰最小;交叠距离最小，便于实现跟踪交换；覆盖面积最大，对于同样大小的服务区域，采用正六边形构成小区制所需的小区数最少，即所需 B 基站数少，最经济；所需的频率个数最少，频率利用率高。可见，正六边形是比较好的选择，也是现在移动通信网络的选择。",
+      "v": 5,
+      "pdfPage": 4,
+      "originalNo": "1",
+      "source": "复习题五.pdf · 第 4 页",
+      "tags": [
+        "cell"
+      ],
+      "warn": false,
+      "c": 6,
+      "title": "蜂窝小区规划",
+      "guide": "先写能无缝铺满平面，再写最接近圆形，最后补上覆盖、干扰、切换、成本和频率利用率。",
+      "j": 16,
+      "id": "iot5q16",
+      "label": "复习题五 · 第 16 题",
+      "answerPage": 5
+    },
+    {
+      "k": 6,
+      "choices": [
+        "请求发送RTS帧",
+        "清除发送（CTS）帧",
+        "节能轮询（PSPoll）帧",
+        "应答（ACK）帧"
+      ],
+      "ans": "ABD",
+      "stem": "载波帧听多址接入技术，即RTS/CTS协议，用到的控制命令帧包括（）",
+      "answerText": "正确答案：A,B,D",
+      "v": 6,
+      "pdfPage": 1,
+      "originalNo": "1",
+      "source": "复习题六.pdf · 第 1 页",
+      "tags": [
+        "wlan"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "RTS 先请求，CTS 允许发送，数据到达后由 ACK 确认。PS Poll 与省电轮询有关。",
+      "j": 1,
+      "id": "iot6q1",
+      "label": "复习题六 · 第 1 题"
+    },
+    {
+      "k": 6,
+      "choices": [
+        "物理层会聚子层",
+        "媒体访问控制层",
+        "逻辑链路控制层",
+        "物理介质依赖子层"
+      ],
+      "ans": "AD",
+      "stem": "WLAN的物理层分为哪两个子层？",
+      "answerText": "参考答案：A、D",
+      "v": 6,
+      "pdfPage": 1,
+      "originalNo": "1",
+      "source": "复习题六.pdf · 第 1 页",
+      "tags": [
+        "wlan"
+      ],
+      "c": 1,
+      "title": "WLAN 与 Wi-Fi",
+      "guide": "看题干问物理层，排除数据链路层的 MAC 和 LLC。",
+      "j": 2,
+      "id": "iot6q2",
+      "label": "复习题六 · 第 2 题"
+    },
+    {
+      "k": 2,
+      "choices": [
+        "对",
+        "错"
+      ],
+      "ans": "A",
+      "stem": "NB-IoT，即窄带物联网，是建立在蜂窝网络基础之上的一种典型低功耗广覆盖技术。（）",
+      "answerText": "正确答案：A",
+      "v": 6,
+      "pdfPage": 2,
+      "originalNo": "3",
+      "source": "复习题六.pdf · 第 2 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "把 NB-IoT 想成借助蜂窝基站上报少量数据的窄带通信方式。",
+      "j": 3,
+      "id": "iot6q3",
+      "label": "复习题六 · 第 3 题"
+    },
+    {
+      "k": 2,
+      "choices": [
+        "对",
+        "错"
+      ],
+      "ans": "A",
+      "stem": "LoRa信号对建筑的穿透力很强，更适合于低成本大规模的物联网部署。（）",
+      "answerText": "正确答案：A",
+      "v": 6,
+      "pdfPage": 2,
+      "originalNo": "4",
+      "source": "复习题六.pdf · 第 2 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "建筑内的表计只需传少量数据，穿透能力和耗电量很重要。",
+      "j": 4,
+      "id": "iot6q4",
+      "label": "复习题六 · 第 4 题"
+    },
+    {
+      "k": 2,
+      "choices": [
+        "对",
+        "错"
+      ],
+      "ans": "A",
+      "stem": "5G的应用场景可以分成三个方面分别是强型移动宽带，大规模的机器通信，以及超可靠和低时延的应用。（）",
+      "answerText": "正确答案：A",
+      "v": 6,
+      "pdfPage": 2,
+      "originalNo": "5",
+      "source": "复习题六.pdf · 第 2 页",
+      "tags": [
+        "protocol"
+      ],
+      "c": 5,
+      "title": "物联网协议与无线接入",
+      "guide": "三类场景可联想高清视频、海量传感器、低时延控制。原题“强型移动宽带”通常称为增强型移动宽带。",
+      "j": 5,
+      "id": "iot6q5",
+      "label": "复习题六 · 第 5 题"
+    },
+    {
+      "k": 2,
+      "choices": [
+        "对",
+        "错"
+      ],
+      "ans": "A",
+      "stem": "循环冗余校验过程中，接收时先对传输过来的二进制数据用同一个生成多项式G(x)去除，若能除尽即余数为0，说明传输正确，若除不尽说明传输有差错，可要求重传。",
+      "answerText": "正确答案：A",
+      "v": 6,
+      "pdfPage": 2,
+      "originalNo": "6",
+      "source": "复习题六.pdf · 第 2 页",
+      "tags": [
+        "coding"
+      ],
+      "c": 5,
+      "title": "信道编码与信息量",
+      "guide": "原卷判对。严谨地说，余数为 0 只表示没有检测到差错，仍有漏检的可能。",
+      "j": 6,
+      "id": "iot6q6",
+      "label": "复习题六 · 第 6 题"
+    },
+    {
+      "k": 2,
+      "choices": [
+        "对",
+        "错"
+      ],
+      "ans": "A",
+      "stem": "纯ALOHA算法中的信号碰撞分为部分碰撞和完全碰撞两种。",
+      "answerText": "正确答案：A\n答案解析：\n纯ALOHA算法中的信号碰撞分两种情况：（1）一种是信号部分碰撞，即信号的一部分发生了冲突；\n（2）一种则是信号的完全碰撞，是指数据完全发生了冲突。",
+      "v": 6,
+      "pdfPage": 3,
+      "originalNo": "7",
+      "source": "复习题六.pdf · 第 3 页",
+      "tags": [
+        "protocol"
+      ],
+      "c": 5,
+      "title": "物联网协议与无线接入",
+      "guide": "两个数据包只有一段时间重叠就是部分碰撞，发送时间完全重合则是完全碰撞。",
+      "j": 7,
+      "id": "iot6q7",
+      "label": "复习题六 · 第 7 题"
+    },
+    {
+      "k": 2,
+      "choices": [
+        "对",
+        "错"
+      ],
+      "ans": "A",
+      "stem": "EPCglobal制定了EPC编码标准，它可以实现对所有物品提供单件唯一标识。",
+      "answerText": "正确答案：A",
+      "v": 6,
+      "pdfPage": 3,
+      "originalNo": "8",
+      "source": "复习题六.pdf · 第 3 页",
+      "tags": [
+        "rfid"
+      ],
+      "c": 4,
+      "title": "RFID 识别与门禁",
+      "guide": "EPC 给单件物品一个身份编号。同一款商品的两个不同实物也可以区分。",
+      "j": 8,
+      "id": "iot6q8",
+      "label": "复习题六 · 第 8 题"
+    },
+    {
+      "k": 2,
+      "choices": [
+        "对",
+        "错"
+      ],
+      "ans": "A",
+      "stem": "树型网络结构路由算法，包括地址的分配和寻址路由两部分。",
+      "answerText": "正确答案：A",
+      "v": 6,
+      "pdfPage": 4,
+      "originalNo": "9",
+      "source": "复习题六.pdf · 第 4 页",
+      "tags": [
+        "zigbee"
+      ],
+      "c": 2,
+      "title": "ZigBee 网络",
+      "guide": "先给设备分配地址，再根据地址决定消息走哪一条路径。",
+      "j": 9,
+      "id": "iot6q9",
+      "label": "复习题六 · 第 9 题"
+    },
+    {
+      "v": 7,
+      "pdfPage": 1,
+      "originalNo": "5",
+      "k": 3,
+      "stem": "简述 RFID 系统的基本工作原理。",
+      "ans": "",
+      "choices": [],
+      "answerText": "RFID 系统由电子标签、读写器和应用系统组成。其基本工作原理为：\n（1）读写器通过天线发射特定频率的射频信号；\n（2）电子标签进入读写器工作范围后，通过感应获得能量（无源标签）或被唤醒（有源/半有源标签），并将标签内存储的编码信息调制后反射或主动发送出去；\n（3）读写器接收并解调标签返回的信号，将识别信息传送给应用系统进行处理，从而完成对目标物体的自动识别与数据采集。",
+      "source": "复习题七.pdf · 第 1 页",
+      "tags": [
+        "rfid"
+      ],
+      "c": 4,
+      "title": "RFID 识别与门禁",
+      "guide": "射频信号发出去，标签回传编号，系统识别物品。按发射、返回、处理三个动作复述。",
+      "j": 1,
+      "id": "iot7q1",
+      "label": "复习题七 · 第 1 题"
+    },
+    {
+      "v": 7,
+      "k": 3,
+      "tags": [
+        "rfid"
+      ],
+      "stem": "简述 RFID 的工作原理。",
+      "answerText": "（4）RFID 系统的工作原理：由读写器通过发射天线发送特定频率的射频信号，当电子标签进入有效工作区域时产生感应电流，从而获得能量被激活，使得电子标签将自身编码信号通过内置射频天线发送出去；读写器的接收天线接收到从标签发送来的调制信号，经天线调节器传送到读写器信号处理模块，经解调和解码后将有效信号送至后台系统高层进行相关处理；系统高层根据逻辑运算识别该标签的身份，针对不同的设定做出相应的处理和控制，最终发出指令信号控制读写器完成对电子标签不同的读写操作。",
+      "originalNo": "RFID 工作原理",
+      "ans": "",
+      "choices": [],
+      "pdfPage": 1,
+      "id": "iot7q2",
+      "j": 2,
+      "source": "复习题七.pdf · 第 1 页",
+      "c": 4,
+      "title": "RFID 识别与门禁",
+      "guide": "这一问比上一问多了后台处理与控制。按读写器、标签、后台、读写器的顺序复述。",
+      "label": "复习题七 · 第 2 题"
+    },
+    {
+      "v": 7,
+      "pdfPage": 2,
+      "originalNo": "2",
+      "k": 7,
+      "stem": "IEEE 802.15.4 定义的物理层频段中，2.4 GHz 频段采用 ____ 调制方式，数据速率为 ____ kbps。",
+      "ans": "",
+      "choices": [],
+      "answerText": "O-QPSK；250",
+      "source": "复习题七.pdf · 第 2 页",
+      "tags": [
+        "zigbee"
+      ],
+      "c": 2,
+      "title": "ZigBee 网络",
+      "guide": "前一个空填调制方式，后一个空填速率。题干已经给了 kbps。",
+      "j": 3,
+      "id": "iot7q3",
+      "label": "复习题七 · 第 3 题"
+    },
+    {
+      "v": 7,
+      "pdfPage": 2,
+      "originalNo": "3",
+      "k": 7,
+      "stem": "RFID 系统由 ____、____ 和应用系统三部分组成。",
+      "ans": "",
+      "choices": [],
+      "answerText": "电子标签；读写器",
+      "source": "复习题七.pdf · 第 2 页",
+      "tags": [
+        "rfid"
+      ],
+      "c": 4,
+      "title": "RFID 识别与门禁",
+      "guide": "标签存编号，读写器获取编号，应用系统处理编号。",
+      "j": 4,
+      "id": "iot7q4",
+      "label": "复习题七 · 第 4 题"
+    },
+    {
+      "v": 7,
+      "pdfPage": 2,
+      "originalNo": "4",
+      "k": 7,
+      "stem": "LoRaWAN 协议中，终端设备根据通信需求分为 Class A、____ 和 ____ 三种工作模式。",
+      "ans": "",
+      "choices": [],
+      "answerText": "Class B；Class C",
+      "source": "复习题七.pdf · 第 2 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "A 类上行后接收，B 类增加预约时隙，C 类尽量保持接收。",
+      "j": 5,
+      "id": "iot7q5",
+      "label": "复习题七 · 第 5 题"
+    },
+    {
+      "v": 7,
+      "pdfPage": 2,
+      "originalNo": "5",
+      "k": 7,
+      "stem": "NB-IoT 支持三种部署方式：独立部署（Stand-alone）、____ 和 ____。",
+      "ans": "",
+      "choices": [],
+      "answerText": "保护带部署（Guard-band）；带内部署（In-band）",
+      "source": "复习题七.pdf · 第 2 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "把部署位置分成单独频段、保护带、已有载波内部三种。",
+      "j": 6,
+      "id": "iot7q6",
+      "label": "复习题七 · 第 6 题"
+    },
+    {
+      "v": 7,
+      "k": 1,
+      "tags": [
+        "zigbee"
+      ],
+      "stem": "ZigBee 网络设备，可以发送网络信标、建立一个网络、管理网络节点、存储网络节点信息、寻找一对节点间的路由消息、不断地接收信息的是（　）",
+      "answerText": "",
+      "originalNo": "7",
+      "ans": "",
+      "choices": [
+        "ZigBee 协调器",
+        "ZigBee 路由器",
+        "ZigBee 终端",
+        "ZigBee 交换机"
+      ],
+      "pdfPage": 4,
+      "derived": "A",
+      "warn": true,
+      "id": "iot7q7",
+      "j": 7,
+      "source": "复习题七.pdf · 第 4 页",
+      "c": 2,
+      "title": "ZigBee 网络",
+      "guide": "参考选 A。同页下方的原卷简答明确指出，协调器负责建网和维护网络。",
+      "label": "复习题七 · 第 7 题"
+    },
+    {
+      "v": 7,
+      "pdfPage": 4,
+      "originalNo": "3",
+      "k": 3,
+      "stem": "简述 ZigBee 网络中协调器（Coordinator）、路由器（Router）和终端设备（End Device）各自的功能。",
+      "ans": "",
+      "choices": [],
+      "answerText": "（1）协调器：负责建立和维护网络，是网络的中心节点，完成信道选择、网络地址分配、网络参数配置等功能，一个 ZigBee 网络有且仅有一个协调器；\n（2）路由器：负责数据路由转发，允许其他设备加入网络，可扩展网络覆盖范围，并具备子节点管理功能；\n（3）终端设备：负责采集和发送数据，不能转发数据，通常处于休眠状态以降低功耗，只能与其父节点通信。",
+      "source": "复习题七.pdf · 第 4 页",
+      "tags": [
+        "zigbee"
+      ],
+      "c": 2,
+      "title": "ZigBee 网络",
+      "guide": "协调器建网，路由器转发，终端负责采集。把三个角色放在一张图里记。",
+      "j": 8,
+      "id": "iot7q8",
+      "label": "复习题七 · 第 8 题"
+    },
+    {
+      "v": 7,
+      "pdfPage": 5,
+      "originalNo": "计算题 1",
+      "k": 4,
+      "stem": "某 LoRa 节点配置带宽 BW = 125 kHz，扩频因子 SF = 12，编码率 CR = 4/5。试计算（1）符号速率 Rs；（2）数据速率 Rb。",
+      "ans": "",
+      "choices": [],
+      "answerText": "（1）LoRa 符号速率 Rs = BW / 2^SF = 125000 / 2¹² = 125000 / 4096 ≈ 30.52 symbol/s。\n（2）数据速率公式为 Rb = SF × (BW / 2^SF) × 4 / (4 + CR_bits)。其中编码率分母为 4 + 1 = 5，即 Rb = 12 × 125000 / 4096 × 4/5 = 12 × 30.52 × 0.8 ≈ 293 bps。\n因此，该配置下 LoRa 数据速率约为 293 bps。\n解析：编码率 CR = 4/5 表示每 4 个有效比特附加 1 个冗余比特，因此有效数据速率需要乘以 4/5 的编码开销因子。扩频因子越大、带宽越小，数据速率越低，但抗干扰能力和链路预算越强。",
+      "source": "复习题七.pdf · 第 5 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "先把 125 kHz 换算成 125000 Hz。每秒约 30.52 个符号，每个符号按 12 位算，再乘有效比例 4/5。",
+      "j": 9,
+      "id": "iot7q9",
+      "label": "复习题七 · 第 9 题"
+    },
+    {
+      "v": 7,
+      "pdfPage": 6,
+      "originalNo": "例 1",
+      "k": 4,
+      "stem": "假设使用的生成多项式是 G(x)=x³+x+1，4 位的原始报文为 1010，求编码后的报文。",
+      "ans": "",
+      "choices": [],
+      "answerText": "（1）将生成多项式 G(x)=x³+x+1 转换成对应的二进制除数，得 1011。\n（2）原始报文 1010 左移 3 位，变成 1010000。\n（3）用生成多项式对应的二进制数 1011 对左移 3 位后的原始报文 1010000 进行模 2 除运算，所得结果取 3 位余数作为 CRC 码。\n（4）编码后的报文 = 原始码 + CRC 码 = 1010 + 011 = 1010011。",
+      "source": "复习题七.pdf · 第 6 页",
+      "tags": [
+        "coding"
+      ],
+      "c": 5,
+      "title": "信道编码与信息量",
+      "guide": "从最高次到常数项写出系数 1、0、1、1。最高次为 3，补 3 个零，余数也要保留 3 位。",
+      "j": 10,
+      "id": "iot7q10",
+      "label": "复习题七 · 第 10 题"
+    },
+    {
+      "v": 7,
+      "k": 4,
+      "tags": [
+        "coding"
+      ],
+      "stem": "假设使用的生成多项式是 G(x)=x⁴+x³+x²+1，原始报文为 110，求 CRC 码？",
+      "answerText": "（1）将生成多项式 G(x) 对应的二进制除数，得 11101。\n（2）原始报文 110 左移 4 位（R），变成 1100000。\n（3）进行模 2 除运算，所得结果取 4 位余数作为 CRC 码。\n（4）CRC 码为 1001。\n（5）如果求编码后的报文，编码后的报文 = 原始码 + CRC 码 = 110 + 1001 = 1101001。",
+      "originalNo": "例 2",
+      "ans": "",
+      "choices": [],
+      "pdfPage": 7,
+      "id": "iot7q11",
+      "j": 11,
+      "source": "复习题七.pdf · 第 7 页",
+      "c": 5,
+      "title": "信道编码与信息量",
+      "guide": "最高次为 4，先给报文补 4 个零。用异或做长除法，余数 1001 接在 110 后面。",
+      "label": "复习题七 · 第 11 题"
+    },
+    {
+      "v": 7,
+      "pdfPage": 7,
+      "originalNo": "计算题",
+      "k": 4,
+      "stem": "选择生成多项式为 G(x)=x⁴+x+1，请把 6 位有效信息 110011 编码成 CRC 码。",
+      "ans": "",
+      "choices": [],
+      "answerText": "① 设 G(x)=x⁴+x+1，则位串为 10011，4 阶。\n② 根据题目可知 M(x) 位串为 110011，则 x⁴M(x) 的位串为 1100110000。\n③ 按模 2 除法用对应于 G(x) 的位串去除对应的 x⁴M(x) 位串，得到余数 1010。\n④ 按模 2 减法从对应于 x⁴M(x) 的位串中减去余数，结果就是要传输的带循环冗余校验码的数据块，即 T(x) 的位串为 1100111010。",
+      "source": "复习题七.pdf · 第 7 页",
+      "tags": [
+        "coding"
+      ],
+      "c": 5,
+      "title": "信道编码与信息量",
+      "guide": "原始 6 位加上 4 位校验码，共 10 位。除数按 x⁴、x³、x²、x、1 的系数写成 10011。",
+      "j": 12,
+      "id": "iot7q12",
+      "label": "复习题七 · 第 12 题",
+      "warn": false
+    },
+    {
+      "k": 2,
+      "choices": [
+        "正确",
+        "错误"
+      ],
+      "ans": "×",
+      "stem": "NB-IoT支持高速移动场景下的无缝切换。",
+      "answerText": "答案错误解析NB-IoT面向静止或低速移动场景，不支持或弱化移动性管理，不具备LTE的高速切换能力。",
+      "v": 8,
+      "pdfPage": 1,
+      "originalNo": "6",
+      "source": "复习题八.pdf · 第 1 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "把固定电表和高速行驶中的手机作比较，窄带抄表通常不要求连续高速切换。",
+      "j": 1,
+      "id": "iot8q1",
+      "label": "复习题八 · 第 1 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "TCP",
+        "UDP",
+        "SCTP",
+        "ICMP"
+      ],
+      "ans": "B",
+      "stem": "CoAP协议基于哪种传输层协议？",
+      "answerText": "答案B解析CoAP基于UDP，通过消息重传、块传输等机制在受限节点和低带宽网络上提供可靠通信。",
+      "v": 8,
+      "pdfPage": 1,
+      "originalNo": "11",
+      "source": "复习题八.pdf · 第 1 页",
+      "tags": [
+        "protocol"
+      ],
+      "c": 5,
+      "title": "物联网协议与无线接入",
+      "guide": "本卷按 UDP 作答。CoAP 可以在应用层用确认、重传来提高可靠性。",
+      "j": 2,
+      "id": "iot8q2",
+      "label": "复习题八 · 第 2 题"
+    },
+    {
+      "k": 2,
+      "choices": [
+        "正确",
+        "错误"
+      ],
+      "ans": "√",
+      "stem": "CoAP支持观察（Observe）模式，允许客户端订阅资源变化并异步接收通知。",
+      "answerText": "答案正确",
+      "v": 8,
+      "pdfPage": 1,
+      "originalNo": "9",
+      "source": "复习题八.pdf · 第 1 页",
+      "tags": [
+        "protocol"
+      ],
+      "c": 5,
+      "title": "物联网协议与无线接入",
+      "guide": "观察者订阅资源后，资源变化时服务器会通知它，无须反复查询。",
+      "j": 3,
+      "id": "iot8q3",
+      "label": "复习题八 · 第 3 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "直接序列扩频（DSSS）",
+        "跳频扩频（FHSS）",
+        "线性调频扩频（CSS）",
+        "正交频分复用（OFDM）"
+      ],
+      "ans": "C",
+      "stem": "LoRa调制技术基于下列哪种扩频方式？",
+      "answerText": "答案C解析LoRa采用Chirp Spread Spectrum（CSS）线性调频扩频技术，具有高灵敏度、强抗干扰能力。",
+      "v": 8,
+      "pdfPage": 1,
+      "originalNo": "12",
+      "source": "复习题八.pdf · 第 1 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "CSS 的全称是 Chirp Spread Spectrum。记住 LoRa 对应线性调频扩频。",
+      "j": 4,
+      "id": "iot8q4",
+      "label": "复习题八 · 第 4 题"
+    },
+    {
+      "k": 3,
+      "choices": [],
+      "ans": "",
+      "stem": "简述蓝牙、ZigBee 和Wi-Fi技术的主要差别",
+      "answerText": "",
+      "v": 8,
+      "pdfPage": 1,
+      "originalNo": "3",
+      "source": "复习题八.pdf · 第 1 页",
+      "tags": [
+        "bluetooth",
+        "zigbee",
+        "wlan"
+      ],
+      "warn": true,
+      "c": 2,
+      "title": "蓝牙与 Mesh",
+      "guide": "蓝牙适合近距离外设，例如耳机。ZigBee 适合低速、低功耗的多节点组网，例如温度传感器。Wi-Fi 通常提供更高吞吐量，适合视频和上网。答题时从用途、速率、功耗和组网方式比较。",
+      "j": 5,
+      "id": "iot8q5",
+      "label": "复习题八 · 第 5 题"
+    },
+    {
+      "k": 1,
+      "choices": [
+        "提高发射功率",
+        "减小子载波间干扰",
+        "增加系统带宽",
+        "降低解调复杂度"
+      ],
+      "ans": "B",
+      "stem": "在OFDM系统中，各子载波之间保持严格正交，其直接目的是？",
+      "answerText": "答案B解析OFDM子载波正交可避免子载波间干扰（ICI），同时提高频谱利用率，无需复杂的均衡器。",
+      "v": 8,
+      "pdfPage": 2,
+      "originalNo": "8",
+      "source": "复习题八.pdf · 第 2 页",
+      "tags": [
+        "protocol"
+      ],
+      "c": 5,
+      "title": "物联网协议与无线接入",
+      "guide": "正交使不同子载波可以被区分，直接目标是减少子载波间干扰。",
+      "j": 6,
+      "id": "iot8q6",
+      "label": "复习题八 · 第 6 题"
+    },
+    {
+      "k": 3,
+      "choices": [],
+      "ans": "",
+      "stem": "简述LoRa与NB-IoT的主要区别。",
+      "answerText": "答案LoRa与NB-IoT的主要区别如下：\n（1）频段：LoRa工作在非授权ISM频段，NB-IoT工作在授权蜂窝频段；\n（2）网络部署：LoRa需自建网关和网络服务器，NB-IoT可复用现有LTE网络设施；\n（3）数据速率：LoRa为0.3~50kbps，NB-IoT为20~250kbps;\n（4）时延：LoRa时延较高（秒级），NB-IoT时延较低（毫秒级）；\n（5）移动性：LoRa不擅长移动性管理，NB-IoT支持低速移动；\n（6）成本：LoRa模块成本较低，NB-IoT模块成本略高。\n解析两者是LPWAN的两条主要技术路线，一个面向私有网络，一个面向运营商网络。",
+      "v": 8,
+      "pdfPage": 2,
+      "originalNo": "2",
+      "source": "复习题八.pdf · 第 2 页",
+      "tags": [
+        "lpwan"
+      ],
+      "c": 3,
+      "title": "LoRa 与 NB-IoT",
+      "guide": "可先记频段和建网方式，再按原卷补速率、时延、移动性和成本。原卷列的是示例范围，实际性能受配置影响。",
+      "j": 7,
+      "id": "iot8q7",
+      "label": "复习题八 · 第 7 题"
+    },
+    {
+      "v": 9,
+      "pdfPage": 1,
+      "originalNo": "1",
+      "k": 3,
+      "stem": "简述 M2M 系统架构及各层功能。",
+      "ans": "",
+      "choices": [],
+      "answerText": "",
+      "source": "复习题九.pdf · 第 1 页",
+      "tags": [
+        "architecture"
+      ],
+      "warn": true,
+      "c": 6,
+      "title": "M2M 与系统设计",
+      "guide": "M2M 就是机器与机器之间通信。可按三层作答。设备层采集或执行，例如智能表计读取用量。网络层经网关或蜂窝网络传送数据。应用层存储、分析、展示数据并下发控制指令。例如用量异常时，平台向管理员告警。",
+      "j": 1,
+      "id": "iot9q1",
+      "label": "复习题九 · 第 1 题"
+    },
+    {
+      "v": 9,
+      "pdfPage": 1,
+      "originalNo": "2",
+      "k": 3,
+      "stem": "为什么不采用同等大小的方式进行无线小区划分？见教材第 198 页。",
+      "ans": "",
+      "choices": [],
+      "answerText": "（2）如果服务区内用户的密度比较均匀，那么在划分小区的时候，可以将小区划分成同样大小的小区，每个小区内分配同样的信道数量，这样的小区分配方案是理想的，负载相对均衡。但是在实际应用中，这样的情况是不可能出现的。\n同时，地形地貌、建筑环境、通信容量、频谱利用率等都是小区划分时所要考虑的因素，所以，在实际应用中，小区的划分是根据用户的密集程度再结合其他因素综合确定的。简单的划分方式，可以按照用户密集程度来进行。",
+      "source": "复习题九.pdf · 第 1 页",
+      "tags": [
+        "cell"
+      ],
+      "c": 6,
+      "title": "蜂窝小区规划",
+      "guide": "同样大小的区域，商场里可能有上千人，郊外却只有少量用户。划小区要看实际业务量和环境。",
+      "j": 2,
+      "id": "iot9q2",
+      "label": "复习题九 · 第 2 题"
+    },
+    {
+      "v": 9,
+      "pdfPage": 1,
+      "originalNo": "设计题 2",
+      "k": 5,
+      "stem": "基于 NB-IoT 技术设计远程抄表系统，智能表计为一体式智能表计，要求感知功能能够对各自的能源计量、自身状态、使用环境等信息进行感知，并将感知信息通过通信传输功能上传到综合管理平台。给出系统的设计方案和结构图。",
+      "ans": "",
+      "choices": [],
+      "answerText": "表计终端 A、B、C → NB-IOT 无线传输 → NB-IOT 基站 → 云端服务器 ↔ 手机端、PC 端。",
+      "source": "复习题九.pdf · 第 1 页",
+      "tags": [
+        "architecture",
+        "lpwan"
+      ],
+      "warn": false,
+      "c": 6,
+      "title": "M2M 与系统设计",
+      "guide": "智能表计采集用量、表计状态和环境信息，经 NB-IoT 基站上传云平台。平台按表计编号存储读数并检测异常，手机和电脑可查询记录。",
+      "j": 3,
+      "id": "iot9q3",
+      "label": "复习题九 · 第 3 题",
+      "figureText": true
+    },
+    {
+      "v": 9,
+      "pdfPage": 1,
+      "originalNo": "门禁设计",
+      "k": 5,
+      "stem": "基于 RFID 技术设计一个小区门禁系统，使其能够实现对居民出入小区的大门进行管理，具体的功能包括：通过发卡操作给用户设置出入门禁的许可，从而可以实现刷卡开门，并且用户的出入门禁记录将上传至上位机，同时在数据库保存记录；通过销卡管理可以删除用户在数据库的记录，从而取消用户进入小区的权限；权限管理可以通过修改数据库中用户的权限信息，从而实现用户入门权限的修改；记录查询功能可以查询用户出入门禁的记录。系统设计包括软件、硬件两部分，请画出系统的整体框图和上位机软件图，并给出具体的设计方案。",
+      "ans": "",
+      "choices": [],
+      "answerText": "小区门禁系统的硬件结构由图 1 和图 2 两部分组成，如图 1，本地主机与 125K 读写器相连，运行在本地主机 PC 上的上位机软件，通过读写器获取门禁卡 ID 号，并且将该 ID 号与用户信息关联，然后存入本地主机 PC 的数据库，实现门禁卡的注册发卡功能。如图 2，门禁控制器一方面通过接口与 125K 读卡器关联，另一方面通过串口与本地主机 PC 相联；读写器通过电感耦合获取门禁卡 ID 号，并将接收到 ID 号传输至门禁控制器；门禁控制器根据本地主机的数据库中的配置和验证规则，验证门禁卡的合法性和访问权限，如果门禁卡被验证通过了，门禁控制器向门锁发送开锁信号，控制门禁系统的打开与关闭。\n上位机软件软件运行在本地主机 PC 上，通过两个不同的串口分别与读写器和门禁控制器相连接，一方面经由读写器获取门禁卡 ID 号，另一方面通过与门禁控制器，发送开关门的指令。如图 3 所示，上位机软件由 4 个功能模块组成，其中发卡模块，上位机软件接收门禁卡信息，然后存入数据库，完成门禁卡的注册发卡。销卡管理模块，通过在数据库中删除相应的门禁卡相关信息，从而取消该门禁卡的使用权。权限管理，通过修改相应门禁卡在数据库中存储的权限信息，控制门禁卡的通行权限；用户刷卡之后，上位机软件与数据库交互，将门禁卡 ID 号核验的结果形成指令，发送门禁控制器，控制门锁的打开和关闭；门禁管理模块，通过在数据库中存储用户出入门禁卡刷卡信息，获得用户通行记录并供查询。",
+      "source": "复习题九.pdf · 第 1 页",
+      "tags": [
+        "rfid",
+        "architecture"
+      ],
+      "c": 4,
+      "title": "RFID 识别与门禁",
+      "guide": "画图时分开发卡和开门两条路径。发卡需要关联用户与卡号，开门要核验权限并保存通行记录。",
+      "j": 4,
+      "id": "iot9q4",
+      "label": "复习题九 · 第 4 题",
+      "answerPage": 2
+    }
+  ],
+  "groups": {},
+  "chapters": {
+    "1": {
+      "title": "WLAN 与 Wi-Fi",
+      "content": "<section class=\"article\"><h2>WLAN 与 Wi-Fi</h2><h3>WLAN 与 Wi-Fi</h3><p>WLAN 是无线局域网。复习时分清 802.11 无线局域网的物理层和数据链路层结构，以及 MAC 管理、控制、数据相关概念。</p><h4>举个例子</h4><p>把 Wi-Fi 想成没有网线的本地网络。终端通过 AP 接入，管理帧帮助发现、加入和认证，控制帧辅助数据传送。</p><h4>容易出错的地方</h4><p>题目会问物理层子层、数据链路层子层和 MAC 帧类型，注意不要把它们混为一层。</p></section>"
+    },
+    "2": {
+      "title": "蓝牙、Mesh 与 ZigBee",
+      "content": "<section class=\"article\"><h2>蓝牙、Mesh 与 ZigBee</h2><h3>蓝牙与 Mesh</h3><p>蓝牙是短距离无线通信技术。Mesh 采用多节点转发扩大覆盖，复习节点类型、连接形态、安全机制和洪泛通信。</p><h4>举个例子</h4><p>一个节点收到消息后，可以按 Mesh 机制继续转发，让消息到达直接通信范围以外的节点。</p><h4>容易出错的地方</h4><p>微微网与散射网名称相近。前者由设备互联形成，多个网重叠可构成覆盖更大的散射网。</p><h3>ZigBee 网络</h3><p>ZigBee 网络常见协调器、路由器和终端设备。树形组网会用到节点地址和 Cskip 偏移量。</p><h4>举个例子</h4><p>协调器建立网络，路由器转发并允许子节点加入，终端采集数据且通常休眠。</p><h4>容易出错的地方</h4><p>协调器在一个 ZigBee 网络中只有一个。计算地址时要先按深度算 Cskip，再按原题拓扑逐节点计算。</p></section>"
+    },
+    "3": {
+      "title": "LoRa 与 NB-IoT",
+      "content": "<section class=\"article\"><h2>LoRa 与 NB-IoT</h2><h3>LoRa 与 NB-IoT</h3><p>LoRa 和 NB-IoT 是低功耗广域网的两条常见路线。LoRa 使用 CSS 扩频，NB-IoT 建立在蜂窝网络基础上。</p><h4>举个例子</h4><p>偏远传感器需要低功耗、远距离回传时，可以比较 LoRa 自建网关和 NB-IoT 运营商网络的条件。</p><h4>容易出错的地方</h4><p>LoRaWAN Class A、B、C 的接收窗口不同。NB-IoT 部署方式有 Stand-alone、Guard-band 和 In-band。</p></section>"
+    },
+    "4": {
+      "title": "RFID 与感知层",
+      "content": "<section class=\"article\"><h2>RFID 与感知层</h2><h3>RFID 识别与门禁</h3><p>RFID 系统由电子标签、读写器和应用系统组成。无源标签可从读写器射频场获得能量。</p><h4>举个例子</h4><p>读写器发射射频信号，标签返回编码，后台识别 ID 后按权限执行开门或记录等操作。</p><h4>容易出错的地方</h4><p>设计题要交代标签、读写器、控制器、上位机、数据库之间的数据流和权限校验。</p></section>"
+    },
+    "5": {
+      "title": "物联网协议与信道编码",
+      "content": "<section class=\"article\"><h2>物联网协议与信道编码</h2><h3>物联网协议与无线接入</h3><p>复习题覆盖 MQTT、CoAP、IPv6、OFDM 和蜂窝技术。关注各协议所在层、传输机制和关键字段。</p><h4>举个例子</h4><p>CoAP 常用于受限设备与低带宽网络，题目会考它使用的传输层协议及 Observe 订阅通知。</p><h4>容易出错的地方</h4><p>MQTT QoS 0、1、2 分别是最多一次、至少一次、恰好一次。</p><h3>信道编码与信息量</h3><p>信息量计算按各符号出现次数和概率累加。CRC 把生成多项式转换为二进制除数，再进行模 2 除法。</p><h4>举个例子</h4><p>先把原始报文末尾补上生成多项式阶数那么多个 0，求余数后将余数附到原报文后面。</p><h4>容易出错的地方</h4><p>模 2 除法不借位、不进位。CRC 余数位数比生成多项式二进制长度少一位。</p></section>"
+    },
+    "6": {
+      "title": "蜂窝规划与系统设计",
+      "content": "<section class=\"article\"><h2>蜂窝规划与系统设计</h2><h3>蜂窝小区规划</h3><p>无线小区规划需结合用户密度、覆盖条件、地形、容量和频谱利用率。六边形便于在平面上连续拼接。</p><h4>举个例子</h4><p>人口密集区通常需要更细的覆盖规划，用户稀疏区域可采用较大的服务小区。</p><h4>容易出错的地方</h4><p>题目问为什么不一律按相同大小划分时，要从负载分布和实际环境回答。</p><h3>M2M 与系统设计</h3><p>物联网系统设计要从感知、通信、平台和应用侧说明数据采集、传输、处理及权限控制。</p><h4>举个例子</h4><p>远程抄表可由智能表计采集数据，经 NB-IoT 基站传至云端平台，再由手机或 PC 查看。</p><h4>容易出错的地方</h4><p>设计题要画出数据从终端到平台再到用户界面的路径，并说明各模块的功能。</p></section>"
+    }
+  },
+  "extras": {
+    "words0": "<table class=\"words\"><tr><th>术语</th><th>意思</th><th>例子</th></tr><tr><td>WLAN 与 Wi-Fi</td><td>WLAN 是无线局域网。复习时分清 802.11 无线局域网的物理层和数据链路层结构，以及 MAC 管理、控制、数据相关概念。</td><td>把 Wi-Fi 想成没有网线的本地网络。终端通过 AP 接入，管理帧帮助发现、加入和认证，控制帧辅助数据传送。</td></tr><tr><td>蓝牙与 Mesh</td><td>蓝牙是短距离无线通信技术。Mesh 采用多节点转发扩大覆盖，复习节点类型、连接形态、安全机制和洪泛通信。</td><td>一个节点收到消息后，可以按 Mesh 机制继续转发，让消息到达直接通信范围以外的节点。</td></tr><tr><td>ZigBee 网络</td><td>ZigBee 网络常见协调器、路由器和终端设备。树形组网会用到节点地址和 Cskip 偏移量。</td><td>协调器建立网络，路由器转发并允许子节点加入，终端采集数据且通常休眠。</td></tr><tr><td>LoRa 与 NB-IoT</td><td>LoRa 和 NB-IoT 是低功耗广域网的两条常见路线。LoRa 使用 CSS 扩频，NB-IoT 建立在蜂窝网络基础上。</td><td>偏远传感器需要低功耗、远距离回传时，可以比较 LoRa 自建网关和 NB-IoT 运营商网络的条件。</td></tr></table>",
+    "words1": "<table class=\"words\"><tr><th>术语</th><th>意思</th><th>例子</th></tr><tr><td>RFID 识别与门禁</td><td>RFID 系统由电子标签、读写器和应用系统组成。无源标签可从读写器射频场获得能量。</td><td>读写器发射射频信号，标签返回编码，后台识别 ID 后按权限执行开门或记录等操作。</td></tr><tr><td>物联网协议与无线接入</td><td>复习题覆盖 MQTT、CoAP、IPv6、OFDM 和蜂窝技术。关注各协议所在层、传输机制和关键字段。</td><td>CoAP 常用于受限设备与低带宽网络，题目会考它使用的传输层协议及 Observe 订阅通知。</td></tr><tr><td>信道编码与信息量</td><td>信息量计算按各符号出现次数和概率累加。CRC 把生成多项式转换为二进制除数，再进行模 2 除法。</td><td>先把原始报文末尾补上生成多项式阶数那么多个 0，求余数后将余数附到原报文后面。</td></tr><tr><td>蜂窝小区规划</td><td>无线小区规划需结合用户密度、覆盖条件、地形、容量和频谱利用率。六边形便于在平面上连续拼接。</td><td>人口密集区通常需要更细的覆盖规划，用户稀疏区域可采用较大的服务小区。</td></tr><tr><td>M2M 与系统设计</td><td>物联网系统设计要从感知、通信、平台和应用侧说明数据采集、传输、处理及权限控制。</td><td>远程抄表可由智能表计采集数据，经 NB-IoT 基站传至云端平台，再由手机或 PC 查看。</td></tr></table>",
+    "route": "<h2>复习路线</h2><p>先理清 WLAN 与短距网络，再复习 LPWAN、RFID、物联网协议，最后练信息量、CRC、小区规划和系统设计题。</p>",
+    "check": "<h2>考前自查</h2><ul><li>WLAN 与 Wi-Fi：题目会问物理层子层、数据链路层子层和 MAC 帧类型，注意不要把它们混为一层。</li><li>蓝牙与 Mesh：微微网与散射网名称相近。前者由设备互联形成，多个网重叠可构成覆盖更大的散射网。</li><li>ZigBee 网络：协调器在一个 ZigBee 网络中只有一个。计算地址时要先按深度算 Cskip，再按原题拓扑逐节点计算。</li><li>LoRa 与 NB-IoT：LoRaWAN Class A、B、C 的接收窗口不同。NB-IoT 部署方式有 Stand-alone、Guard-band 和 In-band。</li><li>RFID 识别与门禁：设计题要交代标签、读写器、控制器、上位机、数据库之间的数据流和权限校验。</li><li>物联网协议与无线接入：MQTT QoS 0、1、2 分别是最多一次、至少一次、恰好一次。</li><li>信道编码与信息量：模 2 除法不借位、不进位。CRC 余数位数比生成多项式二进制长度少一位。</li><li>蜂窝小区规划：题目问为什么不一律按相同大小划分时，要从负载分布和实际环境回答。</li><li>M2M 与系统设计：设计题要画出数据从终端到平台再到用户界面的路径，并说明各模块的功能。</li></ul>"
+  }
+}

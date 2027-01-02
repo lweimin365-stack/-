@@ -1,0 +1,10 @@
+{
+  "version": "1.16",
+  "versionCode": 17,
+  "package": "cn.studydeck.database",
+  "title": "五科版与物联网标红必考题",
+  "notes": "新增物联网通信技术。39 道标红题、1 组 LoRa 演算和九份 PDF 的 86 道练习，支持按教材章节练习、多选判分、原页核对和分卷打印。",
+  "apk": "Final-Exam-Review-v1.16.apk",
+  "sha256": "38d3aaf66719ae2384df4256841cde5b9a3129b874561b4794059316fdbac3a1",
+  "signer": "cb3deb70a1953bd2ef4f7ee3d6830d4f5bcc707b890fffbdbeb2f2992df49e30"
+}

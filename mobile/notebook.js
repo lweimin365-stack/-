@@ -147,7 +147,7 @@ function nbBlank(id,turn){
  var n={id:id,time:Date.now(),title:'',hint:'',ch:0,label:'随手记',context:'',body:'',tags:[],clips:[],links:[],drawings:[]},key=id.slice(2);
  if(id.startsWith('q-')&&B[key]){
   var q=B[key];n.label=q.label;n.ch=q.c;n.hint=q.tags.map(function(k){return points[k].name}).join(' · ')||q.label;
-  n.context=[q.stem].concat(q.choices.map(function(x,i){return (q.k===1?'ABCD':'√×')[i]+'　'+x})).join('\n')
+  n.context=[q.stem].concat(q.choices.map(function(x,i){return (q.k===2?'√×':'ABCDEFGH')[i]+'　'+x})).join('\n')
  }else if(id.startsWith('v-')){
   n.label='整卷笔记';n.hint=volumeName(+key)+' · 整卷笔记';n.context=volumeName(+key)+' · '+getIds('v',+key).length+' 题'
  }else if(id.startsWith('s-')){

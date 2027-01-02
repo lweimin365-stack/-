@@ -1,14 +1,14 @@
 # 期末刷题
 
-[打开网页版](https://lweimin365-stack.github.io/-/) · [单片机 174 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v21.pdf) · [计算机网络 80 题背题本 PDF](https://lweimin365-stack.github.io/-/print/v22.pdf)
+[打开网页版](https://lweimin365-stack.github.io/-/) · [物联网 126 条背题本 PDF](https://lweimin365-stack.github.io/-/print/iot-all.pdf) · [标红必考专项 PDF](https://lweimin365-stack.github.io/-/print/v35.pdf) · [单片机背题本 PDF](https://lweimin365-stack.github.io/-/print/v21.pdf)
 
-数据库原理、操作系统、单片机原理与应用、计算机网络的四科复习工具。共 709 道题，支持逐题解析、错题和收藏、术语速查、分卷背题、打印、AI 答疑、实验和讲解课件。
+数据库原理、操作系统、单片机原理与应用、计算机网络、物联网通信技术的五科复习工具。共 835 道题，支持逐题解析、错题和收藏、术语速查、分卷背题、打印、AI 答疑、实验和讲解课件。
 
 ## 下载和版本记录
 
-- [下载安卓 1.15 四科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.15/Final-Exam-Review-v1.15.apk)（安卓 7.0 及以上）
-- [查看 1.0 至 1.15 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
-- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.15 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.15/mobile)
+- [下载安卓 1.16 五科版 APK](https://raw.githubusercontent.com/lweimin365-stack/-/final-exam-review/releases/android/v1.16/Final-Exam-Review-v1.16.apk)（安卓 7.0 及以上）
+- [查看 1.0 至 1.16 的更新、安装包和网页源码](CHANGELOG.md) · [校验安装包的 SHA-256](releases/SHA256SUMS)
+- [iPhone 使用说明](mobile/iphone-guide.txt) · [iPhone 构建入口](mobile/iphone_build.py) · [iPhone 1.16 源码](https://github.com/lweimin365-stack/-/tree/refs/tags/final-exam-review/ios-v1.16/mobile)
 
 本项目在独立的 `final-exam-review` 分支中。下载本分支源码可用 [项目 ZIP](https://github.com/lweimin365-stack/-/archive/refs/heads/final-exam-review.zip)。如需保留版本历史，请使用下面的命令。
 
@@ -28,10 +28,17 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 | 操作系统 | 6 章、原有 52 题 + 计科期末复习·大二下 58 题 | 作业调度、分页置换、磁盘调度、信号量与银行家算法 |
 | 单片机原理与应用 | 7 章、25 个知识点、174 题 | 端口指令、计数与中断、串口、数码管、矩阵键盘和接口芯片 |
 | 计算机网络 | 5 章、80 题 | 分层通信、局域网、IP 路由、TCP、DNS 与网络排障 |
+| 物联网通信技术 | 6 章、9 份原卷和标红专项、126 题 | 单选、多选、判断、简答、计算与设计题，含原 PDF 扫描页 |
 
 在练习题或背题本中点「逐题解答」，AI 会直接收到当前题目。首次使用请先配置接口，点「保存并提问」。想自己写问题时点「问 AI」。快捷提问不会发送输入框里的草稿。重新打开旧对话时，公式会自动排版。
 
-四门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
+五门课分别保存练习、记忆和实验记录。操作系统按题目注明的三组来源归类，重复出现的题目只计一次。题干和原讲义不一致的地方带有提示。AI 功能需自行配置兼容 Chat Completions 的 HTTPS 接口，使用时会把选中的教学内容和对话发送给该服务商，可能产生费用。请勿提交密钥和学习记录。
+
+## 物联网通信技术
+
+[打开物联网复习页](https://lweimin365-stack.github.io/-/?course=iot) 后可直接练习标红题或进入左题右答的背题本。标红资料按教材第 2、3、4、5、7、8、9 章编排，含 39 道题和一组 LoRa 公式演算。分卷整理的 86 道练习保留原 PDF 扫描页。同一考点在不同资料中分别保留，126 条按来源计数。图 3.46 的节点 6、9 分配顺序和信息量计算的取整精度有差异，作答时请以当前来源为准。
+
+两份结构化输入和九份扫描页已随源码收录。要从同版 Word 重新提取，可运行 mobile/import_iot_focus.py 并传入文件路径。运行 mobile/iot_focus.py 可生成独立速背网页。
 
 ## 圈选原文追问
 
@@ -50,14 +57,14 @@ git fetch origin "refs/tags/final-exam-review/*:refs/tags/final-exam-review/*"
 
 ## 背原题、批注与追问
 
-- 四科 709 道题按五份原始资料核对。简答题、计算题和程序题保留题库原答案，解题提示和其他写法另列。题库里的疑点保留原文，复习时可对照讲解和老师的要求。背题时点「只背原答案」可临时隐藏补充讲解。
+- 原有四科 709 道题继续保留。新增物联网通信技术 126 题，含 39 道标红题、1 组 LoRa 演算与九份 PDF 的 86 道练习，原卷扫描页一并打包。简答题、计算题和程序题保留题库原答案，解题提示和其他写法另列。题库里的疑点保留原文，复习时可对照讲解和老师的要求。背题时点「只背原答案」可临时隐藏补充讲解。
 - 在背题本点某一道题的「逐题解答」，这道题会直接向下展开，自动提交题目和参考答案。可在下方继续追问，点「收起问答」后能继续背题。点「继续问答」可查看已有对话。
 - 在背题本或刷题页点「手写」，就能在题目和答案上圈画，背题时左右栏的留白也能写。点「全部手写」可连续跨题书写，点工具栏顶部可收起或展开，按住拖动可换位置。支持荧光笔、橡皮、撤销、重做和手写草稿。点「滑动」可翻页，点「指笔」切换到「仅笔」后可用笔写字、手指滚动。
 - 同一道题在两个页面共用批注。批注保存在当前设备的应用或浏览器中，按科目区分，网页版也按账号区分。手写内容不会发给 AI，也不会写入预制的 PDF。改变字号或屏幕宽度后，文字换行可能使标记位置略有偏移。
 
 ## AI 模拟实验
 
-四科均可使用首页、章节、原题、背题本或导入复习卡的「AI 模拟实验」。在原题里打开时已经选好题目，不用复制题干。保留「自动选择」并点「生成实验」，也可指定「流程推演」或「调节参数」。初次使用可沿用「AI 答疑」的接口设置。
+五科均可使用首页、章节、原题、背题本或导入复习卡的「AI 模拟实验」。在原题里打开时已经选好题目，不用复制题干。保留「自动选择」并点「生成实验」，也可指定「流程推演」或「调节参数」。初次使用可沿用「AI 答疑」的接口设置。
 
 - 流程推演可以选择不同操作，观察状态变化，撤销或重来。参数实验可拖动滑块或输入数值，比较曲线与即时结果。每张卡片都有自测题和解释。
 - 计网实验室另有六张离线卡，对应原题 67、47 的交换机学习，53、32、33 的 TCP 握手和数据确认，79 的失序到达，70、75 的 IPv4 分片，74、27 的最短路径和 22 的子网划分。比如第 74 题可断开 D–E 比较总代价。对应原题点「做实验」直接使用离线版，点「AI 模拟实验」可生成新情境。
@@ -102,6 +109,8 @@ node mobile/make-print.cjs
 node mobile/make-os-print.cjs
 node mobile/make-os-print.cjs --mcu
 node mobile/make-os-print.cjs --net
+node mobile/make-os-print.cjs --iot
+python -X utf8 mobile/merge-iot-print.py
 python -X utf8 mobile/merge-print.py
 python -X utf8 mobile/iphone_build.py
 python -m pip install --target mobile/build/iphone-deps segno==1.6.6
@@ -141,6 +150,7 @@ node mobile/test-interactive.cjs
 node mobile/test-iphone.cjs
 node mobile/test-iphone-container.cjs
 node mobile/test-mcu.cjs
+node mobile/test-iot.cjs
 node mobile/test-practice.cjs
 node mobile/test-selection.cjs
 node mobile/test-handwriting.cjs

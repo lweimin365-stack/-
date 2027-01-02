@@ -40,7 +40,7 @@ def integrate(doc,url=None):
         for key in ["'database.study.memories'+courseSuffix","'cn.studydeck.experiments'+courseSuffix","'cn.studydeck.packs.'+courseId","'cn.studydeck.notebook.'+courseId"]:
             sub('indexedDB.open('+key+',1)','indexedDB.open(studyAccount.scoped('+key+'),1)')
         js=js.replace("indexedDB.open('cn.studydeck.ink.'+courseId,1)","indexedDB.open(studyAccount.scoped('cn.studydeck.ink.'+courseId),1)")
-        sub('学习记录保存在当前设备','在「我的学习」查看四科记录和保存方式')
+        sub('学习记录保存在当前设备','在「我的学习」查看五科记录和保存方式')
         sub('学习进度保存在当前浏览环境。','游客进度保存在当前浏览器。')
         doc=doc.replace('</style>',read('study-account.css')+'</style>',1)
     def digest(s):return "'sha256-"+base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()+"'"

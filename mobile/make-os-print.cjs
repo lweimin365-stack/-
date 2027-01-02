@@ -3,9 +3,10 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 process.chdir(__dirname);
 const mcu=process.argv.includes('--mcu');
 const net=process.argv.includes('--net');
-const bank=JSON.parse(fs.readFileSync(mcu?'build/mcu-bank.json':net?'build/network-bank.json':'build/os-bank.json','utf8'));
-const subject=mcu?'单片机原理与应用':net?'计算机网络':'操作系统';
-const style=fs.readFileSync('print.css','utf8')+fs.readFileSync('os-print.css','utf8')+(mcu?fs.readFileSync('mcu-print.css','utf8'):'');
+const iot=process.argv.includes('--iot');
+const bank=JSON.parse(fs.readFileSync(iot?'build/iot-bank.json':mcu?'build/mcu-bank.json':net?'build/network-bank.json':'build/os-bank.json','utf8'));
+const subject=iot?'物联网通信技术':mcu?'单片机原理与应用':net?'计算机网络':'操作系统';
+const style=(iot?fs.readFileSync('iot.css','utf8')+'.iotTable th,.iotTable td{padding:3px}.sourceFigure img{max-height:175px}.iotMath{padding:3px}.kind{flex-wrap:wrap}.why{overflow-wrap:anywhere}.iotDiagram{max-height:145px}':'')+fs.readFileSync('print.css','utf8')+fs.readFileSync('os-print.css','utf8')+(mcu?fs.readFileSync('mcu-print.css','utf8'):'');
 const digits='〇一二三四五六七八九十';
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true});
@@ -24,9 +25,10 @@ const digits='〇一二三四五六七八九十';
     const holder=$('section','measure');document.body.append(holder);
 
     for(const [i,q] of data.entries()){
-     const opt=q.choices.map((s,j)=>'<span><b>'+('ABCD'[j])+'</b>'+esc(s)+'</span>').join('');
-     let mark=q.ans?'<strong class="answer">'+(q.k===2?(q.ans==='√'?'正确':'错误'):q.ans)+'</strong>':'';
-     let block=$('article','pair','<div class="left"><div class="kind"><b>'+pad(mcu?q.j:i+1)+'</b>'+kinds[q.k]+' '+(mcu?'':q.j)+'<span>'+(mcu?'第 '+q.c+' 章':esc(q.source))+'</span>'+'</div><div class="stem">'+esc(q.stem)+'</div>'+(q.k===1?'<div class="choices">'+opt+'</div>':'')+'</div><div class="right"><div class="target">'+mark+esc(q.title)+'</div><div class="why">'+q.ex+'</div></div>');
+     const opt=q.choices.map((s,j)=>'<span><b>'+('ABCDEFGH'[j])+'</b>'+(q.choicesHtml?.[j]||esc(s))+'</span>').join('');
+     let mark=q.ans&&!q.derived?'<strong class="answer">'+(q.k===2?(q.ans==='√'?'正确':'错误'):q.k===6?q.ans.split('').join('、'):q.ans)+'</strong>':'';
+     let block=$('article','pair','<div class="left"><div class="kind"><b>'+pad(mcu?q.j:i+1)+'</b>'+(q.focus?q.originalNo:kinds[q.k]+' '+(mcu||q.id.startsWith('iot')?'':q.j))+'<span>'+(mcu?'第 '+q.c+' 章':esc(q.source))+'</span>'+'</div><div class="stem">'+esc(q.stem)+'</div>'+(q.figure||'')+(q.choices.length&&q.k!==2?'<div class="choices">'+opt+'</div>':'')+'</div><div class="right"><div class="target">'+mark+esc(q.title)+'</div><div class="why">'+q.ex+'</div></div>');
+     if(q.id==='iot9q4')block.querySelector('.left').append(...block.querySelectorAll('.sourceFigure'));
      if(q.g){block.querySelector('.left').insertAdjacentHTML('beforeend',groups[q.g]);seen.add(q.g)}
      if(mcu&&q.k===4){
        // Keep the full program below the question and reasoning when it spans many lines.
@@ -97,12 +99,15 @@ const digits='〇一二三四五六七八九十';
    },{data,groups:bank.groups,v,cn:bank.volumes[v],kinds:bank.types,subject,mcu});
    assert.equal(res.questions,data.length);assert.equal(res.materials,data.filter(q=>q.g).length);count+=res.questions;
    console.log(v,res.pages,res.questions,res.used.join('/'));
-   await p.pdf({path:'assets/print/v'+(v+(mcu?15:net?21:10))+'.pdf',preferCSSPageSize:true,printBackground:true,tagged:false});
+   await p.pdf({path:'assets/print/v'+(v+(mcu?15:net?21:iot?25:10))+'.pdf',preferCSSPageSize:true,printBackground:true,tagged:false});
    await p.close()
   }
-  assert.equal(count,mcu?348:net?160:171);
+  assert.equal(count,iot?126:mcu?348:net?160:171);
   fs.mkdirSync('../output/pdf',{recursive:true});
-  if(mcu)fs.copyFileSync('assets/print/v21.pdf','../output/pdf/单片机原理与应用-174题背题本.pdf');
+  if(iot){
+   for(let v=1;v<bank.volumes.length;v++)fs.copyFileSync('assets/print/v'+(25+v)+'.pdf','../output/pdf/'+bank.volumes[v]+'-背题本.pdf');
+  }
+  else if(mcu)fs.copyFileSync('assets/print/v21.pdf','../output/pdf/单片机原理与应用-174题背题本.pdf');
   else if(net)fs.copyFileSync('assets/print/v22.pdf','../output/pdf/计算机网络-80题背题本.pdf');
   else {fs.copyFileSync('assets/print/v14.pdf','../output/pdf/操作系统-52题背题本.pdf');fs.copyFileSync('assets/print/v15.pdf','../output/pdf/操作系统-计科期末复习大二下-58题背题本.pdf')}
  }finally{await browser.close()}

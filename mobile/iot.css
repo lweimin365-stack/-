@@ -1,0 +1,22 @@
+.iotTable{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.6;margin:8px 0}
+.iotTable th,.iotTable td{padding:6px;border:1px solid #cdded7;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.iotTable th{color:#205a4c;background:#e1efe9}
+.iotDiagram{display:block;margin:10px auto;width:100%;height:auto;max-width:520px}
+.iotMath{font-family:Cambria Math,Georgia,serif;font-size:1.05em;background:#fff;padding:9px;border-radius:8px;line-height:1.9;overflow-wrap:anywhere}
+.iotFrac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.45;max-width:100%}
+.iotFrac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.iotCaption{color:#556e66;font-size:.9em}
+.iotBody strong{color:#155c50}
+.iotCourse .stem,.iotCourse .recLeft p{overflow-wrap:anywhere}
+
+.iotPriority{margin:14px 0;padding:16px;border:1px solid #ead2c4;border-radius:18px;background:linear-gradient(115deg,#fff9f1,#fff4ef);color:#672e29}
+.iotPriority>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.iotPriority h2{margin:0;color:#9b332f;font-size:1.2rem}.iotPriority span{font-size:.82rem}
+.iotPriority p{font-size:.88rem;margin:6px 0 13px;color:#785147}
+.iotPriority>div button{display:flex;align-items:center;justify-content:center;flex:1;gap:5px;padding:9px 5px;font-size:.92rem}
+.iotPriority>div .primary{background:#983d36;color:#fff}.iotPriority>div .subtle{background:white;color:#863e37;border:1px solid #ecd4c6}
+.iotPriority summary{font-size:.86rem;padding-top:10px;cursor:pointer}.iotPriority details[open] summary{margin-bottom:6px}
+.iotCourse .problem,.iotCourse .recLeft,.iotCourse .sourceAnswer{overflow-wrap:anywhere}
+.iotCourse .iotTable{min-width:290px}.iotCourse .iotSources button{min-width:0;flex-basis:140px}
+.iotCourse .sourceAnswer .iotMath{font-size:1rem}.iotCourse .sourceAnswer .iotBody{margin:10px 0 0}
+@media(max-width:360px){.iotPriority>div .ico{display:none}.iotPriority{padding:12px}}

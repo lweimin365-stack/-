@@ -15,6 +15,7 @@ public final class PaperBridge {
     PaperBridge(StudyActivity host){this.host=host;}
 
     private String name(int volume){
+        if(volume>=26)return "物联网通信技术-"+new String[]{"复习题一","复习题二","复习题三","复习题四","复习题五","复习题六","复习题七","复习题八","复习题九","标红必考题"}[volume-26]+"-背题本.pdf";
         if(volume>=22)return "计算机网络-"+new String[]{"全80题","单选40题","简答20题","分析20题"}[volume-22]+"-背题本.pdf";
         if(volume>=16)return "单片机-"+new String[]{"单选1-60","单选61-120","简答121-150","分析151-162","设计163-174","全174题"}[volume-16]+"-背题本.pdf";
         if(volume>=11)return "操作系统-"+new String[]{"2023-2024第二学期A卷","2025-2026第二学期A卷","2025-2026第二学期B卷","原有52题","计科期末复习·大二下58题"}[volume-11]+"-背题本.pdf";
@@ -37,7 +38,7 @@ public final class PaperBridge {
         }});
     }
     @JavascriptInterface public void output(final int v,final boolean print){
-        if(v<1||v>25)return;
+        if(v<1||v>35)return;
         host.runOnUiThread(new Runnable(){public void run(){
             try{
                 if(print){
@@ -55,7 +56,7 @@ public final class PaperBridge {
     }
     void result(int code,int result,final Intent intent){
         final int v=code-BASE;
-        if(v<1||v>25||result!=Activity.RESULT_OK||intent==null||intent.getData()==null)return;
+        if(v<1||v>35||result!=Activity.RESULT_OK||intent==null||intent.getData()==null)return;
         new Thread(new Runnable(){public void run(){
             try{
                 try(OutputStream out=host.getContentResolver().openOutputStream(intent.getData(),"wt")){copy(v,out,null);}

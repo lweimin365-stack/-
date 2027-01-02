@@ -29,8 +29,8 @@ function optionMapFor(list,opt){
  if(opt.options)list.forEach(function(id){
   var q=B[id];
   // Do not change true/false semantics or the meaning of position-dependent answers.
-  if(q.k===1&&q.choices.length===4&&!q.choices.some(function(c){return /以上|上述|前[两二三]项|[A-D]\s*[、和与及或＋+]\s*[A-D].*(均|都|全|对|错|正确|错误)/.test(c)}))
-   map[id]=practiceShuffle([0,1,2,3])
+  if((q.k===1||isIoT&&q.k===6)&&q.choices.length>=2&&q.choices.length<=8&&!q.choices.some(function(c){return /以上|上述|前[两二三]项|[A-D]\s*[、和与及或＋+]\s*[A-D].*(均|都|全|对|错|正确|错误)/.test(c)}))
+   map[id]=practiceShuffle(q.choices.map(function(_,i){return i}))
  });
  return map
 }
@@ -47,12 +47,12 @@ function openQuiz(list,i,saved,whole){
 }
 function screenLetter(q,letter){
  var map=page.optionMap[q.id];
- return map&&letter?'ABCD'[map.indexOf('ABCD'.indexOf(letter))]:letter
+ var abc='ABCDEFGH';return map&&letter?letter.split('').map(function(x){return abc[map.indexOf(abc.indexOf(x))]}).sort().join(''):letter
 }
 function optionLegend(q){
  var map=page.optionMap[q.id];
  if(!map)return '';
- return '<div class="practiceKey"><strong>本次正确选项 '+screenLetter(q,q.ans)+'</strong>（原题 '+q.ans+'）<br>下方解析和 AI 讲解沿用原题字母。<br>'+map.map(function(v,i){return 'ABCD'[i]+' → 原'+'ABCD'[v]}).join('　')+'</div>'
+ return '<div class="practiceKey"><strong>本次正确选项 '+screenLetter(q,q.ans)+'</strong>（原题 '+q.ans+'）<br>下方解析和 AI 讲解沿用原题字母。<br>'+map.map(function(v,i){return 'ABCDEFGH'[i]+' → 原'+'ABCDEFGH'[v]}).join('　')+'</div>'
 }
 function practiceEntry(){
  var o=practiceDefaults();
@@ -88,7 +88,7 @@ function practiceSettings(){
  }).join('');
  modal.innerHTML='<div role="dialog" aria-modal="true" aria-label="刷题设置" class="practiceDialog"><div class="line"><h3>刷题设置</h3>'+btn('practiceCancel',ic('close'),'','关闭')+'</div>'+
  '<fieldset><legend>题目顺序</legend>'+pick('practiceOrder','forward','正序',!o.random,true)+pick('practiceOrder','random','乱序',o.random,true)+'</fieldset>'+
- '<fieldset><legend>选项顺序</legend>'+pick('practiceOptions','yes','单选题选项乱序',o.options)+'<small>判断题和含“以上”等位置提示的选项保持原序。</small></fieldset>'+
+ '<fieldset><legend>选项顺序</legend>'+pick('practiceOptions','yes',isIoT?'单选和多选题选项乱序':'单选题选项乱序',o.options)+'<small>判断题和含“以上”等位置提示的选项保持原序。</small></fieldset>'+
  '<fieldset><legend>题型顺序</legend>'+pick('practiceTypes','mixed','不分组',o.types==='mixed',true)+pick('practiceTypes','group','同类集中',o.types==='group',true)+pick('practiceTypes','shuffle','题型乱序',o.types==='shuffle',true)+'<small>选「题型乱序」会打乱各组出场顺序。组内按上方的题目顺序出题。</small></fieldset>'+
  (quiz?'<fieldset><legend>本组练哪些题型</legend><div class="practiceKinds">'+kinds+'</div>'+btn('practiceAll','全选','linkBtn')+btn('practiceNone','清空','linkBtn')+'</fieldset>':'')+
  '<p class="faint">'+(quiz?'调整题序或范围会从这组第 1 题开始，保留答题记录。题型筛选仅对本组生效。':'各科分别保存顺序偏好。进入练习后可选本组题型。')+'</p>'+

@@ -4,6 +4,7 @@
 
 | 版本 | 更新内容 | 安装包 | 网页源码 |
 | --- | --- | --- | --- |
+| v1.16 · 五科版与物联网标红必考题 | 新增物联网通信技术。39 道标红题、1 组 LoRa 演算和九份 PDF 的 86 道练习，支持按教材章节练习、多选判分、原页核对和分卷打印。 | [APK](releases/android/v1.16/Final-Exam-Review-v1.16.apk) | [HTML](releases/android/v1.16/index.html) |
 | v1.15 · 圈选原文追问、关联笔记与悬浮伴学 | 可勾选题干、选项、原答案和解析句子直接追问，手写圈画存入笔记，单题、整卷和整科笔记支持关联及合并导出，伴学头像和语音可设置。 | [APK](releases/android/v1.15/Final-Exam-Review-v1.15.apk) | [HTML](releases/android/v1.15/index.html) |
 | v1.14 · 语音伴学与灵活练习 | 选项、题目和题型乱序；题型筛选、笔记显隐、一键 AI 全解答、小芽语音问答；修复背题页留白处手写 | [APK](releases/android/v1.14/Final-Exam-Review-v1.14.apk) | [HTML](releases/android/v1.14/index.html) |
 | v1.13 · 原题库答案、手写批注和题下追问 | 逐科核对 709 题与 25 份打印文件。原答案和补充讲解分开显示，背题、刷题支持手写，逐题解答在本题下直接展开。 | [APK](releases/android/v1.13/Final-Exam-Review-v1.13.apk) | [HTML](releases/android/v1.13/index.html) |

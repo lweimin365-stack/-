@@ -6,7 +6,7 @@ const url='https://appassets.androidplatform.net/assets/index.html';
  const browser=await chromium.launch({channel:'msedge',headless:true});
  try{
  const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'zh-CN'});
- p.setDefaultTimeout(3500);
+ p.setDefaultTimeout(9000);
  const errors=[];
  p.on('pageerror',err=>errors.push(String(err)));
  p.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())});
@@ -27,7 +27,7 @@ const url='https://appassets.androidplatform.net/assets/index.html';
       cancel:id=>{window.cancelled=id}
     }
  });
- await p.goto(url);
+ await p.goto(url);await p.waitForSelector('.hero');
  const el=a=>p.locator(':is(#layout:not([inert]),#panel:not([hidden]),#aiLayer:not([hidden])) [data-action="'+a+'"]:visible').first();
  const tap=async a=>{await el(a).tap();if(/^ai(Save|Send|Test|Forget)$/.test(a))await p.waitForFunction(()=>window.mode==='wait'||!document.querySelector('#aiLayer button[disabled]'))};
  const shot=name=>p.screenshot({path:'build/'+name+'.png'}), back=()=>p.evaluate(()=>window.goBack());

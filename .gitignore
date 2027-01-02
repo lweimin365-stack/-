@@ -39,3 +39,7 @@
 Thumbs.db
 .vscode/
 .idea/
+!/mobile/inputs/iot-course.json
+!/mobile/inputs/iot-focus.json
+!/mobile/inputs/iot-pdfs/
+!/mobile/inputs/iot-pdfs/*.pdf

@@ -6,7 +6,7 @@ function osList(){
   var q=history?B[item.qid]:exam?item:null,k=history?item.k:exam?q.tags[0]:item;
   if(!points[k]||p.qid&&p.qid!==item.qid)return;
   var pt=points[k],title=history?item.title:exam?clipWords(q.stem,60):pt.name;
-  var sub=history?labDate(item.time)+' · '+item.summary+(labTemp[item.id]?' · 临时记录':''):exam?q.label+' · '+pt.name:osConfig(k,'').title;
+  var sub=history?labDate(item.time)+' · '+item.summary+(labTemp[item.id]?' · 临时记录':''):exam?q.label+' · '+pt.name:isIoT?'按考点生成物联网模拟实验':osConfig(k,'').title;
   if(![title,sub,pt.name,bank.aliases[k],q&&q.search,history&&item.settings.code].join(' ').toLowerCase().includes(term))return;
   var name=history?labDate(item.time).slice(0,10):exam?types[q.k]:'第 '+pt.ch+' 章　'+chTitles[pt.ch];
   if(group!==name){group=name;html+='<h3 class="labGroup">'+esc(name)+'</h3>'}
